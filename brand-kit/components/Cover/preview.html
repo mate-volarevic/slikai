@@ -1,0 +1,39 @@
+<!-- @dsCard height=288 -->
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=DM+Sans:wght@500&display=swap">
+<style>
+  html, body { margin: 0; background: var(--paper); }
+  svg { display: block; width: 960px; height: 288px; }
+  .yellow { fill: var(--yellow); }
+  .pink { fill: var(--pink); }
+  .mint { fill: var(--mint); }
+  .blue { fill: var(--blue); }
+  .shade { fill: var(--ink); }
+  .edge { stroke: var(--ink); stroke-width: 3px; }
+  .stripe { fill: var(--paper); }
+  .name { font-family: "Bricolage Grotesque", "Arial Black", Impact, sans-serif; font-weight: 800; font-size: 112px; letter-spacing: -0.02em; fill: var(--ink); }
+  .tag { font-family: "DM Sans", system-ui, sans-serif; font-weight: 500; font-size: 14px; fill: var(--muted); }
+</style>
+<svg viewBox="0 0 960 288" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Slikai">
+  <!-- Derivation
+  blocks: yellow 190x140 (lead), blue 130x200 (tall slab), mint 190x64, pink 64x164 (bleeds toward right edge); 3px ink edge and 6px hard ink shade (border-width, shadow-md).
+  arrangement: staggered stack, yellow and mint on the left of the box, blue slab beside them, pink satellite lower right.
+  pattern: loud, bold poster brand, so stripes: diagonal paper stripes on the blue slab at a 16px pitch (space-4), the photo-booth strip feel.
+  steps and radii: sides are multiples of space-4 and 6px shade; corners square (radius-square). -->
+  <defs>
+    <pattern id="stripes" patternUnits="userSpaceOnUse" width="16" height="16" patternTransform="rotate(45)">
+      <rect width="5" height="16" class="stripe"/>
+    </pattern>
+  </defs>
+  <rect class="shade" x="506" y="34" width="190" height="140"/>
+  <rect class="yellow edge" x="500" y="28" width="190" height="140"/>
+  <rect class="shade" x="726" y="34" width="130" height="200"/>
+  <rect class="blue edge" x="720" y="28" width="130" height="200"/>
+  <rect x="721.5" y="29.5" width="127" height="197" fill="url(#stripes)"/>
+  <rect class="shade" x="506" y="202" width="190" height="64"/>
+  <rect class="mint edge" x="500" y="196" width="190" height="64"/>
+  <rect class="shade" x="878" y="102" width="64" height="164"/>
+  <rect class="pink edge" x="872" y="96" width="64" height="164"/>
+  <text class="name" x="44" y="196">Slikai</text>
+  <text class="tag" x="48" y="234">Photo booths with instant AI edits.</text>
+</svg>

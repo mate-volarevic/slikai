@@ -1,0 +1,31 @@
+<!-- @dsCard group="Cards" height=420 subtitle="Product card and step box" -->
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=DM+Sans:wght@400;700&display=swap">
+<style>
+  body { margin: 0; padding: 28px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; background: var(--paper); font-family: "DM Sans", system-ui, sans-serif; font-size: 18px; line-height: 1.55; color: var(--ink); }
+  h3 { margin: 0; font-family: "Bricolage Grotesque", "Arial Black", Impact, sans-serif; font-weight: 800; letter-spacing: -0.02em; line-height: 1.02; }
+  p { margin: 0; }
+  .card { border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 28px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .card.pink { background: var(--pink); }
+  .card.blue { background: var(--blue); color: var(--on-blue); }
+  .card h3 { font-size: 40px; }
+  .pill { align-self: flex-start; background: var(--surface); color: var(--ink); border: 3px solid var(--ink); padding: 2px 12px; font-weight: 700; font-size: 14px; }
+  .price { margin-top: auto; background: var(--surface); color: var(--ink); border: 3px solid var(--ink); padding: 12px 16px; font-weight: 700; box-shadow: 4px 4px 0 var(--ink); }
+  .price small { display: block; font-weight: 400; font-size: 14px; }
+  .step { border: 3px solid var(--ink); background: var(--surface); box-shadow: 6px 6px 0 var(--ink); padding: 22px; min-width: 0; }
+  .step h3 { font-size: 26px; margin-bottom: 8px; }
+  .step .n { display: grid; place-items: center; width: 44px; height: 44px; border: 3px solid var(--ink); border-radius: 50%; background: var(--yellow); font-family: "Bricolage Grotesque", "Arial Black", sans-serif; font-weight: 800; font-size: 22px; margin-bottom: 16px; }
+</style>
+<article class="card pink">
+  <span class="pill">Za vjenčanja</span>
+  <h3>Photo Booth</h3>
+  <p>Veliki ekran u visini čovjeka, poput ogledala.</p>
+  <div class="price">Cijena po događaju<small>Javi se za ponudu</small></div>
+</article>
+<article class="card blue">
+  <span class="pill">Rođendani i ostalo</span>
+  <h3>Photo Box</h3>
+  <p>Mala, prijenosna kutija za manje prostore.</p>
+  <div class="price">Cijena po događaju<small>Javi se za ponudu</small></div>
+</article>
+<div class="step"><div class="n">1</div><h3>Odaberi stil</h3><p>Gosti na ekranu biraju kako će im fotka izgledati.</p></div>

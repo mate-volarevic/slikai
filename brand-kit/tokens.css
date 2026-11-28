@@ -1,0 +1,29 @@
+/* Slikai: generated from tokens.json. Edit tokens.json, not this file. */
+:root {
+  --paper: #F6F4FF;
+  --surface: #FFFFFF;
+  --ink: #111111;
+  --muted: #4A4660;
+  --yellow: #FFD23F;
+  --pink: #FF6FA8;
+  --mint: #4FE0A5;
+  --blue: #2F5FE8;
+  --on-blue: #FFFFFF;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 28px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-square: 0px;
+  --radius-round: 50%;
+  --shadow-sm: 4px 4px 0 #111111;
+  --shadow-md: 6px 6px 0 #111111;
+  --shadow-lg: 10px 10px 0 #111111;
+  --shadow-yellow: 6px 6px 0 #FFD23F;
+  --border-width: 3px;
+  --font-display: "Bricolage Grotesque", "Arial Black", Impact, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}

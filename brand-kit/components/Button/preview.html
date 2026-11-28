@@ -1,0 +1,16 @@
+<!-- @dsCard group="Actions" height=170 subtitle="Hard-shadow buttons that press down" -->
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@700&display=swap">
+<style>
+  body { margin: 0; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; background: var(--paper); }
+  .btn { display: inline-block; font-family: "DM Sans", system-ui, sans-serif; font-weight: 700; font-size: 18px; line-height: 1.2; text-decoration: none; color: var(--ink); background: var(--yellow); border: 3px solid var(--ink); padding: 14px 24px; box-shadow: 6px 6px 0 var(--ink); transition: transform .12s, box-shadow .12s; cursor: pointer; }
+  .btn:hover { transform: translate(3px, 3px); box-shadow: 3px 3px 0 var(--ink); }
+  .btn:active { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--ink); }
+  .btn.alt { background: var(--surface); }
+  .btn:focus-visible { outline: 4px solid var(--blue); outline-offset: 3px; }
+  .btn.hover { transform: translate(3px, 3px); box-shadow: 3px 3px 0 var(--ink); }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+<a class="btn" href="#">Provjeri termin</a>
+<a class="btn alt" href="#">Pogledaj ponudu</a>
+<a class="btn hover" href="#">Hover state</a>
