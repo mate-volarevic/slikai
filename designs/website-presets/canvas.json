@@ -1,0 +1,31 @@
+{
+  "v": 3,
+  "createdOnFiles": {"v": 1, "at": "2026-11-29T14:00:00Z"},
+  "title": "Slikai website presets",
+  "launch": {"view": "canvas"},
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {"x": 0, "y": 400, "w": 1280, "h": 4200, "expand": "fill", "is_interactive": true, "title": "Current: toned-down neubrutalism"},
+    "StyleEditorial.dc.html": {"x": 1360, "y": 400, "w": 1280, "h": 4000, "expand": "fill", "is_interactive": true, "title": "Style 1: Elegant editorial"},
+    "StyleFilm.dc.html": {"x": 2720, "y": 400, "w": 1280, "h": 4000, "expand": "fill", "is_interactive": true, "title": "Style 2: Retro film"},
+    "StyleAdriatic.dc.html": {"x": 4080, "y": 400, "w": 1280, "h": 4000, "expand": "fill", "is_interactive": true, "title": "Style 5: Adriatic summer"},
+    "Theme06Pastel.dc.html": {"x": 0, "y": 5120, "w": 1280, "h": 4000, "expand": "fill", "is_interactive": true, "title": "Style 6: Pastel party"},
+    "Theme12Comic.dc.html": {"x": 1360, "y": 5120, "w": 1280, "h": 4000, "expand": "fill", "is_interactive": true, "title": "Style 12: Comic pop"},
+    "Theme13Scrapbook.dc.html": {"x": 2720, "y": 5120, "w": 1280, "h": 4000, "expand": "fill", "is_interactive": true, "title": "Style 13: Scrapbook"},
+    "Theme15Licitar.dc.html": {"x": 4080, "y": 5120, "w": 1280, "h": 4000, "expand": "fill", "is_interactive": true, "title": "Style 15: Licitar (Croatian folk)"},
+    "Theme16Brand.dc.html": {"x": 0, "y": 9640, "w": 1280, "h": 4000, "expand": "fill", "is_interactive": true, "title": "New 1: Brand kit bold"},
+    "Theme17Riso.dc.html": {"x": 1360, "y": 9640, "w": 1280, "h": 4000, "expand": "fill", "is_interactive": true, "title": "New 2: Riso print"},
+    "Theme18Stone.dc.html": {"x": 2720, "y": 9640, "w": 1280, "h": 4000, "expand": "fill", "is_interactive": true, "title": "New 3: Dalmatian stone"},
+    "Theme19Disco.dc.html": {"x": 4080, "y": 9640, "w": 1280, "h": 4000, "expand": "fill", "is_interactive": true, "title": "New 4: Disco night"},
+    "Theme20Blush.dc.html": {"x": 5440, "y": 9640, "w": 1280, "h": 4000, "expand": "fill", "is_interactive": true, "title": "New 5: Wedding blush"},
+    "ThemeSite.dc.html": {"x": 0, "y": 14160, "w": 1280, "h": 4000, "expand": "fill", "is_interactive": true, "title": "Shared template for the theme styles"}
+  },
+  "order": ["Main.dc.html", "StyleEditorial.dc.html", "StyleFilm.dc.html", "StyleAdriatic.dc.html", "Theme06Pastel.dc.html", "Theme12Comic.dc.html", "Theme13Scrapbook.dc.html", "Theme15Licitar.dc.html", "Theme16Brand.dc.html", "Theme17Riso.dc.html", "Theme18Stone.dc.html", "Theme19Disco.dc.html", "Theme20Blush.dc.html", "ThemeSite.dc.html"],
+  "notes": {
+    "copied1": {"x": 0, "y": 0, "text": "Copied: current + styles 1, 2, 5", "kind": "title1", "maxW": 5360},
+    "copied2": {"x": 0, "y": 4720, "text": "Copied: styles 6, 12, 13, 15", "kind": "title1", "maxW": 5360},
+    "new": {"x": 0, "y": 9240, "text": "New styles in the same fashion", "kind": "title1", "maxW": 6720},
+    "template": {"x": 0, "y": 13760, "text": "Shared template (drives styles 6–15 and the new ones)", "kind": "title1", "maxW": 5360}
+  },
+  "designSystems": []
+}
