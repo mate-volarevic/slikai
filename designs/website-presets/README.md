@@ -23,4 +23,4 @@ These are the source files of that canvas. They are design comps, not the live s
 
 Notes:
 - Images are referenced as `/_blob/<id>` and only load inside the canvas.
-- Apart from New 1, these styles use colours and fonts outside `brand-kit/`. Adopting one for the live site means updating the brand kit first (CLAUDE.md rule).
+- **Adopted 2026-11-29:** Style 2 (Retro film) is now the live site and brand kit v2. The other styles use colours and fonts outside `brand-kit/`; New 1 matches the old v1 kit.

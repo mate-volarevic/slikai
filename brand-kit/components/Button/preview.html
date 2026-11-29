@@ -1,16 +1,20 @@
-<!-- @dsCard group="Actions" height=170 subtitle="Hard-shadow buttons that press down" -->
+<!-- @dsCard group="Actions" height=230 subtitle="Pill buttons: primary, ghost, dark, on orange" -->
 <link rel="stylesheet" href="../../tokens.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@600&display=swap">
 <style>
-  body { margin: 0; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; background: var(--paper); }
-  .btn { display: inline-block; font-family: "DM Sans", system-ui, sans-serif; font-weight: 700; font-size: 18px; line-height: 1.2; text-decoration: none; color: var(--ink); background: var(--yellow); border: 3px solid var(--ink); padding: 14px 24px; box-shadow: 6px 6px 0 var(--ink); transition: transform .12s, box-shadow .12s; cursor: pointer; }
-  .btn:hover { transform: translate(3px, 3px); box-shadow: 3px 3px 0 var(--ink); }
-  .btn:active { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--ink); }
-  .btn.alt { background: var(--surface); }
-  .btn:focus-visible { outline: 4px solid var(--blue); outline-offset: 3px; }
-  .btn.hover { transform: translate(3px, 3px); box-shadow: 3px 3px 0 var(--ink); }
+  body { margin: 0; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; background: var(--paper); font-family: var(--font-sans); color: var(--brown); }
+  .btn { display: inline-block; border-radius: var(--radius-pill); padding: 16px 28px; font-weight: 600; font-size: 18px; line-height: 1.2; text-decoration: none; transition: transform .12s; }
+  .btn:hover, .btn.hover { transform: translateY(-2px); }
+  .btn:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+  .primary { background: var(--rust); color: var(--surface); }
+  .ghost { box-shadow: var(--outline-card); color: var(--brown); }
+  .dark { background: var(--brown); color: var(--paper); padding: 12px 22px; font-size: 17px; }
+  .band { flex-basis: 100%; background: var(--orange); padding: 20px; border-radius: 20px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .band .btn { background: var(--paper); color: var(--brown); }
   @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
 </style>
-<a class="btn" href="#">Provjeri termin</a>
-<a class="btn alt" href="#">Pogledaj ponudu</a>
-<a class="btn hover" href="#">Hover state</a>
+<a class="btn primary" href="#">Provjeri termin</a>
+<a class="btn ghost" href="#">Pogledaj ponudu</a>
+<a class="btn dark" href="#">Javi se za ponudu</a>
+<a class="btn primary hover" href="#">Hover state</a>
+<div class="band"><a class="btn" href="#">X: @slikaime</a><a class="btn" href="#">Instagram: @slikai_me</a></div>

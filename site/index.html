@@ -7,160 +7,168 @@
 <meta name="description" content="Slikai: najam photo boothova s AI uređivanjem fotografija za vjenčanja, rođendane i druge događaje u Hrvatskoj.">
 <meta property="og:title" content="Slikai">
 <meta property="og:description" content="Photo booths with instant AI photo edits for weddings, birthdays and other events in Croatia.">
-</head>
-<body>
+<meta name="theme-color" content="#F3E9D2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Work+Sans:wght@400;500;600&display=swap">
 <style>
-/* Layout: sticky bar, hero with tilted photo strip, 4-step flow, two product cards, event chips, contact slab.
-   Neubrutalism: 3px ink borders, hard offset shadows, flat saturated colour. Single committed look (light). */
+/* Retro film (brand kit v2): cream paper, warm film colours, Fraunces + Work Sans, pill buttons, soft shadows.
+   Layout: film-stripe top, hero with a film-strip of AI edits, 4-step flow, before/after slider, two product cards,
+   three event photos, orange contact band. Colours and type come from brand-kit/tokens.json. */
 :root {
-  --paper: #F6F4FF;
-  --ink: #111111;
-  --yellow: #FFD23F;
-  --pink: #FF6FA8;
-  --blue: #2F5FE8;
-  --mint: #4FE0A5;
+  --paper: #F3E9D2;
+  --card: #FFFBF2;
   --white: #FFFFFF;
-  --f-display: "Bricolage Grotesque", "Arial Black", Impact, sans-serif;
-  --f-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --b: 3px solid var(--ink);
-  --shadow: 6px 6px 0 var(--ink);
-  --shadow-sm: 4px 4px 0 var(--ink);
+  --brown: #3B2A1E;
+  --espresso: #23180F;
+  --orange: #D9632B;
+  --rust: #B4471A;
+  --mustard: #E8B23A;
+  --teal: #2E6E6A;
+  --sage: #6FA8A2;
+  --sand: #E6D8BF;
+  --film: #2A1D14;
+  --f-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --f-body: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --shadow-soft: 0 20px 40px rgba(59, 42, 30, 0.28);
+  --shadow-photo: 0 14px 30px rgba(59, 42, 30, 0.2);
+  --gutter: max(16px, env(safe-area-inset-left, 0px));
   color-scheme: light;
 }
 * { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--f-body);
-  font-size: 18px;
-  line-height: 1.55;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 0 0;
-}
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 70px; }
+body { margin: 0; background: var(--paper); color: var(--brown); font-family: var(--f-body); font-size: 18px; line-height: 1.55; }
 html[lang="hr"] .en, html[lang="en"] .hr { display: none; }
-h1, h2, h3 { font-family: var(--f-display); font-weight: 800; line-height: 1.02; margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1, h2 { font-family: var(--f-display); font-weight: 900; }
 p { margin: 0; }
 a { color: inherit; }
-:focus-visible { outline: 4px solid var(--blue); outline-offset: 3px; }
-.wrap { max-width: 1120px; margin: 0 auto; }
-section { padding-block: 64px; }
+img { display: block; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-inline: max(24px, var(--gutter)); }
+.film { height: 12px; background: linear-gradient(var(--orange) 0 33%, var(--mustard) 33% 66%, var(--teal) 66% 100%); }
+.sec-title { font-size: clamp(40px, 6vw, 60px); line-height: 1; letter-spacing: -0.03em; }
 
-/* Top bar */
-.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--paper); border-bottom: var(--b); margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--paper); }
-.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; }
-.logo { font-family: var(--f-display); font-weight: 800; font-size: 30px; letter-spacing: -0.03em; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
-.logo i { width: 26px; height: 26px; background: var(--yellow); border: var(--b); border-radius: 50%; display: inline-block; box-shadow: 3px 3px 0 var(--ink); }
-.nav { display: flex; align-items: center; gap: 10px; }
-.nav a.link { font-weight: 700; text-decoration: none; padding: 6px 8px; }
-.nav a.link:hover { text-decoration: underline; text-decoration-thickness: 3px; }
-.lang { display: inline-flex; border: var(--b); background: var(--white); box-shadow: 3px 3px 0 var(--ink); }
-.lang button { font: inherit; font-weight: 700; font-size: 15px; background: transparent; border: 0; padding: 6px 12px; cursor: pointer; color: var(--ink); }
-.lang button[aria-pressed="true"] { background: var(--ink); color: var(--white); }
+/* Header */
+.bar { position: sticky; top: 0; z-index: 20; background: var(--paper); }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; }
+.logo { font-family: var(--f-display); font-weight: 900; font-size: 34px; letter-spacing: -1px; text-decoration: none; line-height: 1; }
+.logo span { color: var(--orange); }
+.nav { display: flex; align-items: center; gap: 26px; font-weight: 500; }
+.nav a.link { text-decoration: none; }
+.nav a.link:hover { color: var(--rust); }
+.lang { display: inline-flex; border-radius: 999px; background: var(--brown); padding: 3px; }
+.lang button { font: inherit; font-weight: 600; font-size: 14px; border: 0; border-radius: 999px; padding: 5px 12px; background: transparent; color: var(--paper); cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--mustard); color: var(--espresso); }
 
 /* Buttons */
-.btn { display: inline-block; font-family: var(--f-body); font-weight: 700; font-size: 18px; text-decoration: none; background: var(--yellow); color: var(--ink); border: var(--b); padding: 14px 24px; box-shadow: var(--shadow); transition: transform .12s, box-shadow .12s; cursor: pointer; }
-.btn:hover { transform: translate(3px, 3px); box-shadow: 3px 3px 0 var(--ink); }
-.btn:active { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--ink); }
-.btn.alt { background: var(--white); }
+.btn { display: inline-block; border-radius: 999px; padding: 16px 28px; font-weight: 600; font-size: 18px; line-height: 1.2; text-decoration: none; text-align: center; transition: transform .12s; }
+.btn:hover { transform: translateY(-2px); }
+.btn.primary { background: var(--rust); color: var(--white); }
+.btn.ghost { box-shadow: inset 0 0 0 2px var(--brown); }
+.btn.dark { background: var(--brown); color: var(--paper); padding: 12px 22px; font-size: 17px; }
 
 /* Hero */
-.hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center; padding-block: 56px 72px; }
-.hero > * { min-width: 0; }
-.tag { display: inline-block; background: var(--mint); border: var(--b); padding: 4px 12px; font-weight: 700; font-size: 15px; box-shadow: 3px 3px 0 var(--ink); transform: rotate(-2deg); margin-bottom: 20px; }
-.hero h1 { font-size: clamp(48px, 9vw, 104px); }
-.hero h1 .w1 { background: var(--yellow); padding: 0 .12em; }
-.hero h1 .w2 { background: var(--pink); padding: 0 .12em; }
-.hero h1 .w3 { background: var(--blue); color: var(--white); padding: 0 .12em; }
-.hero h1 > span { display: inline-block; border: var(--b); box-shadow: var(--shadow-sm); margin: 0 .04em .12em 0; }
-.hero p.lead { font-size: 21px; max-width: 34ch; margin-top: 28px; }
-.cta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
-
-/* Photo strip */
-.strip { justify-self: center; width: min(260px, 100%); background: var(--white); border: var(--b); box-shadow: 10px 10px 0 var(--ink); padding: 14px 14px 20px; transform: rotate(4deg); display: flex; flex-direction: column; gap: 12px; }
-.frame { aspect-ratio: 4 / 3; border: var(--b); position: relative; overflow: hidden; }
-.frame.f1 { background: linear-gradient(135deg, #d8d8d8 0 50%, #bdbdbd 50%); }
-.frame.f2 { background: var(--pink); }
-.frame.f3 { background: var(--blue); }
-.frame.f4 { background: var(--mint); }
-.frame::after { content: ""; position: absolute; left: 50%; bottom: -18%; width: 46%; aspect-ratio: 1; transform: translateX(-50%); border: var(--b); border-radius: 50%; background: var(--yellow); }
-.frame::before { content: ""; position: absolute; left: 50%; bottom: -62%; width: 80%; aspect-ratio: 1; transform: translateX(-50%); border: var(--b); border-radius: 50%; background: var(--paper); }
-.frame b { position: absolute; top: 6px; left: 6px; z-index: 2; background: var(--ink); color: var(--white); font-size: 12px; letter-spacing: .08em; padding: 1px 7px; }
-.strip small { text-align: center; font-weight: 700; letter-spacing: .12em; font-size: 12px; }
-
-/* Section headings */
-.sec-title { font-size: clamp(36px, 6vw, 64px); margin-bottom: 36px; }
-.sec-title > span { background: var(--yellow); padding: 0 .15em; border: var(--b); display: inline-block; box-shadow: var(--shadow-sm); }
+.hero { display: flex; flex-wrap: wrap; align-items: center; gap: 64px; padding-block: 56px 96px; }
+.hero-text { flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+.tag { background: var(--teal); color: var(--paper); border-radius: 999px; padding: 7px 16px; font-weight: 600; font-size: 14px; }
+.hero h1 { font-size: clamp(54px, 9vw, 96px); line-height: .95; letter-spacing: -0.03em; }
+.hero h1 .hl { color: var(--rust); }
+.lead { max-width: 460px; font-size: 20px; }
+.cta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 6px; }
+.strip-wrap { flex: 1 1 300px; display: flex; justify-content: center; }
+.strip { margin: 0; width: min(300px, 82vw); background: var(--film); padding: 14px 34px; display: flex; flex-direction: column; gap: 12px; transform: rotate(-3deg); box-shadow: var(--shadow-soft);
+  background-image: repeating-linear-gradient(var(--paper) 0 10px, transparent 10px 24px), repeating-linear-gradient(var(--paper) 0 10px, transparent 10px 24px);
+  background-size: 12px 100%, 12px 100%; background-position: 11px 0, calc(100% - 11px) 0; background-repeat: no-repeat; }
+.shot { position: relative; height: 158px; overflow: hidden; }
+.shot img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.25) saturate(1.1); }
+.shot b { position: absolute; bottom: 6px; left: 8px; color: var(--mustard); font-weight: 600; font-size: 12px; letter-spacing: 1px; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
 
 /* Steps */
-.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; list-style: none; margin: 0; padding: 0; counter-reset: s; }
-.steps li { counter-increment: s; border: var(--b); background: var(--white); box-shadow: var(--shadow); padding: 22px; min-width: 0; }
-.steps li::before { content: counter(s); display: grid; place-items: center; width: 44px; height: 44px; border: var(--b); border-radius: 50%; font-family: var(--f-display); font-weight: 800; font-size: 22px; margin-bottom: 16px; }
-.steps li:nth-child(1)::before { background: var(--yellow); }
-.steps li:nth-child(2)::before { background: var(--pink); }
-.steps li:nth-child(3)::before { background: var(--blue); color: var(--white); }
-.steps li:nth-child(4)::before { background: var(--mint); }
-.steps h3 { font-size: 26px; margin-bottom: 8px; }
+.how { background: var(--brown); color: var(--paper); }
+.how .wrap { padding-block: 88px; display: flex; flex-direction: column; gap: 40px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; counter-reset: s; }
+.steps li { counter-increment: s; border-radius: 24px; padding: 28px; color: var(--espresso); display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.steps li::before { content: counter(s); font-family: var(--f-display); font-weight: 900; font-size: 48px; line-height: 1; }
+.steps li:nth-child(1) { background: var(--orange); }
+.steps li:nth-child(2) { background: var(--mustard); }
+.steps li:nth-child(3) { background: var(--sage); }
+.steps li:nth-child(4) { background: var(--paper); }
+.steps h3 { font-size: 21px; font-weight: 600; }
+.steps p { font-size: 16px; line-height: 1.5; }
+
+/* Before / after */
+.ba .wrap { padding-block: 96px; display: flex; flex-direction: column; gap: 24px; }
+.ba p.sub { font-size: 19px; }
+.compare { position: relative; width: 100%; max-width: 980px; align-self: center; margin-top: 8px; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 28px; border: 10px solid var(--white); background: var(--film); box-shadow: var(--shadow-soft); user-select: none; --pos: 42%; }
+.compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.compare .before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.compare .line { position: absolute; top: 0; bottom: 0; left: calc(var(--pos) - 2px); width: 4px; background: var(--paper); pointer-events: none; }
+.compare .knob { position: absolute; top: 50%; left: calc(var(--pos) - 26px); width: 52px; height: 52px; margin-top: -26px; border-radius: 50%; background: var(--mustard); border: 3px solid var(--paper); display: grid; place-items: center; pointer-events: none; }
+.compare .lbl { position: absolute; top: 16px; border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: 14px; color: var(--espresso); pointer-events: none; }
+.compare .lbl.l { left: 16px; background: var(--paper); }
+.compare .lbl.r { right: 16px; background: var(--mustard); }
+.compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.compare:has(input:focus-visible) { outline: 3px solid var(--teal); outline-offset: 4px; }
 
 /* Products */
-.products { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-.card { border: var(--b); box-shadow: var(--shadow); padding: 28px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-.card.booth { background: var(--pink); }
-.card.box { background: var(--blue); color: var(--white); }
-.card.box .pill { color: var(--ink); }
-.card h3 { font-size: clamp(34px, 5vw, 52px); }
-.pill { align-self: flex-start; background: var(--white); color: var(--ink); border: var(--b); padding: 2px 12px; font-weight: 700; font-size: 14px; }
-.card ul { margin: 0; padding-left: 1.2em; }
-.card li + li { margin-top: 4px; }
-.price { margin-top: auto; background: var(--white); color: var(--ink); border: var(--b); padding: 12px 16px; font-weight: 700; box-shadow: var(--shadow-sm); }
-.price small { display: block; font-weight: 400; font-size: 14px; }
+.offer .wrap { padding-block: 24px 96px; display: flex; flex-direction: column; gap: 32px; }
+.products { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 28px; }
+.card { background: var(--card); border-radius: 32px; padding: clamp(28px, 4vw, 40px); display: flex; flex-direction: column; gap: 16px; box-shadow: inset 0 0 0 2px var(--brown); min-width: 0; }
+.pill { align-self: flex-start; color: var(--white); border-radius: 999px; padding: 5px 14px; font-weight: 600; font-size: 14px; }
+.pill.wed { background: var(--rust); }
+.pill.box { background: var(--teal); }
+.card h3 { font-family: var(--f-display); font-weight: 900; font-size: clamp(36px, 5vw, 46px); letter-spacing: -1px; line-height: 1.05; }
+.card p { font-size: 17px; }
+.card ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 16px; }
+.price { margin-top: auto; padding-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-weight: 600; }
 
 /* Events */
-.events { display: flex; flex-wrap: wrap; gap: 16px; }
-.chip { border: var(--b); background: var(--white); box-shadow: var(--shadow-sm); padding: 12px 22px; font-family: var(--f-display); font-weight: 800; font-size: 26px; }
-.chip:nth-child(1) { background: var(--yellow); transform: rotate(-1.5deg); }
-.chip:nth-child(2) { background: var(--mint); transform: rotate(1deg); }
-.chip:nth-child(3) { background: var(--pink); transform: rotate(-.5deg); }
+.events .wrap { padding-block: 24px 104px; display: flex; flex-direction: column; gap: 40px; }
+.photos { display: flex; flex-wrap: wrap; justify-content: center; gap: 36px; }
+.photo { margin: 0; flex: 0 1 320px; background: var(--white); padding: 14px 14px 22px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow-photo); }
+.photo:nth-child(1) { transform: rotate(-2deg); }
+.photo:nth-child(2) { transform: rotate(1.5deg); }
+.photo:nth-child(3) { transform: rotate(-1deg); }
+.photo div { height: 340px; overflow: hidden; }
+.photo img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.2); }
+.photo figcaption { font-family: var(--f-display); font-weight: 600; font-size: 24px; text-align: center; }
 
 /* Contact */
-.contact { background: var(--ink); color: var(--white); margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px)); border-top: var(--b); }
-.contact .wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; padding-block: 72px; }
-.contact h2 { font-size: clamp(38px, 7vw, 76px); }
-.contact h2 span span { color: var(--yellow); }
-.contact p { margin-top: 16px; max-width: 40ch; }
-.reach { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-.reach .btn { text-align: center; }
-.mail { background: var(--white); color: var(--ink); border: var(--b); padding: 12px 16px; font-weight: 700; word-break: break-all; box-shadow: 6px 6px 0 var(--yellow); }
-.foot { border-top: 3px solid var(--white); }
-footer { background: var(--ink); color: var(--white); margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px)); padding-block: 0 24px; font-size: 15px; }
-footer .wrap { border-top: 2px solid #444; padding-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+.contact { background: var(--orange); color: var(--espresso); }
+.contact .wrap { padding-block: 88px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; }
+.contact .text { flex: 1 1 420px; display: flex; flex-direction: column; gap: 14px; }
+.contact h2 { font-size: clamp(44px, 7vw, 68px); letter-spacing: -0.03em; line-height: 1; }
+.contact p { font-size: 19px; max-width: 40ch; }
+.reach { flex: 0 1 360px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.reach .mail { background: var(--espresso); color: var(--paper); border-radius: 999px; padding: 16px 24px; font-weight: 600; font-size: 18px; text-align: center; overflow-wrap: anywhere; }
+.reach .btn { background: var(--paper); color: var(--brown); }
+.film2 { height: 12px; background: linear-gradient(var(--mustard) 0 50%, var(--teal) 50% 100%); }
+footer { background: var(--film); color: var(--sand); padding: 20px 24px; text-align: center; font-size: 14px; }
 
-@media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; gap: 40px; padding-block: 40px 56px; }
-  .strip { width: min(220px, 70%); }
-  .steps { grid-template-columns: 1fr 1fr; }
-  .products, .contact .wrap { grid-template-columns: 1fr; }
-}
-@media (max-width: 560px) {
-  body { font-size: 17px; }
-  section { padding-block: 48px; }
-  .steps { grid-template-columns: 1fr; }
+@media (max-width: 700px) {
+  .nav { gap: 14px; }
   .nav a.link { display: none; }
-  .logo { font-size: 26px; }
-  .btn { width: 100%; text-align: center; }
-  .hero p.lead { font-size: 19px; }
+  .logo { font-size: 30px; }
+  .hero { padding-block: 32px 72px; gap: 48px; }
+  .btn.primary, .btn.ghost { width: 100%; }
+  .how .wrap, .ba .wrap { padding-block: 64px; }
+  .offer .wrap { padding-bottom: 72px; }
+  .events .wrap { padding-bottom: 80px; }
+  .contact .wrap { padding-block: 64px; }
+  .compare { border-width: 6px; border-radius: 20px; aspect-ratio: 4 / 3; }
+  .photo div { height: 300px; }
 }
-@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
 </style>
+</head>
+<body>
 
+<div class="film" aria-hidden="true"></div>
 <header class="bar">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Slikai"><i></i>Slikai</a>
+    <a class="logo" href="#top" aria-label="Slikai">slikai<span>.</span></a>
     <nav class="nav" aria-label="Main">
       <a class="link" href="#kako"><span class="hr">Kako radi</span><span class="en">How it works</span></a>
       <a class="link" href="#ponuda"><span class="hr">Ponuda</span><span class="en">Products</span></a>
@@ -174,129 +182,160 @@ footer .wrap { border-top: 2px solid #444; padding-top: 20px; display: flex; fle
 </header>
 
 <main id="top">
-  <section class="hero wrap">
-    <div>
-      <div class="tag"><span class="hr">Najam za događaje u Hrvatskoj</span><span class="en">Event rentals in Croatia</span></div>
+  <section class="wrap hero">
+    <div class="hero-text">
+      <span class="tag"><span class="hr">Najam za događaje u Hrvatskoj</span><span class="en">Event rentals in Croatia</span></span>
       <h1>
-        <span class="w1"><span class="hr">Slikaj.</span><span class="en">Snap.</span></span>
-        <span class="w2"><span class="hr">AI uredi.</span><span class="en">AI edit.</span></span>
-        <span class="w3"><span class="hr">Ispiši.</span><span class="en">Print.</span></span>
+        <span class="hr">Slikaj.<br><span class="hl">Odaberi temu.</span><br>Ispiši.</span>
+        <span class="en">Snap.<br><span class="hl">Pick a theme.</span><br>Print.</span>
       </h1>
       <p class="lead">
         <span class="hr">Photo booth s AI uređivanjem fotografija na licu mjesta. Za vjenčanja, rođendane i druge proslave.</span>
         <span class="en">Photo booths with instant AI photo edits. For weddings, birthdays and other celebrations.</span>
       </p>
       <div class="cta">
-        <a class="btn" href="#kontakt"><span class="hr">Provjeri termin</span><span class="en">Check your date</span></a>
-        <a class="btn alt" href="#ponuda"><span class="hr">Pogledaj ponudu</span><span class="en">See the products</span></a>
+        <a class="btn primary" href="#kontakt"><span class="hr">Provjeri termin</span><span class="en">Check your date</span></a>
+        <a class="btn ghost" href="#ponuda"><span class="hr">Pogledaj ponudu</span><span class="en">See the products</span></a>
       </div>
     </div>
-    <div class="strip" aria-hidden="true">
-      <div class="frame f1"><b>1</b></div>
-      <div class="frame f2"><b>2</b></div>
-      <div class="frame f3"><b>3</b></div>
-      <div class="frame f4"><b>AI</b></div>
-      <small>SLIKAI.ME</small>
+    <div class="strip-wrap">
+      <figure class="strip">
+        <div class="shot"><img src="/img/strip-original.webp" alt="Originalna grupna fotografija" data-alt-en="The original group photo" width="232" height="158" fetchpriority="high"><b>ORIGINAL</b></div>
+        <div class="shot"><img src="/img/strip-pirati.webp" alt="Ista fotografija u temi Pirati" data-alt-en="The same photo in the Pirates theme" width="232" height="158"><b><span class="hr">PIRATI</span><span class="en">PIRATES</span></b></div>
+        <div class="shot"><img src="/img/strip-fantasy.webp" alt="Ista fotografija u temi Fantasy" data-alt-en="The same photo in the Fantasy theme" width="232" height="158"><b>FANTASY</b></div>
+        <div class="shot"><img src="/img/strip-anime.webp" alt="Ista fotografija u temi Anime" data-alt-en="The same photo in the Anime theme" width="232" height="158"><b>ANIME</b></div>
+      </figure>
     </div>
   </section>
 
-  <section id="kako" class="wrap">
-    <h2 class="sec-title"><span class="hr">Kako radi</span><span class="en">How it works</span></h2>
-    <ol class="steps">
-      <li>
-        <h3><span class="hr">Odaberi stil</span><span class="en">Pick a style</span></h3>
-        <p><span class="hr">Gosti na ekranu biraju kako će im fotka izgledati.</span><span class="en">Guests choose on screen how their photo will look.</span></p>
-      </li>
-      <li>
-        <h3><span class="hr">Slikaj se</span><span class="en">Take photos</span></h3>
-        <p><span class="hr">Fotoaparat snima, a gosti se samo zabavljaju.</span><span class="en">The camera shoots while your guests just have fun.</span></p>
-      </li>
-      <li>
-        <h3><span class="hr">AI uređivanje</span><span class="en">AI edit</span></h3>
-        <p><span class="hr">Naš softver odmah uređuje fotografije.</span><span class="en">Our software edits the photos instantly.</span></p>
-      </li>
-      <li>
-        <h3><span class="hr">Ispis</span><span class="en">Print</span></h3>
-        <p><span class="hr">Fotka izlazi iz printera i odlazi kući s gostom.</span><span class="en">The photo comes out of the printer and goes home with the guest.</span></p>
-      </li>
-    </ol>
-  </section>
-
-  <section id="ponuda" class="wrap">
-    <h2 class="sec-title"><span class="hr">Dva uređaja</span><span class="en">Two products</span></h2>
-    <div class="products">
-      <article class="card booth">
-        <span class="pill"><span class="hr">Za vjenčanja</span><span class="en">For weddings</span></span>
-        <h3>Photo Booth</h3>
-        <p><span class="hr">Veliki ekran u visini čovjeka, poput ogledala. Za veće prostore i vjenčanja.</span><span class="en">A large, human-height screen like a mirror. Made for bigger venues and weddings.</span></p>
-        <ul>
-          <li><span class="hr">Ekran na dodir</span><span class="en">Touchscreen</span></li>
-          <li><span class="hr">Foto printer na licu mjesta</span><span class="en">On-site photo printer</span></li>
-          <li><span class="hr">AI uređivanje fotografija</span><span class="en">AI photo editing</span></li>
-        </ul>
-        <!-- TODO: add the EUR rental price here once Mate confirms it (USD figures stay out of customer pricing). -->
-        <div class="price"><span class="hr">Cijena po događaju<small>Javi se za ponudu</small></span><span class="en">Price per event<small>Get in touch for a quote</small></span></div>
-      </article>
-      <article class="card box">
-        <span class="pill"><span class="hr">Rođendani i ostalo</span><span class="en">Birthdays and more</span></span>
-        <h3>Photo Box</h3>
-        <p><span class="hr">Mala, prijenosna kutija za manje prostore i događaje gdje je praktičniji lagan uređaj.</span><span class="en">A small, portable box for smaller venues and events where a lighter device is more practical.</span></p>
-        <ul>
-          <li><span class="hr">Lako se prenosi</span><span class="en">Easy to carry</span></li>
-          <li><span class="hr">Foto printer na licu mjesta</span><span class="en">On-site photo printer</span></li>
-          <li><span class="hr">AI uređivanje fotografija</span><span class="en">AI photo editing</span></li>
-        </ul>
-        <!-- TODO: add the EUR rental price here once Mate confirms it. -->
-        <div class="price"><span class="hr">Cijena po događaju<small>Javi se za ponudu</small></span><span class="en">Price per event<small>Get in touch for a quote</small></span></div>
-      </article>
+  <section id="kako" class="how">
+    <div class="wrap">
+      <h2 class="sec-title"><span class="hr">Kako radi</span><span class="en">How it works</span></h2>
+      <ol class="steps">
+        <li>
+          <h3><span class="hr">Odaberi stil</span><span class="en">Pick a style</span></h3>
+          <p><span class="hr">Gosti na ekranu biraju kako će im fotka izgledati.</span><span class="en">Guests choose on screen how their photo will look.</span></p>
+        </li>
+        <li>
+          <h3><span class="hr">Slikaj se</span><span class="en">Take photos</span></h3>
+          <p><span class="hr">Fotoaparat snima, a gosti se samo zabavljaju.</span><span class="en">The camera shoots while your guests just have fun.</span></p>
+        </li>
+        <li>
+          <h3><span class="hr">AI uređivanje</span><span class="en">AI edit</span></h3>
+          <p><span class="hr">Naš softver odmah uređuje fotografije.</span><span class="en">Our software edits the photos instantly.</span></p>
+        </li>
+        <li>
+          <h3><span class="hr">Ispis</span><span class="en">Print</span></h3>
+          <p><span class="hr">Fotka izlazi iz printera i odlazi kući s gostom.</span><span class="en">The photo comes out of the printer and goes home with the guest.</span></p>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <section class="wrap">
-    <h2 class="sec-title"><span class="hr">Za svaku proslavu</span><span class="en">For every celebration</span></h2>
-    <div class="events">
-      <div class="chip"><span class="hr">Vjenčanja</span><span class="en">Weddings</span></div>
-      <div class="chip"><span class="hr">Rođendani</span><span class="en">Birthdays</span></div>
-      <div class="chip"><span class="hr">Ostali događaji</span><span class="en">Other events</span></div>
+  <section class="ba">
+    <div class="wrap">
+      <h2 class="sec-title"><span class="hr">Prije i poslije</span><span class="en">Before and after</span></h2>
+      <p class="sub"><span class="hr">Gost se slika, odabere stil na ekranu i za par sekundi dobije uređenu fotku.</span><span class="en">A guest takes a photo, picks a style on screen and gets the edited photo in seconds.</span></p>
+      <div class="compare" id="compare">
+        <img src="/img/after-cavemen.webp" alt="Poslije: AI uređena fotografija" data-alt-en="After: the AI-edited photo" loading="lazy">
+        <img class="before" src="/img/before-group.webp" alt="Prije: originalna fotografija" data-alt-en="Before: the original photo" loading="lazy">
+        <div class="line" aria-hidden="true"></div>
+        <div class="knob" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#23180F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6"></path><path d="M15 6l6 6-6 6"></path></svg></div>
+        <span class="lbl l"><span class="hr">Prije</span><span class="en">Before</span></span>
+        <span class="lbl r"><span class="hr">Poslije</span><span class="en">After</span></span>
+        <input type="range" min="0" max="100" step="1" value="42" aria-label="Usporedi originalnu i AI uređenu fotografiju" data-label-en="Compare the original and the AI-edited photo">
+      </div>
+    </div>
+  </section>
+
+  <section id="ponuda" class="offer">
+    <div class="wrap">
+      <h2 class="sec-title"><span class="hr">Dvije opcije</span><span class="en">Two options</span></h2>
+      <div class="products">
+        <article class="card">
+          <span class="pill wed"><span class="hr">Za vjenčanja</span><span class="en">For weddings</span></span>
+          <h3>Photo Booth</h3>
+          <p><span class="hr">Veliki ekran u visini čovjeka, poput ogledala. Za veće prostore i vjenčanja.</span><span class="en">A large, human-height screen like a mirror. Made for bigger venues and weddings.</span></p>
+          <ul>
+            <li><span class="hr">Ekran na dodir</span><span class="en">Touchscreen</span></li>
+            <li><span class="hr">Foto printer na licu mjesta</span><span class="en">On-site photo printer</span></li>
+            <li><span class="hr">AI uređivanje fotografija</span><span class="en">AI photo editing</span></li>
+          </ul>
+          <!-- TODO: add the EUR rental price here once Mate confirms it (USD figures stay out of customer pricing). -->
+          <div class="price"><span><span class="hr">Cijena po događaju</span><span class="en">Price per event</span></span><a class="btn dark" href="#kontakt"><span class="hr">Javi se za ponudu</span><span class="en">Get a quote</span></a></div>
+        </article>
+        <article class="card">
+          <span class="pill box"><span class="hr">Rođendani i ostalo</span><span class="en">Birthdays and more</span></span>
+          <h3>Photo Box</h3>
+          <p><span class="hr">Mala, prijenosna kutija za manje prostore i događaje gdje je praktičniji lagan uređaj.</span><span class="en">A small, portable box for smaller venues and events where a lighter device is more practical.</span></p>
+          <ul>
+            <li><span class="hr">Lako se prenosi</span><span class="en">Easy to carry</span></li>
+            <li><span class="hr">Foto printer na licu mjesta</span><span class="en">On-site photo printer</span></li>
+            <li><span class="hr">AI uređivanje fotografija</span><span class="en">AI photo editing</span></li>
+          </ul>
+          <!-- TODO: add the EUR rental price here once Mate confirms it. -->
+          <div class="price"><span><span class="hr">Cijena po događaju</span><span class="en">Price per event</span></span><a class="btn dark" href="#kontakt"><span class="hr">Javi se za ponudu</span><span class="en">Get a quote</span></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="events">
+    <div class="wrap">
+      <h2 class="sec-title"><span class="hr">Za svaku proslavu</span><span class="en">For every celebration</span></h2>
+      <div class="photos">
+        <figure class="photo"><div><img src="/img/event-wedding.jpg" alt="Gost na vjenčanju" data-alt-en="A wedding guest" loading="lazy" style="object-position: center 30%;"></div><figcaption><span class="hr">Vjenčanja</span><span class="en">Weddings</span></figcaption></figure>
+        <figure class="photo"><div><img src="/img/event-birthday.jpg" alt="Prijatelji na rođendanu" data-alt-en="Friends at a birthday party" loading="lazy" style="object-position: center 42%; transform: scale(1.32);"></div><figcaption><span class="hr">Rođendani</span><span class="en">Birthdays</span></figcaption></figure>
+        <figure class="photo"><div><img src="/img/event-party.jpg" alt="Gošća na proslavi" data-alt-en="A guest at a party" loading="lazy" style="object-position: center 40%;"></div><figcaption><span class="hr">Ostali događaji</span><span class="en">Other events</span></figcaption></figure>
+      </div>
     </div>
   </section>
 </main>
 
 <section id="kontakt" class="contact">
   <div class="wrap">
-    <div>
-      <h2><span class="hr">Planiraš <span>proslavu?</span></span><span class="en">Planning a <span>celebration?</span></span></h2>
+    <div class="text">
+      <h2><span class="hr">Planiraš proslavu?</span><span class="en">Planning a celebration?</span></h2>
       <p><span class="hr">Javi nam datum i vrstu događaja, a mi se javljamo s ponudom.</span><span class="en">Send us your date and the type of event, and we will get back to you with an offer.</span></p>
     </div>
     <div class="reach">
-      <!-- TODO: mate@slikai.me must exist (Google Workspace) before launch. -->
-      <div class="mail" id="mail">mate@slikai.me</div>
+      <!-- TODO: mate@slikai.me must exist (Google Workspace) before it becomes a mailto link. -->
+      <div class="mail">mate@slikai.me</div>
       <a class="btn" href="https://x.com/slikaime" target="_blank" rel="noopener">X: @slikaime</a>
       <a class="btn" href="https://www.instagram.com/slikai_me/" target="_blank" rel="noopener">Instagram: @slikai_me</a>
       <a class="btn" href="https://www.tiktok.com/@slikaime" target="_blank" rel="noopener">TikTok: @slikaime</a>
     </div>
   </div>
 </section>
-<footer>
-  <div class="wrap">
-    <span>© 2026 Slikai · Metković, <span class="hr">Hrvatska</span><span class="en">Croatia</span></span>
-    <span>slikai.me</span>
-  </div>
-</footer>
+<div class="film2" aria-hidden="true"></div>
+<footer>© 2026 Slikai · Metković, <span class="hr">Hrvatska</span><span class="en">Croatia</span> · slikai.me</footer>
 
 <script>
 (function () {
   var root = document.documentElement;
   var btns = document.querySelectorAll(".lang button");
+  var imgs = document.querySelectorAll("img[data-alt-en]");
+  var range = document.querySelector("#compare input");
+  for (var i = 0; i < imgs.length; i++) imgs[i].dataset.altHr = imgs[i].alt;
+  if (range) range.dataset.labelHr = range.getAttribute("aria-label");
   function set(l) {
     root.lang = l;
     for (var i = 0; i < btns.length; i++) btns[i].setAttribute("aria-pressed", String(btns[i].dataset.set === l));
+    for (var j = 0; j < imgs.length; j++) imgs[j].alt = l === "en" ? imgs[j].dataset.altEn : imgs[j].dataset.altHr;
+    if (range) range.setAttribute("aria-label", l === "en" ? range.dataset.labelEn : range.dataset.labelHr);
     try { localStorage.setItem("slikai-lang", l); } catch (e) {}
   }
   var saved = null;
   try { saved = localStorage.getItem("slikai-lang"); } catch (e) {}
   set(saved === "en" || saved === "hr" ? saved : "hr");
-  for (var i = 0; i < btns.length; i++) btns[i].addEventListener("click", function () { set(this.dataset.set); });
+  for (var k = 0; k < btns.length; k++) btns[k].addEventListener("click", function () { set(this.dataset.set); });
+
+  var cmp = document.getElementById("compare");
+  if (cmp && range) {
+    var upd = function () { cmp.style.setProperty("--pos", range.value + "%"); };
+    range.addEventListener("input", upd);
+    upd();
+  }
 })();
 </script>
 
