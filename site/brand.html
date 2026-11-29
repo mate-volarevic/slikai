@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slikai brand kit</title>
+<meta name="description" content="Slikai brand kit v2 (Retro film): logo, colours, type, components, photos and voice.">
+<meta name="theme-color" content="#F3E9D2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+/* Slikai brand kit page. Values mirror brand-kit/tokens.json (v2, Retro film). */
+:root {
+  --paper: #F3E9D2; --card: #FFFBF2; --surface: #FFFFFF; --brown: #3B2A1E; --espresso: #23180F; --film: #2A1D14;
+  --orange: #D9632B; --rust: #B4471A; --mustard: #E8B23A; --teal: #2E6E6A; --sage: #6FA8A2; --sand: #E6D8BF;
+  --f-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --f-body: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --shadow-soft: 0 20px 40px rgba(59, 42, 30, 0.28);
+  --shadow-photo: 0 14px 30px rgba(59, 42, 30, 0.2);
+  --outline-card: inset 0 0 0 2px #3B2A1E;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--brown); font-family: var(--f-body); font-size: 17px; line-height: 1.55; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+img { display: block; }
+code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .88em; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-inline: max(24px, env(safe-area-inset-left, 0px)); }
+.film-top { height: 12px; background: linear-gradient(var(--orange) 0 33%, var(--mustard) 33% 66%, var(--teal) 66% 100%); }
+.logo { font-family: var(--f-display); font-weight: 900; letter-spacing: -1px; line-height: 1; text-decoration: none; display: inline-flex; align-items: center; gap: .28em; }
+.logo .dot { flex: none; width: .8em; height: .8em; border-radius: 50%; background: radial-gradient(circle closest-side, var(--teal) 0 42%, var(--mustard) 42% 88%, var(--orange) 88%); }
+.rings { display: flex; flex-wrap: wrap; gap: 14px 22px; margin-top: 20px; font-size: 14.5px; align-items: center; }
+.rings span { display: inline-flex; align-items: center; gap: 8px; }
+.rings i { width: 18px; height: 18px; border-radius: 50%; flex: none; }
+
+/* Header + nav */
+.bar { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid rgba(59,42,30,.15); }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.bar .logo { font-size: 30px; }
+.toc { display: flex; gap: 18px; font-weight: 500; font-size: 15px; overflow-x: auto; scrollbar-width: none; }
+.toc a { text-decoration: none; white-space: nowrap; }
+.toc a:hover { color: var(--rust); }
+
+/* Hero */
+.hero { padding-block: 64px 72px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; }
+.kicker { display: inline-block; background: var(--teal); color: var(--paper); border-radius: 999px; padding: 7px 16px; font-weight: 600; font-size: 14px; margin-bottom: 20px; }
+.hero h1 { font-family: var(--f-display); font-weight: 900; font-size: clamp(52px, 8vw, 92px); line-height: .95; letter-spacing: -0.03em; }
+.hero h1 em { font-style: normal; color: var(--rust); }
+.hero p { margin-top: 22px; font-size: 20px; max-width: 34em; }
+.meta { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px; font-weight: 600; }
+.meta span { border-radius: 999px; padding: 5px 14px; box-shadow: var(--outline-card); }
+.hero-strip { justify-self: center; width: min(260px, 70vw); background: var(--film); padding: 12px 30px; display: flex; flex-direction: column; gap: 10px; transform: rotate(3deg); box-shadow: var(--shadow-soft);
+  background-image: repeating-linear-gradient(var(--paper) 0 9px, transparent 9px 21px), repeating-linear-gradient(var(--paper) 0 9px, transparent 9px 21px);
+  background-size: 10px 100%, 10px 100%; background-position: 10px 0, calc(100% - 10px) 0; background-repeat: no-repeat; }
+.hero-strip div { height: 120px; }
+
+/* Sections */
+section.block { padding-block: 72px; border-top: 1px solid rgba(59,42,30,.15); scroll-margin-top: 64px; }
+.head { display: grid; grid-template-columns: 220px 1fr; gap: 32px; margin-bottom: 36px; }
+.head .num { font-family: var(--f-display); font-weight: 900; font-size: 18px; color: var(--rust); padding-top: 10px; }
+.head h2 { font-family: var(--f-display); font-weight: 900; font-size: clamp(40px, 5.5vw, 60px); line-height: 1; letter-spacing: -0.03em; }
+.head p { margin-top: 12px; max-width: 46em; }
+.body { margin-left: 252px; }
+.grid { display: grid; gap: 20px; }
+.rules { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 28px; }
+.rule { border-radius: 24px; padding: 22px 24px; }
+.rule.do { background: var(--card); box-shadow: var(--outline-card); }
+.rule.dont { background: var(--brown); color: var(--paper); }
+.rule h3 { font-size: 15px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+.rule ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+
+/* Logo */
+.logos { grid-template-columns: 1.4fr 1fr 1fr; }
+.logo-pane { border-radius: 24px; min-height: 200px; display: flex; flex-direction: column; justify-content: space-between; padding: 24px; gap: 18px; }
+.logo-pane .logo { font-size: clamp(56px, 7vw, 84px); }
+.logo-pane small { font-size: 14px; font-weight: 500; }
+.lp1 { background: var(--card); box-shadow: var(--outline-card); }
+.lp2 { background: var(--film); color: var(--paper); }
+.lp2 small { color: var(--sand); }
+.lp3 { background: var(--teal); color: var(--paper); }
+.lp1 .logo, .lp1 { color: var(--brown); }
+.logo-pane .logo.clear { font-size: clamp(40px, 5vw, 56px); align-self: flex-start; padding: .8em; outline: 2px dashed var(--rust); outline-offset: 0; }
+
+/* Colour */
+.swatches { grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); }
+.sw { border-radius: 24px; overflow: hidden; background: var(--card); box-shadow: var(--outline-card); display: flex; flex-direction: column; }
+.sw .chip { height: 128px; padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: inset 0 -2px 0 var(--brown); }
+.sw .chip b { font-family: var(--f-display); font-weight: 900; font-size: 30px; line-height: 1; }
+.sw .chip i { font-style: normal; font-size: 13px; font-weight: 600; }
+.sw .info { padding: 14px 18px 18px; font-size: 14.5px; display: flex; flex-direction: column; gap: 6px; }
+.sw .info .name { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; font-size: 16px; }
+.sw .info .name code { font-weight: 500; }
+.group-label { font-weight: 600; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; margin: 28px 0 14px; }
+.group-label:first-child { margin-top: 0; }
+.stripes { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 28px; }
+.stripes div { border-radius: 20px; background: var(--card); box-shadow: var(--outline-card); padding: 18px; font-size: 14.5px; }
+.stripes span { display: block; height: 24px; margin-bottom: 12px; border-radius: 6px; }
+
+/* Type */
+.type-row { display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: baseline; padding-block: 22px; border-bottom: 1px solid rgba(59,42,30,.15); }
+.type-row:first-child { padding-top: 0; }
+.type-row .spec { font-size: 14px; }
+.type-row .spec b { display: block; font-size: 15px; margin-bottom: 2px; }
+.type-row .s { min-width: 0; overflow-wrap: anywhere; }
+.t-display { font-family: var(--f-display); font-weight: 900; font-size: clamp(48px, 7vw, 96px); line-height: .95; letter-spacing: -0.03em; }
+.t-h1 { font-family: var(--f-display); font-weight: 900; font-size: clamp(38px, 5vw, 60px); line-height: 1; letter-spacing: -0.03em; }
+.t-h2 { font-family: var(--f-display); font-weight: 900; font-size: clamp(34px, 4vw, 46px); line-height: 1.05; letter-spacing: -1px; }
+.t-cap { font-family: var(--f-display); font-weight: 600; font-size: 24px; }
+.t-num { font-family: var(--f-display); font-weight: 900; font-size: 48px; line-height: 1; }
+.t-lead { font-size: 20px; }
+.t-body { font-size: 18px; }
+.t-h3 { font-size: 21px; font-weight: 600; }
+.t-btn { font-size: 18px; font-weight: 600; }
+.t-small { font-size: 14px; font-weight: 600; }
+.t-label { font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+.fonts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 36px; }
+.font-card { border-radius: 24px; padding: 24px; background: var(--card); box-shadow: var(--outline-card); }
+.font-card .big { font-size: 64px; line-height: 1; margin-bottom: 10px; }
+.font-card.fr .big { font-family: var(--f-display); font-weight: 900; }
+.font-card.ws .big { font-weight: 600; }
+.font-card p { font-size: 14.5px; }
+
+/* Components */
+.comp { border-radius: 28px; background: var(--card); box-shadow: var(--outline-card); padding: 28px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.comp > h3 { font-size: 15px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+.comp > p.note { font-size: 14.5px; }
+.comps { grid-template-columns: 1fr 1fr; }
+.comp.wide { grid-column: 1 / -1; }
+.btns { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.btn { display: inline-block; border-radius: 999px; padding: 16px 28px; font-weight: 600; font-size: 18px; line-height: 1.2; text-decoration: none; text-align: center; transition: transform .12s; }
+.btn:hover { transform: translateY(-2px); }
+.btn.primary { background: var(--rust); color: var(--surface); }
+.btn.ghost { box-shadow: inset 0 0 0 2px var(--brown); }
+.btn.dark { background: var(--brown); color: var(--paper); padding: 12px 22px; font-size: 17px; }
+.on-orange { background: var(--orange); border-radius: 20px; padding: 18px; display: flex; flex-wrap: wrap; gap: 12px; }
+.on-orange .btn { background: var(--paper); color: var(--brown); }
+.on-orange .mail { background: var(--espresso); color: var(--paper); border-radius: 999px; padding: 16px 24px; font-weight: 600; }
+.pills { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill { border-radius: 999px; padding: 6px 15px; font-weight: 600; font-size: 14px; }
+.p-teal { background: var(--teal); color: var(--paper); }
+.p-rust { background: var(--rust); color: var(--surface); }
+.p-mus { background: var(--mustard); color: var(--espresso); }
+.p-paper { background: var(--paper); color: var(--espresso); box-shadow: var(--outline-card); }
+.lang { display: inline-flex; border-radius: 999px; background: var(--brown); padding: 3px; align-self: flex-start; }
+.lang span { border-radius: 999px; padding: 5px 12px; font-weight: 600; font-size: 14px; color: var(--paper); }
+.lang span.on { background: var(--mustard); color: var(--espresso); }
+.product { background: var(--card); border-radius: 32px; padding: 32px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--outline-card); }
+.comp .product { background: var(--surface); }
+.product h4 { margin: 0; font-family: var(--f-display); font-weight: 900; font-size: 40px; letter-spacing: -1px; line-height: 1.05; }
+.product ul { margin: 0; padding-left: 20px; font-size: 16px; }
+.product .price { margin-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-weight: 600; }
+.steps-band { background: var(--brown); border-radius: 24px; padding: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+.step { border-radius: 24px; padding: 20px; color: var(--espresso); display: flex; flex-direction: column; gap: 6px; }
+.step b { font-family: var(--f-display); font-weight: 900; font-size: 40px; line-height: 1; }
+.step h4 { margin: 0; font-size: 18px; font-weight: 600; }
+.s1 { background: var(--orange); } .s2 { background: var(--mustard); } .s3 { background: var(--sage); } .s4 { background: var(--paper); }
+.photo-row { display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: center; padding-block: 12px; }
+.strip { width: 200px; background: var(--film); padding: 10px 26px; display: flex; flex-direction: column; gap: 9px; transform: rotate(-3deg); box-shadow: var(--shadow-soft);
+  background-image: repeating-linear-gradient(var(--paper) 0 8px, transparent 8px 19px), repeating-linear-gradient(var(--paper) 0 8px, transparent 8px 19px);
+  background-size: 9px 100%, 9px 100%; background-position: 9px 0, calc(100% - 9px) 0; background-repeat: no-repeat; }
+.shot { position: relative; height: 98px; overflow: hidden; }
+.shot img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.25) saturate(1.1); }
+.shot b { position: absolute; bottom: 5px; left: 7px; color: var(--mustard); font-size: 11px; font-weight: 600; letter-spacing: 1px; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+.pol { margin: 0; width: 200px; background: var(--surface); padding: 12px 12px 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow-photo); transform: rotate(1.5deg); }
+.pol div { height: 200px; overflow: hidden; }
+.pol img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; filter: sepia(0.2); }
+.pol figcaption { font-family: var(--f-display); font-weight: 600; font-size: 21px; text-align: center; }
+.compare { position: relative; width: min(340px, 100%); aspect-ratio: 3 / 2; overflow: hidden; border-radius: 20px; border: 6px solid var(--surface); box-shadow: var(--shadow-soft); background: var(--film); --pos: 50%; }
+.compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.compare .before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.compare .line { position: absolute; top: 0; bottom: 0; left: calc(var(--pos) - 2px); width: 4px; background: var(--paper); pointer-events: none; }
+.compare .knob { position: absolute; top: 50%; left: calc(var(--pos) - 20px); width: 40px; height: 40px; margin-top: -20px; border-radius: 50%; background: var(--mustard); border: 3px solid var(--paper); display: grid; place-items: center; pointer-events: none; }
+.compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.compare:has(input:focus-visible) { outline: 3px solid var(--teal); outline-offset: 4px; }
+
+/* Shape */
+.shapes { grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); }
+.shape { background: var(--card); box-shadow: var(--outline-card); border-radius: 20px; padding: 18px; font-size: 14.5px; display: flex; flex-direction: column; gap: 12px; }
+.shape .demo { height: 90px; background: var(--mustard); }
+.shape b { font-size: 15px; }
+
+/* Voice */
+.voice { grid-template-columns: 1fr 1fr; }
+.say { border-radius: 24px; padding: 24px; background: var(--card); box-shadow: var(--outline-card); }
+.say .lng { font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--teal); margin-bottom: 10px; }
+.say .q { font-family: var(--f-display); font-weight: 900; font-size: 32px; line-height: 1.05; letter-spacing: -0.02em; }
+.say .q em { font-style: normal; color: var(--rust); }
+.say p + p { margin-top: 8px; }
+.list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; max-width: 52em; }
+
+/* Footer */
+.foot-band { background: var(--orange); color: var(--espresso); }
+.foot-band .wrap { padding-block: 56px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
+.foot-band h2 { font-family: var(--f-display); font-weight: 900; font-size: clamp(36px, 5vw, 52px); letter-spacing: -0.03em; line-height: 1; }
+.foot-band .btn { background: var(--paper); color: var(--brown); }
+.film2 { height: 12px; background: linear-gradient(var(--mustard) 0 50%, var(--teal) 50% 100%); }
+footer { background: var(--film); color: var(--sand); padding: 20px 24px; text-align: center; font-size: 14px; }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding-block: 40px 56px; }
+  .hero-strip { transform: rotate(3deg); }
+  .head { grid-template-columns: 1fr; gap: 8px; }
+  .head .num { padding-top: 0; }
+  .body { margin-left: 0; }
+  .logos { grid-template-columns: 1fr 1fr; }
+  .logos .lp1:first-child { grid-column: 1 / -1; }
+  .comps, .voice, .fonts { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  section.block { padding-block: 56px; }
+  .toc { display: none; }
+  .logos { grid-template-columns: 1fr; }
+  .rules, .stripes { grid-template-columns: 1fr; }
+  .type-row { grid-template-columns: 1fr; gap: 8px; }
+  .comp { padding: 20px; }
+  .product { padding: 24px; }
+  .font-card .big { font-size: 52px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+</style>
+</head>
+<body>
+
+<div class="film-top" aria-hidden="true"></div>
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Slikai home"><i class="dot" aria-hidden="true"></i>Slikai</a>
+    <nav class="toc" aria-label="Brand kit sections">
+      <a href="#logo">Logo</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#components">Components</a><a href="#shape">Shape</a><a href="#photos">Photos</a><a href="#voice">Voice</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <span class="kicker">Brand kit v2 · Retro film</span>
+      <h1>Warm, nostalgic, <em>a little bit film.</em></h1>
+      <p>How Slikai looks and sounds: the logo, colours, type, components and photo rules behind slikai.me, the photo booth screens, the Backable raise page and anything printed with our name on it.</p>
+      <div class="meta"><span>Updated 2026-11-29</span><span>Fraunces + Work Sans</span><span>12 colours</span></div>
+    </div>
+    <div class="hero-strip" aria-hidden="true">
+      <div style="background: var(--orange)"></div>
+      <div style="background: var(--mustard)"></div>
+      <div style="background: var(--teal)"></div>
+      <div style="background: var(--sage)"></div>
+    </div>
+  </div>
+
+  <!-- 01 Logo -->
+  <section class="block" id="logo">
+    <div class="wrap">
+      <div class="head"><div class="num">01</div><div><h2>Logo</h2><p>"Slikai" in Fraunces 900 after a film-rings dot: the site's three-colour film stripe wrapped into a circle. It is a working draft built from type; a final mark will replace it.</p></div></div>
+      <div class="body">
+        <div class="grid logos">
+          <div class="logo-pane lp1"><span class="logo clear"><i class="dot" aria-hidden="true"></i>Slikai</span><small>On paper or card. Dashed line shows the clear space: the dot's diameter on every side.</small></div>
+          <div class="logo-pane lp2"><span class="logo"><i class="dot" aria-hidden="true"></i>Slikai</span><small>On film or brown: word in paper, dot unchanged.</small></div>
+          <div class="logo-pane lp1"><span class="logo" style="font-size: 34px"><i class="dot" aria-hidden="true"></i>Slikai</span><small>Header size: 34px.</small></div>
+        </div>
+        <div class="rings">
+          <span><i style="background: var(--teal)"></i>Centre: teal, to 42% of the radius</span>
+          <span><i style="background: var(--mustard)"></i>Ring: mustard, to 88%</span>
+          <span><i style="background: var(--orange)"></i>Outline: orange, the last 12%</span>
+        </div>
+        <div class="rules">
+          <div class="rule do"><h3>Do</h3><ul><li>Dot is 0.8× the type size, gap 0.28×.</li><li>Header size 34px, covers 48px and up.</li><li>Letter spacing -1px, line height 1.</li><li>Link it to the home page.</li></ul></div>
+          <div class="rule dont"><h3>Don't</h3><ul><li>Reorder or recolour the rings, or use the dot without the word (except as the social profile picture).</li><li>Set the word in another font or lowercase.</li><li>Tilt, stretch or outline it.</li><li>Put it on orange, mustard or teal (the rings disappear).</li><li>Add an AI sparkle.</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Colour -->
+  <section class="block" id="colour">
+    <div class="wrap">
+      <div class="head"><div class="num">02</div><div><h2>Colour</h2><p>Cream paper, 70s film colours and warm browns. Orange leads, then mustard, teal and sage. Each chip shows the text colour that goes on it and the contrast ratio.</p></div></div>
+      <div class="body">
+        <div class="group-label">Grounds and text</div>
+        <div class="grid swatches">
+          <div class="sw"><div class="chip" style="background:#F3E9D2;color:#3B2A1E"><b>Aa</b><i>brown 11.3:1</i></div><div class="info"><div class="name">paper <code>#F3E9D2</code></div>Page background.</div></div>
+          <div class="sw"><div class="chip" style="background:#FFFBF2;color:#3B2A1E"><b>Aa</b><i>brown 13.3:1</i></div><div class="info"><div class="name">card <code>#FFFBF2</code></div>Product cards, with a 2px brown outline.</div></div>
+          <div class="sw"><div class="chip" style="background:#FFFFFF;color:#3B2A1E"><b>Aa</b><i>brown 13.7:1</i></div><div class="info"><div class="name">surface <code>#FFFFFF</code></div>Photo frames and polaroids; white text on rust or teal.</div></div>
+          <div class="sw"><div class="chip" style="background:#3B2A1E;color:#F3E9D2"><b>Aa</b><i>paper 11.3:1</i></div><div class="info"><div class="name">brown <code>#3B2A1E</code></div>Main text. "How it works" band, dark buttons.</div></div>
+          <div class="sw"><div class="chip" style="background:#23180F;color:#F3E9D2"><b>Aa</b><i>paper 14.4:1</i></div><div class="info"><div class="name">espresso <code>#23180F</code></div>Text on orange, mustard and sage.</div></div>
+          <div class="sw"><div class="chip" style="background:#2A1D14;color:#E6D8BF"><b>Aa</b><i>sand 11.6:1</i></div><div class="info"><div class="name">film <code>#2A1D14</code></div>Film strip and footer.</div></div>
+        </div>
+        <div class="group-label">Film colours</div>
+        <div class="grid swatches">
+          <div class="sw"><div class="chip" style="background:#D9632B;color:#23180F"><b>Aa</b><i>espresso 4.8:1</i></div><div class="info"><div class="name">orange <code>#D9632B</code></div>Lead colour: contact band, step 1, logo rim. Never white text on it.</div></div>
+          <div class="sw"><div class="chip" style="background:#B4471A;color:#FFFFFF"><b>Aa</b><i>white 5.4:1</i></div><div class="info"><div class="name">rust <code>#B4471A</code></div>Primary button, wedding pill, headline highlight (large text only on paper).</div></div>
+          <div class="sw"><div class="chip" style="background:#E8B23A;color:#23180F"><b>Aa</b><i>espresso 9.0:1</i></div><div class="info"><div class="name">mustard <code>#E8B23A</code></div>Step 2, active language, slider knob, film labels.</div></div>
+          <div class="sw"><div class="chip" style="background:#2E6E6A;color:#F3E9D2"><b>Aa</b><i>paper 4.9:1</i></div><div class="info"><div class="name">teal <code>#2E6E6A</code></div>Hero tag, Photo Box pill, focus ring.</div></div>
+          <div class="sw"><div class="chip" style="background:#6FA8A2;color:#23180F"><b>Aa</b><i>espresso 6.5:1</i></div><div class="info"><div class="name">sage <code>#6FA8A2</code></div>Step 3 only.</div></div>
+          <div class="sw"><div class="chip" style="background:#E6D8BF;color:#2A1D14"><b>Aa</b><i>film 11.6:1</i></div><div class="info"><div class="name">sand <code>#E6D8BF</code></div>Footer text on film.</div></div>
+        </div>
+        <div class="stripes">
+          <div><span style="background: linear-gradient(var(--orange) 0 33%, var(--mustard) 33% 66%, var(--teal) 66% 100%)"></span><b>Film stripe</b>: a 12px band of orange, mustard and teal across the top of every page.</div>
+          <div><span style="background: linear-gradient(var(--mustard) 0 50%, var(--teal) 50% 100%)"></span><b>Closing stripe</b>: mustard and teal, between the last band and the footer.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Type -->
+  <section class="block" id="type">
+    <div class="wrap">
+      <div class="head"><div class="num">03</div><div><h2>Type</h2><p>Fraunces for anything that should feel like a poster. Work Sans for everything you read. Both are free on Google Fonts.</p></div></div>
+      <div class="body">
+        <div class="fonts">
+          <div class="font-card fr"><div class="big">Aa</div><p><b>Fraunces</b> · 900 and 600 · display, titles, product names, step numbers, captions</p></div>
+          <div class="font-card ws"><div class="big">Aa</div><p><b>Work Sans</b> · 400, 500, 600 · text, buttons, pills, labels</p></div>
+        </div>
+        <div class="type-row"><div class="spec"><b>display</b>Fraunces 900 · 96px · 0.95 · -0.03em · once per page</div><div class="s t-display">Slikaj. <span style="color: var(--rust)">Odaberi temu.</span> Ispiši.</div></div>
+        <div class="type-row"><div class="spec"><b>h1</b>Fraunces 900 · 60px · section titles</div><div class="s t-h1">Kako radi</div></div>
+        <div class="type-row"><div class="spec"><b>h2</b>Fraunces 900 · 46px · product names</div><div class="s t-h2">Photo Booth</div></div>
+        <div class="type-row"><div class="spec"><b>step-number</b>Fraunces 900 · 48px</div><div class="s t-num">1 2 3 4</div></div>
+        <div class="type-row"><div class="spec"><b>caption</b>Fraunces 600 · 24px · polaroids</div><div class="s t-cap">Vjenčanja</div></div>
+        <div class="type-row"><div class="spec"><b>lead</b>Work Sans 400 · 20px</div><div class="s t-lead">Photo booth s AI uređivanjem fotografija na licu mjesta.</div></div>
+        <div class="type-row"><div class="spec"><b>body</b>Work Sans 400 · 18px · 1.55</div><div class="s t-body">Gosti na ekranu biraju kako će im fotka izgledati.</div></div>
+        <div class="type-row"><div class="spec"><b>h3</b>Work Sans 600 · 21px · step titles</div><div class="s t-h3">Odaberi stil</div></div>
+        <div class="type-row"><div class="spec"><b>button</b>Work Sans 600 · 18px</div><div class="s t-btn">Provjeri termin</div></div>
+        <div class="type-row"><div class="spec"><b>small</b>Work Sans 600 · 14px · pills, footer</div><div class="s t-small">Najam za događaje u Hrvatskoj</div></div>
+        <div class="type-row"><div class="spec"><b>label</b>Work Sans 600 · 12px · 1px tracking · capitals</div><div class="s t-label">Original · Pirati · Fantasy · Anime</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Components -->
+  <section class="block" id="components">
+    <div class="wrap">
+      <div class="head"><div class="num">04</div><div><h2>Components</h2><p>The pieces the website is built from. Reuse them before inventing new ones.</p></div></div>
+      <div class="body">
+        <div class="grid comps">
+          <div class="comp wide">
+            <h3>Buttons</h3>
+            <div class="btns"><a class="btn primary" href="#components">Provjeri termin</a><a class="btn ghost" href="#components">Pogledaj ponudu</a><a class="btn dark" href="#components">Javi se za ponudu</a></div>
+            <div class="on-orange"><span class="mail">mate@slikai.me</span><a class="btn" href="#components">X: @slikaime</a></div>
+            <p class="note">Primary is rust with white text, one per view. Ghost has a 2px brown outline. Dark sits inside cards. On the orange band, buttons turn paper. All are pills, lift 2px on hover and go full width on phones.</p>
+          </div>
+          <div class="comp">
+            <h3>Pills and switch</h3>
+            <div class="pills"><span class="pill p-teal">Najam za događaje u Hrvatskoj</span><span class="pill p-rust">Za vjenčanja</span><span class="pill p-teal">Rođendani i ostalo</span><span class="pill p-paper">Prije</span><span class="pill p-mus">Poslije</span></div>
+            <div class="lang" aria-hidden="true"><span class="on">HR</span><span>EN</span></div>
+            <p class="note">One line, two to four words. Pills never tilt and never sit on orange.</p>
+          </div>
+          <div class="comp">
+            <h3>Product card</h3>
+            <div class="product">
+              <span class="pill p-rust" style="align-self:flex-start">Za vjenčanja</span>
+              <h4>Photo Booth</h4>
+              <ul><li>Ekran na dodir</li><li>Foto printer na licu mjesta</li></ul>
+              <div class="price">Cijena po događaju<a class="btn dark" href="#components">Javi se za ponudu</a></div>
+            </div>
+          </div>
+          <div class="comp wide">
+            <h3>Steps</h3>
+            <div class="steps-band">
+              <div class="step s1"><b>1</b><h4>Odaberi stil</h4></div>
+              <div class="step s2"><b>2</b><h4>Slikaj se</h4></div>
+              <div class="step s3"><b>3</b><h4>AI uređivanje</h4></div>
+              <div class="step s4"><b>4</b><h4>Ispis</h4></div>
+            </div>
+            <p class="note">Always on the brown band, always in this colour order, espresso text.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Shape -->
+  <section class="block" id="shape">
+    <div class="wrap">
+      <div class="head"><div class="num">05</div><div><h2>Shape and depth</h2><p>Soft and rounded, like a photo album. Shadows are warm and blurred, never hard.</p></div></div>
+      <div class="body">
+        <div class="grid shapes">
+          <div class="shape"><div class="demo" style="border-radius:999px"></div><b>radius-pill · 999px</b>Buttons, pills, switch.</div>
+          <div class="shape"><div class="demo" style="border-radius:24px; background: var(--orange)"></div><b>radius-step · 24px</b>Step cards.</div>
+          <div class="shape"><div class="demo" style="border-radius:28px; background: var(--teal)"></div><b>radius-frame · 28px</b>Before/after frame.</div>
+          <div class="shape"><div class="demo" style="border-radius:32px; background: var(--card); box-shadow: var(--outline-card)"></div><b>radius-card · 32px</b>Product cards.</div>
+          <div class="shape"><div class="demo" style="background: var(--surface); box-shadow: var(--shadow-soft)"></div><b>shadow-soft</b>Film strip, before/after.</div>
+          <div class="shape"><div class="demo" style="background: var(--surface); box-shadow: var(--shadow-photo)"></div><b>shadow-photo</b>Polaroids.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 Photos -->
+  <section class="block" id="photos">
+    <div class="wrap">
+      <div class="head"><div class="num">06</div><div><h2>Photos</h2><p>Real photos are the brand: they show what the booth does. Three formats, each used once per page.</p></div></div>
+      <div class="body">
+        <div class="photo-row">
+          <div class="strip">
+            <div class="shot"><img src="/img/strip-original.webp" alt="Original group photo" loading="lazy"><b>ORIGINAL</b></div>
+            <div class="shot"><img src="/img/strip-pirati.webp" alt="The same photo in the Pirates theme" loading="lazy"><b>PIRATI</b></div>
+            <div class="shot"><img src="/img/strip-anime.webp" alt="The same photo in the Anime theme" loading="lazy"><b>ANIME</b></div>
+          </div>
+          <div class="compare" id="compare">
+            <img src="/img/after-cavemen.webp" alt="After: the AI-edited photo" loading="lazy">
+            <img class="before" src="/img/before-group.webp" alt="Before: the original photo" loading="lazy">
+            <div class="line" aria-hidden="true"></div>
+            <div class="knob" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#23180F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6"></path><path d="M15 6l6 6-6 6"></path></svg></div>
+            <input type="range" min="0" max="100" value="50" aria-label="Compare the original and the AI-edited photo">
+          </div>
+          <figure class="pol"><div><img src="/img/event-wedding.jpg" alt="A wedding guest" loading="lazy"></div><figcaption>Vjenčanja</figcaption></figure>
+        </div>
+        <div class="rules">
+          <div class="rule do"><h3>Do</h3><ul><li>Film strip: the original plus three AI themes, labelled in capitals.</li><li>Before/after slider for the product demo, colours shown true.</li><li>Polaroids for event types, tilted -2 to 1.5 degrees.</li><li>A light sepia warm-up (0.2–0.25) on strip and polaroid photos.</li><li>Alt text in both languages.</li></ul></div>
+          <div class="rule dont"><h3>Don't</h3><ul><li>Show anyone who hasn't agreed to be shown publicly.</li><li>Use stock photos that look like stock.</li><li>Round the photo corners inside strips or polaroids.</li><li>Add filters beyond the sepia warm-up.</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 Voice -->
+  <section class="block" id="voice">
+    <div class="wrap">
+      <div class="head"><div class="num">07</div><div><h2>Voice</h2><p>Short, warm and direct. Say what the guest does, not how the system works.</p></div></div>
+      <div class="body">
+        <div class="grid voice">
+          <div class="say"><div class="lng">Hrvatski · customers</div><p class="q">Slikaj. <em>Odaberi temu.</em> Ispiši.</p><p style="margin-top:12px">Planiraš proslavu? Javi nam datum i vrstu događaja.</p></div>
+          <div class="say"><div class="lng">English · X, Backable, investors</div><p class="q">Snap. <em>Pick a theme.</em> Print.</p><p style="margin-top:12px">Planning a celebration? Send us your date and the type of event.</p></div>
+        </div>
+        <ul class="list" style="margin-top: 28px">
+          <li><b>Two languages, split by audience.</b> Croatian for customers, English for X, Backable and investors. Customer pages switch HR/EN, HR first.</li>
+          <li><b>Currency follows the audience.</b> EUR for customers, USD for investors, never both on one page. No price until it is confirmed: "Javi se za ponudu" / "Get a quote".</li>
+          <li><b>Headlines are verbs.</b> One sentence of intro, then the action.</li>
+          <li><b>Product names stay English.</b> "Photo Booth" and "Photo Box": capitalised, two words, never translated.</li>
+          <li><b>Warm, not twee.</b> No emoji, no exclamation marks in headlines, no jokes about the AI.</li>
+          <li><b>Never invent.</b> No made-up testimonials, event counts, partner logos or prices.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="foot-band">
+  <div class="wrap">
+    <h2>Questions about the brand?</h2>
+    <a class="btn" href="/#kontakt">Contact Slikai</a>
+  </div>
+</section>
+<div class="film2" aria-hidden="true"></div>
+<footer>© 2026 Slikai · Metković, Croatia · <a href="/">slikai.me</a></footer>
+
+<script>
+(function () {
+  var cmp = document.getElementById("compare");
+  if (!cmp) return;
+  var r = cmp.querySelector("input");
+  var upd = function () { cmp.style.setProperty("--pos", r.value + "%"); };
+  r.addEventListener("input", upd); upd();
+})();
+</script>
+</body>
+</html>
