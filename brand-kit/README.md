@@ -13,7 +13,7 @@ Slikai rents out photo booths with instant AI photo edits for weddings, birthday
 ## Visual foundations
 
 - **Ground and text.** Page background is `paper`. Product cards are `card`. Text on light grounds is `brown`. Text on colour fills (`orange`, `mustard`, `sage`) is `espresso`. Dark bands are `brown` ("How it works") and `film` (footer, film strip).
-- **Colour order.** `orange` is the lead fill (contact band, step 1, the logo dot's rim). Then `mustard`, `teal`, `sage`. `rust` is for the primary button, the wedding pill and the hero highlight line. Never put white text on `orange` (3.6:1); use `rust` when a fill needs white text.
+- **Colour order.** `orange` is the lead fill (contact band, step 1, the logo rings' rim). Then `mustard`, `teal`, `sage`. `rust` is for the primary button, the wedding pill and the hero highlight line. Never put white text on `orange` (3.6:1); use `rust` when a fill needs white text.
 - **Film stripe.** A 12px band of three equal stripes (`orange`, `mustard`, `teal`) tops the page. A two-stripe band (`mustard`, `teal`) sits above the footer.
 - **Corners.** Buttons, tags and pills are pills (`radius-pill`). Step cards `radius-step`, the before/after frame `radius-frame`, product cards `radius-card`. Photos inside film strips and polaroids stay square.
 - **Outlines.** Only one: a 2px `brown` inset outline (`outline-card`) on product cards and the ghost button. No other borders except the white photo frame (`border-photo`).
@@ -32,14 +32,15 @@ Slikai rents out photo booths with instant AI photo edits for weddings, birthday
 
 ## Logo
 
-- The logo is a film-rings dot followed by the word "Slikai" in Fraunces 900 (chosen 2026-11-29; it brings back the dot of the v1 logo). The dot is the site's film stripe wrapped into a circle: `teal` centre to 42% of the radius, `mustard` ring to 88%, and a thin `orange` outline for the last 12% (set 2026-11-29). Dot size is 0.8× the type size, gap 0.28×. See the Logo component.
-- Keep clear space equal to the dot's diameter on every side. Never stretch it, reorder or recolour the rings, use the dot without the word (the one exception is the social profile picture), or set the word in another font or in lowercase. On `brown` or `film` set the word in `paper`; the dot stays the same. Don't place it on `orange`, `mustard` or `teal`.
-- The logo is a working draft built from type. A final mark, if one is made, replaces it in this section and the Logo component.
+- The logo is the film-frame mark followed by the word "Slikai" in Fraunces 900 (final mark, chosen 2026-11-30; it replaces the film-rings dot used as a working draft on 2026-11-29). The mark is a square `film` frame with 4 sprocket holes cut through each of the top and bottom edges, holding the film rings: `teal` centre to 42% of the radius, `mustard` to 88%, `orange` for the last 12%. Mark size is 0.9× the type size, gap 0.28×. See the Logo component.
+- Files in `logo/`: `slikai-mark.svg` (light grounds), `slikai-mark-on-dark.svg` (frame in `paper` for `brown`, `film`, `espresso`), `slikai-mark-mono.svg` (one colour), `favicon.svg` (browser tab, no sprocket holes). The site serves copies at `/logo/` and `/favicon.svg`.
+- Keep clear space of half the mark's width on every side. Never stretch it, reorder or recolour the rings, change the number of sprocket holes, or set the word in another font or in lowercase. Use the mark alone only as an icon (profile picture, favicon, app icon). On `brown` or `film` use the on-dark mark and set the word in `paper`. Don't place it on `orange`, `mustard` or `teal`.
+- The word is live type, not outlined paths, so there is no single-file lockup yet. Outline it in a vector editor if a printer needs one.
 
 ## Social images
 
-- `social/pfp-1080.png`: profile picture for X, Instagram and TikTok (1080×1080). The film-rings dot alone on `paper`, 70% of the width, so it survives the round crop.
-- `social/x-banner-1500x500.png`: X header (1500×500). Film stripe on top, logo and "Photo booths with instant AI edits · slikai.me" centred, clear of the profile picture at the bottom left.
+- `social/pfp-1080.png`: profile picture for X, Instagram and TikTok (1080×1080). The film-frame mark alone on `paper`, 700px wide, so its corners survive the round crop.
+- `social/x-banner-1500x500.png`: X header (1500×500). Film stripe on top, logo and "Photo booths with instant AI edits" centred, clear of the profile picture at the bottom left.
 - Each PNG is rendered from the HTML file next to it (headless Edge or Chrome at the stated size). Edit the HTML, then re-render.
 
 ## Iconography

@@ -8,12 +8,14 @@
 <meta property="og:title" content="Slikai">
 <meta property="og:description" content="Photo booths with instant AI photo edits for weddings, birthdays and other events in Croatia.">
 <meta name="theme-color" content="#F3E9D2">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Work+Sans:wght@400;500;600&display=swap">
 <style>
 /* Retro film (brand kit v2): cream paper, warm film colours, Fraunces + Work Sans, pill buttons, soft shadows.
-   Logo: "Slikai" in Fraunces 900 after a film-rings dot (teal centre, mustard ring, thin orange outer ring: 42% / 88% / 12%).
+   Logo: film-frame mark (square film frame, 4 sprocket holes per edge, rings teal 42% / mustard 88% / orange 12%) before "Slikai" in Fraunces 900.
+   Source files: brand-kit/logo/.
    Layout: film-stripe top, hero with a film-strip of AI edits, 4-step flow, before/after slider, two product cards,
    three event photos, orange contact band. Colours and type come from brand-kit/tokens.json. */
 :root {
@@ -55,7 +57,7 @@ img { display: block; }
 .bar { position: sticky; top: 0; z-index: 20; background: var(--paper); }
 .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; }
 .logo { font-family: var(--f-display); font-weight: 900; font-size: 34px; letter-spacing: -1px; text-decoration: none; line-height: 1; display: inline-flex; align-items: center; gap: .28em; }
-.logo .dot { flex: none; width: .8em; height: .8em; border-radius: 50%; background: radial-gradient(circle closest-side, var(--teal) 0 42%, var(--mustard) 42% 88%, var(--orange) 88%); }
+.logo .mark { flex: none; width: .9em; height: .9em; }
 .nav { display: flex; align-items: center; gap: 26px; font-weight: 500; }
 .nav a.link { text-decoration: none; }
 .nav a.link:hover { color: var(--rust); }
@@ -169,7 +171,7 @@ footer { background: var(--film); color: var(--sand); padding: 20px 24px; text-a
 <div class="film" aria-hidden="true"></div>
 <header class="bar">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Slikai"><i class="dot" aria-hidden="true"></i>Slikai</a>
+    <a class="logo" href="#top" aria-label="Slikai"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path fill="#2A1D14" fill-rule="evenodd" d="M9 0H91A9 9 0 0 1 100 9V91A9 9 0 0 1 91 100H9A9 9 0 0 1 0 91V9A9 9 0 0 1 9 0ZM9.5 6h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM34.5 6h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM59.5 6h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM84.5 6h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM9.5 83h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM34.5 83h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM59.5 83h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM84.5 83h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5z"/><circle cx="50" cy="50" r="30" fill="#D9632B"/><circle cx="50" cy="50" r="26.4" fill="#E8B23A"/><circle cx="50" cy="50" r="12.6" fill="#2E6E6A"/></svg>Slikai</a>
     <nav class="nav" aria-label="Main">
       <a class="link" href="#kako"><span class="hr">Kako radi</span><span class="en">How it works</span></a>
       <a class="link" href="#ponuda"><span class="hr">Ponuda</span><span class="en">Products</span></a>

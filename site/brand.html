@@ -6,6 +6,7 @@
 <title>Slikai brand kit</title>
 <meta name="description" content="Slikai brand kit v2 (Retro film): logo, colours, type, components, photos and voice.">
 <meta name="theme-color" content="#F3E9D2">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Work+Sans:wght@400;500;600&display=swap">
@@ -33,7 +34,10 @@ code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-siz
 .wrap { max-width: 1180px; margin: 0 auto; padding-inline: max(24px, env(safe-area-inset-left, 0px)); }
 .film-top { height: 12px; background: linear-gradient(var(--orange) 0 33%, var(--mustard) 33% 66%, var(--teal) 66% 100%); }
 .logo { font-family: var(--f-display); font-weight: 900; letter-spacing: -1px; line-height: 1; text-decoration: none; display: inline-flex; align-items: center; gap: .28em; }
-.logo .dot { flex: none; width: .8em; height: .8em; border-radius: 50%; background: radial-gradient(circle closest-side, var(--teal) 0 42%, var(--mustard) 42% 88%, var(--orange) 88%); }
+.logo .mark { flex: none; width: .9em; height: .9em; --frame: var(--film); }
+.files { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; font-size: 14.5px; font-weight: 500; }
+.files a { border-radius: 999px; padding: 6px 14px; box-shadow: var(--outline-card); text-decoration: none; }
+.files a:hover { color: var(--rust); }
 .rings { display: flex; flex-wrap: wrap; gap: 14px 22px; margin-top: 20px; font-size: 14.5px; align-items: center; }
 .rings span { display: inline-flex; align-items: center; gap: 8px; }
 .rings i { width: 18px; height: 18px; border-radius: 50%; flex: none; }
@@ -82,9 +86,10 @@ section.block { padding-block: 72px; border-top: 1px solid rgba(59,42,30,.15); s
 .lp1 { background: var(--card); box-shadow: var(--outline-card); }
 .lp2 { background: var(--film); color: var(--paper); }
 .lp2 small { color: var(--sand); }
+.lp2 .logo .mark { --frame: var(--paper); }
 .lp3 { background: var(--teal); color: var(--paper); }
 .lp1 .logo, .lp1 { color: var(--brown); }
-.logo-pane .logo.clear { font-size: clamp(40px, 5vw, 56px); align-self: flex-start; padding: .8em; outline: 2px dashed var(--rust); outline-offset: 0; }
+.logo-pane .logo.clear { font-size: clamp(40px, 5vw, 56px); align-self: flex-start; padding: .45em; outline: 2px dashed var(--rust); outline-offset: 0; }
 
 /* Colour */
 .swatches { grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); }
@@ -226,10 +231,11 @@ footer { background: var(--film); color: var(--sand); padding: 20px 24px; text-a
 </head>
 <body>
 
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 100 100"><path style="fill: var(--frame, #2A1D14)" fill-rule="evenodd" d="M9 0H91A9 9 0 0 1 100 9V91A9 9 0 0 1 91 100H9A9 9 0 0 1 0 91V9A9 9 0 0 1 9 0ZM9.5 6h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM34.5 6h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM59.5 6h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM84.5 6h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM9.5 83h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM34.5 83h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM59.5 83h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM84.5 83h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5z"/><circle cx="50" cy="50" r="30" fill="#D9632B"/><circle cx="50" cy="50" r="26.4" fill="#E8B23A"/><circle cx="50" cy="50" r="12.6" fill="#2E6E6A"/></symbol></svg>
 <div class="film-top" aria-hidden="true"></div>
 <header class="bar">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="Slikai home"><i class="dot" aria-hidden="true"></i>Slikai</a>
+    <a class="logo" href="/" aria-label="Slikai home"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Slikai</a>
     <nav class="toc" aria-label="Brand kit sections">
       <a href="#logo">Logo</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#components">Components</a><a href="#shape">Shape</a><a href="#photos">Photos</a><a href="#voice">Voice</a>
     </nav>
@@ -242,7 +248,7 @@ footer { background: var(--film); color: var(--sand); padding: 20px 24px; text-a
       <span class="kicker">Brand kit v2 · Retro film</span>
       <h1>Warm, nostalgic, <em>a little bit film.</em></h1>
       <p>How Slikai looks and sounds: the logo, colours, type, components and photo rules behind slikai.me, the photo booth screens, the Backable raise page and anything printed with our name on it.</p>
-      <div class="meta"><span>Updated 2026-11-29</span><span>Fraunces + Work Sans</span><span>12 colours</span></div>
+      <div class="meta"><span>Updated 2026-11-30</span><span>Fraunces + Work Sans</span><span>12 colours</span></div>
     </div>
     <div class="hero-strip" aria-hidden="true">
       <div style="background: var(--orange)"></div>
@@ -255,12 +261,18 @@ footer { background: var(--film); color: var(--sand); padding: 20px 24px; text-a
   <!-- 01 Logo -->
   <section class="block" id="logo">
     <div class="wrap">
-      <div class="head"><div class="num">01</div><div><h2>Logo</h2><p>"Slikai" in Fraunces 900 after a film-rings dot: the site's three-colour film stripe wrapped into a circle. It is a working draft built from type; a final mark will replace it.</p></div></div>
+      <div class="head"><div class="num">01</div><div><h2>Logo</h2><p>A square film frame with four sprocket holes on each edge, holding the film rings: the site's three-colour stripe wrapped into a circle. It sits before "Slikai" in Fraunces 900. Final mark, chosen 2026-11-30.</p></div></div>
       <div class="body">
         <div class="grid logos">
-          <div class="logo-pane lp1"><span class="logo clear"><i class="dot" aria-hidden="true"></i>Slikai</span><small>On paper or card. Dashed line shows the clear space: the dot's diameter on every side.</small></div>
-          <div class="logo-pane lp2"><span class="logo"><i class="dot" aria-hidden="true"></i>Slikai</span><small>On film or brown: word in paper, dot unchanged.</small></div>
-          <div class="logo-pane lp1"><span class="logo" style="font-size: 34px"><i class="dot" aria-hidden="true"></i>Slikai</span><small>Header size: 34px.</small></div>
+          <div class="logo-pane lp1"><span class="logo clear"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Slikai</span><small>On paper or card. Dashed line shows the clear space: half the mark's width on every side.</small></div>
+          <div class="logo-pane lp2"><span class="logo"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Slikai</span><small>On film or brown: frame and word in paper, rings unchanged.</small></div>
+          <div class="logo-pane lp1"><span class="logo" style="font-size: 34px"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Slikai</span><small>Header size: 34px.</small></div>
+        </div>
+        <div class="files">
+          <a href="/logo/slikai-mark.svg" download>Mark, light grounds (SVG)</a>
+          <a href="/logo/slikai-mark-on-dark.svg" download>Mark, dark grounds (SVG)</a>
+          <a href="/logo/slikai-mark-mono.svg" download>Mark, one colour (SVG)</a>
+          <a href="/favicon.svg" download>Favicon (SVG)</a>
         </div>
         <div class="rings">
           <span><i style="background: var(--teal)"></i>Centre: teal, to 42% of the radius</span>
@@ -268,8 +280,8 @@ footer { background: var(--film); color: var(--sand); padding: 20px 24px; text-a
           <span><i style="background: var(--orange)"></i>Outline: orange, the last 12%</span>
         </div>
         <div class="rules">
-          <div class="rule do"><h3>Do</h3><ul><li>Dot is 0.8× the type size, gap 0.28×.</li><li>Header size 34px, covers 48px and up.</li><li>Letter spacing -1px, line height 1.</li><li>Link it to the home page.</li></ul></div>
-          <div class="rule dont"><h3>Don't</h3><ul><li>Reorder or recolour the rings, or use the dot without the word (except as the social profile picture).</li><li>Set the word in another font or lowercase.</li><li>Tilt, stretch or outline it.</li><li>Put it on orange, mustard or teal (the rings disappear).</li><li>Add an AI sparkle.</li></ul></div>
+          <div class="rule do"><h3>Do</h3><ul><li>Mark is 0.9× the type size, gap 0.28×.</li><li>Header size 34px, covers 48px and up.</li><li>Letter spacing -1px, line height 1.</li><li>Use the mark alone only as an icon: profile picture, favicon, app icon.</li><li>Use the one-colour file for single-colour print.</li><li>Link it to the home page.</li></ul></div>
+          <div class="rule dont"><h3>Don't</h3><ul><li>Reorder or recolour the rings, or change the number of sprocket holes.</li><li>Leave the dark frame on a dark ground: use the dark-grounds file.</li><li>Set the word in another font or lowercase.</li><li>Tilt, stretch or outline it.</li><li>Put it on orange, mustard or teal.</li><li>Add an AI sparkle.</li></ul></div>
         </div>
       </div>
     </div>
