@@ -145,7 +145,9 @@ img { display: block; }
 .contact h2 { font-size: clamp(44px, 7vw, 68px); letter-spacing: -0.03em; line-height: 1; }
 .contact p { font-size: 19px; max-width: 40ch; }
 .reach { flex: 0 1 360px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-.reach .mail { background: var(--espresso); color: var(--paper); border-radius: 999px; padding: 16px 24px; font-weight: 600; font-size: 18px; text-align: center; overflow-wrap: anywhere; }
+.reach .mail { display: block; background: var(--espresso); color: var(--paper); border-radius: 999px; padding: 16px 24px; font-weight: 600; font-size: 18px; text-align: center; text-decoration: none; overflow-wrap: anywhere; transition: transform 120ms; }
+.reach .mail:hover { transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .reach .mail { transition: none; } .reach .mail:hover { transform: none; } }
 .reach .btn { background: var(--paper); color: var(--brown); }
 .film2 { height: 12px; background: linear-gradient(var(--mustard) 0 50%, var(--teal) 50% 100%); }
 footer { background: var(--film); color: var(--sand); padding: 20px 24px; text-align: center; font-size: 14px; }
@@ -302,8 +304,7 @@ footer { background: var(--film); color: var(--sand); padding: 20px 24px; text-a
       <p><span class="hr">Javi nam datum i vrstu događaja, a mi se javljamo s ponudom.</span><span class="en">Send us your date and the type of event, and we will get back to you with an offer.</span></p>
     </div>
     <div class="reach">
-      <!-- TODO: mate@slikai.me must exist (Google Workspace) before it becomes a mailto link. -->
-      <div class="mail">mate@slikai.me</div>
+      <a class="mail" href="mailto:info@slikai.me">info@slikai.me</a>
       <a class="btn" href="https://x.com/slikaime" target="_blank" rel="noopener">X: @slikaime</a>
       <a class="btn" href="https://www.instagram.com/slikai_me/" target="_blank" rel="noopener">Instagram: @slikai_me</a>
       <a class="btn" href="https://www.tiktok.com/@slikaime" target="_blank" rel="noopener">TikTok: @slikaime</a>
