@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Slikai Photo Box, 3D concept model</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,900&family=Work+Sans:wght@600&display=block">
+<style>
+/* Embedded on /raise in an iframe. White, gloss, landscape concept model of the Photo Box.
+   Light grey backdrop (the page's --soft) so the white box reads. Built from the Photo Box viewer (photo-box/share-pack/3d-viewer/photo-box-3d.html), cut down to the
+   white no-logo version. Drag turns it; on phones a sideways swipe turns it and an up/down swipe
+   scrolls the page. No zoom, so the page scroll is never caught. Sizes in mm. */
+html, body { margin: 0; height: 100%; background: #F6F6F4; overflow: hidden; }
+#stage { position: absolute; inset: 0; cursor: grab; }
+#stage:active { cursor: grabbing; }
+canvas { display: block; touch-action: pan-y; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script>
+// Axes: x = width (left side at 0, print side at 577), y = height (bottom at 0, top at 345),
+// z = depth (front at 0, back at -300).
+const W = 577, H = 345, D = 300, T = 3;
+const SCREEN = { w: 531, h: 299 };
+const PROFILE = 20;
+const HOUSING = { w: 140, h: 95, d: 120 };
+const LENS = { cy: H + 45, r: 35 };
+const HANDLE = { w: 140, d: 45, depth: 35, cz: -D / 2 };
+const SLOT = { len: 165, h: 15, cz: -161, cy: 93 };
+
+THREE.ColorManagement.legacyMode = false;
+const stage = document.getElementById("stage");
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.NoToneMapping;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color("#F6F6F4");
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(30, 1, 10, 20000);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.enableZoom = false;
+controls.enablePan = false;
+controls.minPolarAngle = Math.PI * 0.18;
+controls.maxPolarAngle = Math.PI * 0.495;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 1.2;
+renderer.domElement.style.touchAction = "pan-y";   // OrbitControls sets "none"; keep page scrolling on phones
+controls.addEventListener("start", () => { controls.autoRotate = false; });
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0xd9d2c6, 0.2));
+const key = new THREE.DirectionalLight(0xffffff, 0.6);
+key.position.set(900, 1000, 1300); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+Object.assign(key.shadow.camera, { left: -900, right: 900, top: 900, bottom: -900, near: 100, far: 4000 });
+key.shadow.radius = 6; key.shadow.bias = -0.0004;
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xffffff, 0.4);
+rim.position.set(-900, 900, -1300); scene.add(rim);
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.ShadowMaterial({ opacity: 0.14 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+// White gloss panels, white lens housing, teal surround around the print slot
+const gloss = m => Object.assign(m, { roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 0.45 });
+const panelMat = gloss(new THREE.MeshPhysicalMaterial({ color: "#FFFFFF" }));
+const housingMat = gloss(new THREE.MeshPhysicalMaterial({ color: "#FFFFFF" }));
+const accentMat = gloss(new THREE.MeshPhysicalMaterial({ color: "#2E6E6A" }));
+const blackFrameMat = new THREE.MeshStandardMaterial({ color: "#151210", metalness: 0.55, roughness: 0.42 });
+const darkMat = new THREE.MeshStandardMaterial({ color: "#1a1613", roughness: 0.85, side: THREE.BackSide });
+const holeMat = new THREE.MeshStandardMaterial({ color: "#0d0b0a", roughness: 0.9 });
+const hingeMat = new THREE.MeshStandardMaterial({ color: "#2a2623", metalness: 0.6, roughness: 0.4 });
+
+const box = new THREE.Group();
+scene.add(box);
+box.position.set(-W / 2, 0, D / 2);
+
+function cuboid(x0, x1, y0, y1, z0, z1, mat, shadow = true) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), mat);
+  m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+  m.castShadow = shadow; m.receiveShadow = shadow;
+  box.add(m); return m;
+}
+function roundRect(path, x, y, w, h, r) {
+  path.moveTo(x + r, y); path.lineTo(x + w - r, y); path.quadraticCurveTo(x + w, y, x + w, y + r);
+  path.lineTo(x + w, y + h - r); path.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  path.lineTo(x + r, y + h); path.quadraticCurveTo(x, y + h, x, y + h - r);
+  path.lineTo(x, y + r); path.quadraticCurveTo(x, y, x + r, y); return path;
+}
+function plate(outer, holes, depth, mat) {
+  const s = new THREE.Shape(); roundRect(s, ...outer);
+  holes.forEach(h => { const p = new THREE.Path(); roundRect(p, ...h); s.holes.push(p); });
+  const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: false, curveSegments: 12 });
+  const m = new THREE.Mesh(g, mat); m.castShadow = true; m.receiveShadow = true; return m;
+}
+
+// Bottom, left side, back door
+cuboid(0, W, 0, T, -D, 0, panelMat);
+cuboid(0, T, T, H - T, -D + T, 0, panelMat);
+cuboid(0, W, 0, H, -D, -D + T, panelMat);
+
+// Top, with the recessed carry handle
+{
+  const hx = (W - HANDLE.w) / 2, hz = HANDLE.cz - HANDLE.d / 2;
+  const top = plate([0, -D + T, W, D - T, 0.01], [[hx, hz, HANDLE.w, HANDLE.d, 12]], T, panelMat);
+  top.geometry.rotateX(Math.PI / 2); top.position.y = H; box.add(top);
+  cuboid(hx, hx + HANDLE.w, H - T - HANDLE.depth, H - T, hz, hz + HANDLE.d, darkMat, false);
+}
+
+// Right side with the print slot
+{
+  const su = -SLOT.cz - SLOT.len / 2, sy = SLOT.cy - SLOT.h / 2;
+  const onC = base => new THREE.Matrix4().set(0, 0, 1, base, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 0, 1);
+  const right = plate([0.0, T, D - T, H - 2 * T, 0.01], [[su, sy, SLOT.len, SLOT.h, 6]], T, panelMat);
+  right.geometry.applyMatrix4(onC(W - T)); box.add(right);
+  cuboid(W - T - 30, W - T, sy, sy + SLOT.h, SLOT.cz - SLOT.len / 2, SLOT.cz + SLOT.len / 2, darkMat, false);
+  const ring = plate([su - 16, sy - 16, SLOT.len + 32, SLOT.h + 32, 23.5], [[su, sy, SLOT.len, SLOT.h, 6]], 1.2, accentMat);
+  ring.geometry.applyMatrix4(onC(W)); box.add(ring);
+}
+
+// Front: black aluminium frame around the screen
+{
+  const x0 = T, x1 = W - T, y0 = T, y1 = H - T, z0 = -PROFILE;
+  cuboid(x0, x1, y1 - PROFILE, y1, z0, 0, blackFrameMat);
+  cuboid(x0, x1, y0, y0 + PROFILE, z0, 0, blackFrameMat);
+  cuboid(x0, x0 + PROFILE, y0 + PROFILE, y1 - PROFILE, z0, 0, blackFrameMat);
+  cuboid(x1 - PROFILE, x1, y0 + PROFILE, y1 - PROFILE, z0, 0, blackFrameMat);
+  cuboid(x0 + PROFILE, x1 - PROFILE, y0 + PROFILE, y1 - PROFILE, z0 - 2, z0, holeMat, false);
+}
+
+// Screen content
+function screenTexture() {
+  const c = document.createElement("canvas");
+  c.width = 2124; c.height = 1196;
+  const g = c.getContext("2d");
+  const grd = g.createLinearGradient(0, 0, c.width, c.height);
+  grd.addColorStop(0, "#2A1D14"); grd.addColorStop(1, "#140d08");
+  g.fillStyle = grd; g.fillRect(0, 0, c.width, c.height);
+  const cols = ["#D9632B", "#E8B23A", "#2E6E6A", "#6FA8A2"], names = ["Original", "Pirates", "Fantasy", "Anime"];
+  g.fillStyle = "#FFFBF2"; g.textBaseline = "alphabetic";
+  g.font = "900 150px Fraunces"; g.fillText("Pick a theme.", 130, 300);
+  g.font = "600 56px 'Work Sans'"; g.fillStyle = "#E6D8BF"; g.fillText("Tap a style, then smile at the camera above.", 136, 400);
+  const tw = 420, th = 470, gap = 40, x0 = 130, y0 = 520;
+  cols.forEach((col, i) => {
+    const x = x0 + i * (tw + gap);
+    g.fillStyle = col; g.beginPath(); g.roundRect ? g.roundRect(x, y0, tw, th, 28) : g.rect(x, y0, tw, th); g.fill();
+    g.fillStyle = "#23180F"; g.font = "600 46px 'Work Sans'"; g.fillText(names[i], x + 30, y0 + th - 34);
+  });
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t;
+}
+const screenMat = new THREE.MeshPhysicalMaterial({ color: 0x000000, emissive: 0xffffff, emissiveIntensity: 1, roughness: 0.05, clearcoat: 0.6, clearcoatRoughness: 0.02 });
+const screen = new THREE.Mesh(new THREE.PlaneGeometry(SCREEN.w, SCREEN.h), screenMat);
+screen.position.set(W / 2, H / 2, -1.5); box.add(screen);
+
+// Lens housing on top, at the front edge, with the lens set back 12 mm
+{
+  const hx = (W - HOUSING.w) / 2;
+  const ex = W / 2, rx = 50, ry = 38;
+  const outline = sh => {
+    sh.moveTo(hx, H); sh.lineTo(hx + HOUSING.w, H); sh.lineTo(hx + HOUSING.w, H + HOUSING.h - 16);
+    sh.quadraticCurveTo(hx + HOUSING.w, H + HOUSING.h, hx + HOUSING.w - 16, H + HOUSING.h); sh.lineTo(hx + 16, H + HOUSING.h);
+    sh.quadraticCurveTo(hx, H + HOUSING.h, hx, H + HOUSING.h - 16); sh.lineTo(hx, H); return sh;
+  };
+  const s = outline(new THREE.Shape());
+  const front = outline(new THREE.Shape());
+  const hole = new THREE.Path(); hole.absellipse(ex, LENS.cy, rx, ry, 0, Math.PI * 2, true);
+  front.holes.push(hole);
+  const fp = new THREE.Mesh(new THREE.ExtrudeGeometry(front, { depth: 12, bevelEnabled: false, curveSegments: 48 }), housingMat);
+  fp.position.z = -12; fp.castShadow = true; box.add(fp);
+  const body = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: HOUSING.d - 12, bevelEnabled: false, curveSegments: 16 }), housingMat);
+  body.position.z = -HOUSING.d; body.castShadow = true; body.receiveShadow = true; box.add(body);
+  const back = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape().absellipse(ex, LENS.cy, rx, ry, 0, Math.PI * 2)), holeMat);
+  back.position.z = -11.9; box.add(back);
+  const barrel = new THREE.Mesh(new THREE.CylinderGeometry(LENS.r, LENS.r, 6, 48), new THREE.MeshStandardMaterial({ color: "#111", roughness: 0.5, metalness: 0.3 }));
+  barrel.rotation.x = Math.PI / 2; barrel.position.set(ex, LENS.cy, -9); box.add(barrel);
+  const glass = new THREE.Mesh(new THREE.CircleGeometry(LENS.r - 7, 48), new THREE.MeshPhysicalMaterial({ color: "#0b1630", roughness: 0.02, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0 }));
+  glass.position.set(ex, LENS.cy, -5.9); box.add(glass);
+}
+
+// Back door: hinges, finger pull, cable hole
+{
+  [70, H - 110].forEach(y => {
+    const h = new THREE.Mesh(new THREE.CylinderGeometry(5, 5, 40, 20), hingeMat);
+    h.position.set(4, y + 20, -D - 1); h.castShadow = true; box.add(h);
+  });
+  const pull = new THREE.Mesh(new THREE.BoxGeometry(14, 80, 2), holeMat); pull.position.set(W - 30, H / 2, -D - 0.6); box.add(pull);
+  const grommet = new THREE.Mesh(new THREE.RingGeometry(9, 15, 40), hingeMat); grommet.rotation.y = Math.PI; grommet.position.set(40, 40, -D - 0.6); box.add(grommet);
+  const cable = new THREE.Mesh(new THREE.CircleGeometry(9, 40), holeMat); cable.rotation.y = Math.PI; cable.position.set(40, 40, -D - 0.5); box.add(cable);
+}
+
+// Three-quarter view from the front and the print side
+const CENTER = new THREE.Vector3(0, H * 0.55, 0);
+const HERO = new THREE.Vector3(1050, 640, 1400);
+function frame() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+  // Step back on narrow frames so the whole box fits as it turns
+  const dist = HERO.length() * 0.84 * Math.max(1, 1.6 / camera.aspect);
+  const dir = camera.position.clone().sub(controls.target);
+  if (dir.lengthSq() === 0) dir.copy(HERO);
+  camera.position.copy(CENTER).add(dir.setLength(dist));
+  controls.target.copy(CENTER); controls.update();
+}
+window.addEventListener("resize", frame);
+
+// Only draw while the model is on screen
+let visible = true;
+if ("IntersectionObserver" in window) new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(stage);
+
+document.fonts.load("900 100px Fraunces").then(() => document.fonts.load("600 40px 'Work Sans'")).catch(() => {}).finally(() => {
+  screenMat.map = screenTexture(); screenMat.emissiveMap = screenMat.map; screenMat.needsUpdate = true;
+  frame();
+  (function loop() { if (visible) { controls.update(); renderer.render(scene, camera); } requestAnimationFrame(loop); })();
+  window.__ready = true;
+});
+</script>
+</body>
+</html>

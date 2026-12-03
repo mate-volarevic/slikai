@@ -1,0 +1,24 @@
+# Slikai
+
+> Slikai rents out photo booths with instant AI photo edits for weddings, birthdays and other events in Croatia. Guests pick a theme on screen, take a photo, and leave with an AI-edited print. Based in Metković, Croatia. The website is in Croatian and English.
+
+Croatian search terms for this service: photo booth najam, iznajmljivanje photo bootha, najam foto bootha, iznajmljivanje foto bootha, photo booth za svadbe, photo booth za vjenčanje, foto booth za vjenčanje, foto booth za svadbe.
+
+## Pages
+
+- [Home page in Markdown](https://slikai.me/index.md): what Slikai is, how it works, the two products, and how to book.
+- [Home page](https://slikai.me/): the same content as a web page, in Croatian and English.
+
+## Optional
+
+- [Investors](https://slikai.me/raise): Slikai's Backable raise, for investors only. Not relevant to customers booking an event.
+
+## Where Slikai works
+
+- Photo Box (small, portable): all of Croatia.
+- Photo Booth (large, human-height screen, for weddings): Dalmatia for now; the whole country is planned within the next six months.
+
+## Booking
+
+- Prices are per event and given on request. To book or ask for a quote, email info@slikai.me with the date and the type of event.
+- Social accounts: X [@slikaime](https://x.com/slikaime), Instagram [@slikai_me](https://www.instagram.com/slikai_me/), TikTok [@slikaime](https://www.tiktok.com/@slikaime).

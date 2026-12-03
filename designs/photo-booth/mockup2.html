@@ -1,0 +1,132 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Slikai Photo Booth mockup 2</title>
+<style>
+html,body{margin:0;background:#ECE8E2}
+svg{display:block;width:1600px;height:1000px;font-family:"Segoe UI",Arial,sans-serif}
+.t{font:800 34px Georgia,serif;fill:#23180F}
+.s{font-size:15px;fill:#3B2A1E}
+.l{font-size:15px;fill:#23180F;font-weight:600}
+</style></head><body>
+<svg id="s" viewBox="0 0 1600 1000" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+// Mockup only: sizes in mm are approximate. 1 mm = K px.
+const K = 0.37, FLOOR = 920;
+const svg = document.getElementById("s"), NS = "http://www.w3.org/2000/svg";
+function el(tag, a, p = svg) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; }
+function txt(x, y, s, cls = "s", ex = {}) { const t = el("text", Object.assign({ x, y, class: cls }, ex)); t.textContent = s; return t; }
+el("defs", {}).innerHTML = `
+  <linearGradient id="enc" x1="0" x2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EFEBE5"/></linearGradient>
+  <linearGradient id="encS" x1="0" x2="1"><stop offset="0" stop-color="#F3F0EA"/><stop offset="1" stop-color="#E4DFD7"/></linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2522"/><stop offset=".45" stop-color="#151210"/><stop offset="1" stop-color="#0d0b0a"/></linearGradient>
+  <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A1D14"/><stop offset="1" stop-color="#140d08"/></linearGradient>
+  <linearGradient id="oak" x1="0" x2="1"><stop offset="0" stop-color="#C99D70"/><stop offset="1" stop-color="#9C7048"/></linearGradient>
+  <linearGradient id="col" x1="0" x2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DDD7CE"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>`;
+
+// Sizes (mm, approximate)
+const SCR = { w: 398, h: 708 };              // 32" 16:9, portrait
+const TOPX = 190, BOTX = 270, BEZ = 10;       // black glass above (camera) and below (printer) the screen
+const RIM = 46;                               // white border around the black front
+const GLASS = { w: SCR.w + 2 * BEZ, h: TOPX + SCR.h + BOTX };
+const ENC = { w: GLASS.w + 2 * RIM, h: GLASS.h + 2 * RIM, d: 270, y0: 770, r: 44 };
+const TOP = ENC.y0 + ENC.h;
+const SCR_Y0 = ENC.y0 + RIM + BOTX;           // bottom edge of the screen
+const CAM_Y = SCR_Y0 + SCR.h + TOPX / 2 + 5;  // lens centre
+const SLOT_Y = ENC.y0 + RIM + 120;            // print slot centre
+
+function view(cx) { return { X: x => cx + x * K, Y: y => FLOOR - y * K, L: v => v * K }; }
+
+function frontEnclosure(X, Y, L) {
+  el("rect", { x: X(-ENC.w / 2), y: Y(TOP), width: L(ENC.w), height: L(ENC.h), rx: L(ENC.r), fill: "url(#enc)", stroke: "#D8D2C8", "stroke-width": 1.5 });
+  const gx = X(-GLASS.w / 2), gy = Y(ENC.y0 + RIM + GLASS.h);
+  el("rect", { x: gx, y: gy, width: L(GLASS.w), height: L(GLASS.h), rx: 5, fill: "url(#glass)" });
+  // screen
+  const sx = X(-SCR.w / 2), sy = Y(SCR_Y0 + SCR.h), sw = L(SCR.w), sh = L(SCR.h);
+  el("rect", { x: sx, y: sy, width: sw, height: sh, fill: "url(#scr)" });
+  txt(sx + 14, sy + 42, "Pick a", "t", { style: "font-size:25px;fill:#FFFBF2" });
+  txt(sx + 14, sy + 69, "theme.", "t", { style: "font-size:25px;fill:#FFFBF2" });
+  txt(sx + 15, sy + 88, "Tap a style, then smile.", "s", { style: "font-size:10px;fill:#E6D8BF" });
+  const cols = ["#D9632B", "#E8B23A", "#2E6E6A", "#6FA8A2"], names = ["Original", "Pirates", "Fantasy", "Anime"];
+  const tw = (sw - 14 * 3) / 2, th = (sh - 104 - 14 * 3) / 2;
+  cols.forEach((c, i) => {
+    const x = sx + 14 + (i % 2) * (tw + 14), y = sy + 102 + Math.floor(i / 2) * (th + 14);
+    el("rect", { x, y, width: tw, height: th, rx: 6, fill: c });
+    txt(x + 8, y + th - 8, names[i], "s", { style: "font-size:10px;fill:#23180F;font-weight:600" });
+  });
+  // hidden camera: only the lens glints through the black glass
+  el("circle", { cx: X(0), cy: Y(CAM_Y), r: L(30), fill: "#0a0908", stroke: "#2b2724", "stroke-width": 2 });
+  el("circle", { cx: X(0), cy: Y(CAM_Y), r: L(17), fill: "#101a2c" });
+  el("circle", { cx: X(-7), cy: Y(CAM_Y + 7), r: L(4), fill: "#fff", opacity: .35 });
+  // print slot in the black glass under the screen
+  el("rect", { x: X(-90), y: Y(SLOT_Y + 9), width: L(180), height: L(18), rx: L(9), fill: "#000", stroke: "#3a3430", "stroke-width": 1.5 });
+  // glass sheen over the whole black front
+  el("rect", { x: gx, y: gy, width: L(GLASS.w), height: L(GLASS.h), rx: 5, fill: "url(#sheen)" });
+}
+
+// Legs A: slim white column on a round oak base
+function legsA(X, Y, L, side) {
+  el("ellipse", { cx: X(0), cy: FLOOR + 3, rx: L(300), ry: 9, fill: "#000", opacity: .09 });
+  el("rect", { x: X(-225), y: Y(30), width: L(450), height: L(30), rx: L(12), fill: "url(#oak)" });
+  el("rect", { x: X(-35), y: Y(ENC.y0), width: L(70), height: L(ENC.y0 - 30), fill: "url(#col)", stroke: "#D8D2C8", "stroke-width": 1 });
+}
+// Legs B: four slim, splayed oak legs (two seen from the front) with a cross brace
+function legsB(X, Y, L) {
+  el("ellipse", { cx: X(0), cy: FLOOR + 3, rx: L(380), ry: 9, fill: "#000", opacity: .09 });
+  const top = ENC.y0;
+  [[-150, -330], [150, 330], [-80, -190], [80, 190]].forEach(([a, b], i) => {
+    const w0 = i < 2 ? 34 : 26, w1 = i < 2 ? 18 : 14;
+    el("path", { d: `M${X(a - w0 / 2)},${Y(top)} L${X(b - w1 / 2)},${Y(0)} L${X(b + w1 / 2)},${Y(0)} L${X(a + w0 / 2)},${Y(top)} Z`, fill: i < 2 ? "url(#oak)" : "#8C6239", opacity: i < 2 ? 1 : .85 });
+  });
+  el("rect", { x: X(-240), y: Y(300), width: L(480), height: L(18), fill: "#9C7048" });
+}
+
+// ---------- FRONT, legs A ----------
+{
+  const { X, Y, L } = view(330);
+  legsA(X, Y, L); frontEnclosure(X, Y, L);
+  txt(X(0), FLOOR + 40, "FRONT · legs A", "l", { "text-anchor": "middle" });
+  txt(X(0), FLOOR + 60, "white column, round oak base", "s", { "text-anchor": "middle" });
+  const hx = X(-390);
+  el("line", { x1: hx, y1: Y(0), x2: hx, y2: Y(TOP), stroke: "#23180F" });
+  el("line", { x1: hx - 8, y1: Y(TOP), x2: hx + 8, y2: Y(TOP), stroke: "#23180F" });
+  el("line", { x1: hx - 8, y1: Y(0), x2: hx + 8, y2: Y(0), stroke: "#23180F" });
+  txt(hx - 12, Y(TOP / 2), "≈ " + (TOP / 1000).toFixed(1) + " m", "l", { "text-anchor": "middle", transform: `rotate(-90 ${hx - 12} ${Y(TOP / 2)})` });
+}
+
+// ---------- FRONT, legs B ----------
+{
+  const { X, Y, L } = view(740);
+  legsB(X, Y, L); frontEnclosure(X, Y, L);
+  txt(X(0), FLOOR + 40, "FRONT · legs B", "l", { "text-anchor": "middle" });
+  txt(X(0), FLOOR + 60, "four splayed oak legs", "s", { "text-anchor": "middle" });
+}
+
+// ---------- SIDE, legs A ----------
+{
+  const { X, Y, L } = view(1000);
+  legsA(X, Y, L);
+  const ex = -ENC.d / 2;
+  el("rect", { x: X(ex), y: Y(TOP), width: L(ENC.d), height: L(ENC.h), rx: L(ENC.r), fill: "url(#encS)", stroke: "#D8D2C8", "stroke-width": 1.5 });
+  el("rect", { x: X(ex) - 1, y: Y(ENC.y0 + RIM + GLASS.h), width: 4, height: L(GLASS.h), fill: "#151210" });
+  // dashed: camera and printer inside
+  const g = el("g", { fill: "none", stroke: "#9a8d7c", "stroke-width": 1.2, "stroke-dasharray": "5 4" });
+  el("rect", { x: X(ex + 20), y: Y(CAM_Y + 45), width: L(125), height: L(90) }, g);
+  el("rect", { x: X(ex + 20), y: Y(ENC.y0 + RIM + 220), width: L(210), height: L(197) }, g);
+  txt(X(ENC.d / 2) + 12, Y(CAM_Y) + 5, "camera behind the glass", "s", { fill: "#6b5a4a" });
+  txt(X(ENC.d / 2) + 12, Y(ENC.y0 + RIM + 120) + 5, "printer, prints out the front", "s", { fill: "#6b5a4a" });
+  txt(X(0), FLOOR + 40, "SIDE · legs A", "l", { "text-anchor": "middle" });
+}
+
+// ---------- TITLE AND NOTES ----------
+txt(60, 70, "Slikai Photo Booth", "t");
+txt(60, 100, "Mockup 2 · the look only, sizes approximate · white version", "s");
+let y = 210; const nx = 1300;
+[
+  ["Black glass front", "above and below the screen"],
+  ["Looks like a taller screen", "white edges all around, as before"],
+  ["Hidden camera", "above the screen, behind the glass"],
+  ["Print slot", "in the black glass under the screen"],
+  ["About 2.0 m tall", "no light on top any more"],
+].forEach(([a, b]) => { if (a) { txt(nx, y, a, "l"); y += 20; } txt(nx, y, b, "s"); y += 44; });
+window.__ready = true;
+</script></body></html>

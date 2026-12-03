@@ -1,0 +1,123 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Slikai Photo Booth mockup</title>
+<style>
+html,body{margin:0;background:#ECE8E2}
+svg{display:block;width:1600px;height:1000px;font-family:"Segoe UI",Arial,sans-serif}
+.t{font:800 34px Georgia,serif;fill:#23180F}
+.s{font-size:15px;fill:#3B2A1E}
+.l{font-size:15px;fill:#23180F;font-weight:600}
+</style></head><body>
+<svg id="s" viewBox="0 0 1600 1000" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+// Mockup only: sizes in mm are approximate. 1 mm = K px.
+const K = 0.35, FLOOR = 940;
+const C = { white: "#FFFFFF", edge: "#D8D2C8", shade: "#EEEAE3", wood: "#B98A5E", woodD: "#8C6239", black: "#1d1916", screen: "#2A1D14", teal: "#2E6E6A", dark: "#2A1D14" };
+const svg = document.getElementById("s"), NS = "http://www.w3.org/2000/svg";
+function el(tag, a, p = svg) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; }
+function txt(x, y, s, cls = "s", ex = {}) { const t = el("text", Object.assign({ x, y, class: cls }, ex)); t.textContent = s; return t; }
+el("defs", {}).innerHTML = `
+  <linearGradient id="enc" x1="0" x2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EFEBE5"/></linearGradient>
+  <linearGradient id="encS" x1="0" x2="1"><stop offset="0" stop-color="#F3F0EA"/><stop offset="1" stop-color="#E4DFD7"/></linearGradient>
+  <radialGradient id="dish" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3DED6"/></radialGradient>
+  <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A1D14"/><stop offset="1" stop-color="#140d08"/></linearGradient>
+  <linearGradient id="leg" x1="0" x2="1"><stop offset="0" stop-color="#C79A6C"/><stop offset="1" stop-color="#9C7048"/></linearGradient>`;
+
+// Shared sizes (mm, approximate)
+const ENC = { w: 500, h: 820, d: 270, y0: 900, r: 40 };       // screen enclosure, printer inside
+const SCR = { w: 398, h: 708 };                                // 32" 16:9 in portrait
+const NECK = 50, DISH = { dia: 420 };                         // round light with the camera in the middle
+const DISH_CY = ENC.y0 + ENC.h + NECK + DISH.dia / 2;
+const TOP = DISH_CY + DISH.dia / 2;
+
+function view(cx) { return { X: x => cx + x * K, Y: y => FLOOR - y * K, L: v => v * K }; }
+
+// ---------- FRONT ----------
+{
+  const { X, Y, L } = view(460);
+  // shadow
+  el("ellipse", { cx: X(0), cy: FLOOR + 4, rx: L(520), ry: 10, fill: "#000", opacity: .08 });
+  // tripod: two splayed legs + centre leg going back
+  const hub = ENC.y0 - 30;
+  el("path", { d: `M${X(-30)},${Y(hub)} L${X(-360)},${Y(0)} L${X(-320)},${Y(0)} L${X(-5)},${Y(hub)} Z`, fill: "url(#leg)" });
+  el("path", { d: `M${X(30)},${Y(hub)} L${X(360)},${Y(0)} L${X(320)},${Y(0)} L${X(5)},${Y(hub)} Z`, fill: "url(#leg)" });
+  el("rect", { x: X(-14), y: Y(hub), width: L(28), height: L(hub - 0), fill: C.woodD });
+  el("rect", { x: X(-60), y: Y(ENC.y0), width: L(120), height: L(40), rx: 4, fill: C.black });
+  // enclosure
+  el("rect", { x: X(-ENC.w / 2), y: Y(ENC.y0 + ENC.h), width: L(ENC.w), height: L(ENC.h), rx: L(ENC.r), fill: "url(#enc)", stroke: C.edge, "stroke-width": 1.5 });
+  el("rect", { x: X(-SCR.w / 2 - 8), y: Y(ENC.y0 + (ENC.h + SCR.h) / 2 + 8), width: L(SCR.w + 16), height: L(SCR.h + 16), rx: 6, fill: C.black });
+  const sx = X(-SCR.w / 2), sy = Y(ENC.y0 + (ENC.h + SCR.h) / 2), sw = L(SCR.w), sh = L(SCR.h);
+  el("rect", { x: sx, y: sy, width: sw, height: sh, fill: "url(#scr)" });
+  // screen content
+  txt(sx + 14, sy + 44, "Pick a", "t", { style: "font-size:26px;fill:#FFFBF2" });
+  txt(sx + 14, sy + 72, "theme.", "t", { style: "font-size:26px;fill:#FFFBF2" });
+  txt(sx + 15, sy + 92, "Tap a style, then smile.", "s", { style: "font-size:10px;fill:#E6D8BF" });
+  const cols = ["#D9632B", "#E8B23A", "#2E6E6A", "#6FA8A2"], names = ["Original", "Pirates", "Fantasy", "Anime"];
+  const tw = (sw - 14 * 3) / 2, th = (sh - 110 - 14 * 3) / 2;
+  cols.forEach((c, i) => {
+    const x = sx + 14 + (i % 2) * (tw + 14), y = sy + 108 + Math.floor(i / 2) * (th + 14);
+    el("rect", { x, y, width: tw, height: th, rx: 6, fill: c });
+    txt(x + 8, y + th - 8, names[i], "s", { style: "font-size:10px;fill:#23180F;font-weight:600" });
+  });
+  // neck and light with camera
+  el("rect", { x: X(-15), y: Y(ENC.y0 + ENC.h + NECK + 30), width: L(30), height: L(NECK + 30), fill: C.black });
+  el("path", { d: `M${X(-15)},${Y(ENC.y0 + ENC.h + 10)} L${X(-150)},${Y(DISH_CY)} M${X(15)},${Y(ENC.y0 + ENC.h + 10)} L${X(150)},${Y(DISH_CY)}`, stroke: C.black, "stroke-width": 2.5, fill: "none" });
+  el("circle", { cx: X(0), cy: Y(DISH_CY), r: L(DISH.dia / 2), fill: "url(#dish)", stroke: C.edge, "stroke-width": 1.5 });
+  el("circle", { cx: X(0), cy: Y(DISH_CY), r: L(DISH.dia / 2 - 30), fill: "none", stroke: "#E9E4DC", "stroke-width": 6 });
+  el("rect", { x: X(-62), y: Y(DISH_CY + 48), width: L(124), height: L(96), rx: 8, fill: C.black });
+  el("circle", { cx: X(0), cy: Y(DISH_CY - 4), r: L(36), fill: "#111", stroke: "#3a3a3a", "stroke-width": 3 });
+  el("circle", { cx: X(0), cy: Y(DISH_CY - 4), r: L(25), fill: "#16213a" });
+  txt(X(0), FLOOR + 40, "FRONT", "l", { "text-anchor": "middle" });
+  // height marker
+  const hx = X(-560);
+  el("line", { x1: hx, y1: Y(0), x2: hx, y2: Y(TOP), stroke: "#23180F", "stroke-width": 1 });
+  el("line", { x1: hx - 8, y1: Y(TOP), x2: hx + 8, y2: Y(TOP), stroke: "#23180F" });
+  el("line", { x1: hx - 8, y1: Y(0), x2: hx + 8, y2: Y(0), stroke: "#23180F" });
+  txt(hx - 12, Y(TOP / 2), "≈ " + (TOP / 1000).toFixed(1) + " m", "l", { "text-anchor": "middle", transform: `rotate(-90 ${hx - 12} ${Y(TOP / 2)})` });
+}
+
+// ---------- PERSON FOR SCALE ----------
+{
+  const { X, Y, L } = view(760);
+  const g = el("g", { fill: "none", stroke: "#A89C8C", "stroke-width": 1.5, "stroke-dasharray": "5 4" });
+  el("circle", { cx: X(0), cy: Y(1690), r: L(105) }, g);
+  el("path", { d: `M${X(-210)},${Y(1480)} Q${X(0)},${Y(1560)} ${X(210)},${Y(1480)} L${X(180)},${Y(900)} L${X(120)},${Y(900)} L${X(110)},${Y(0)} L${X(20)},${Y(0)} L${X(0)},${Y(820)} L${X(-20)},${Y(0)} L${X(-110)},${Y(0)} L${X(-120)},${Y(900)} L${X(-180)},${Y(900)} Z` }, g);
+  txt(X(0), FLOOR + 40, "1.8 m guest", "s", { "text-anchor": "middle", fill: "#8a7d6c" });
+}
+
+// ---------- SIDE (C) ----------
+{
+  const { X, Y, L } = view(1060);
+  el("ellipse", { cx: X(0), cy: FLOOR + 4, rx: L(420), ry: 10, fill: "#000", opacity: .08 });
+  const hub = ENC.y0 - 30;
+  el("path", { d: `M${X(-20)},${Y(hub)} L${X(-330)},${Y(0)} L${X(-292)},${Y(0)} L${X(5)},${Y(hub)} Z`, fill: "url(#leg)" });
+  el("path", { d: `M${X(20)},${Y(hub)} L${X(330)},${Y(0)} L${X(292)},${Y(0)} L${X(-5)},${Y(hub)} Z`, fill: "url(#leg)" });
+  el("rect", { x: X(-60), y: Y(ENC.y0), width: L(120), height: L(40), rx: 4, fill: C.black });
+  // enclosure seen from the side: front (screen) on the left
+  const ex = -ENC.d / 2;
+  el("rect", { x: X(ex), y: Y(ENC.y0 + ENC.h), width: L(ENC.d), height: L(ENC.h), rx: L(ENC.r), fill: "url(#encS)", stroke: C.edge, "stroke-width": 1.5 });
+  el("rect", { x: X(ex) - 1, y: Y(ENC.y0 + (ENC.h + SCR.h) / 2 + 8), width: 4, height: L(SCR.h + 16), fill: C.black });
+  // print slot with teal surround, near the bottom where the printer sits
+  const sy = ENC.y0 + 90, sl = 165, sh = 15;
+  el("rect", { x: X(-sl / 2 - 16), y: Y(sy + sh / 2 + 16), width: L(sl + 32), height: L(sh + 32), rx: L(23), fill: C.teal });
+  el("rect", { x: X(-sl / 2), y: Y(sy + sh / 2), width: L(sl), height: L(sh), rx: L(6), fill: C.dark });
+  // neck, light (shallow dish facing left) and camera
+  el("rect", { x: X(-15), y: Y(ENC.y0 + ENC.h + NECK + 30), width: L(30), height: L(NECK + 30), fill: C.black });
+  el("path", { d: `M${X(-40)},${Y(DISH_CY + DISH.dia / 2)} Q${X(80)},${Y(DISH_CY)} ${X(-40)},${Y(DISH_CY - DISH.dia / 2)} Z`, fill: "url(#encS)", stroke: C.edge, "stroke-width": 1.5 });
+  el("rect", { x: X(-40), y: Y(DISH_CY + DISH.dia / 2), width: L(8), height: L(DISH.dia), fill: "#E9E4DC" });
+  el("rect", { x: X(-110), y: Y(DISH_CY + 48), width: L(70), height: L(96), rx: 6, fill: C.black });
+  el("rect", { x: X(-150), y: Y(DISH_CY + 32), width: L(42), height: L(64), rx: 4, fill: "#111" });
+  txt(X(0), FLOOR + 40, "SIDE (print slot)", "l", { "text-anchor": "middle" });
+}
+
+// ---------- TITLE AND NOTES ----------
+txt(60, 70, "Slikai Photo Booth", "t");
+txt(60, 100, "Mockup 1 · the look only, sizes approximate · white version", "s");
+let y = 210; const nx = 1290;
+[
+  ["Round light with the camera", "in the middle, on top"],
+  ["32\" touchscreen", "portrait only, white enclosure"],
+  ["Printer inside the enclosure", "print slot on the side, teal surround"],
+  ["Wooden tripod stand", "taller than the reference, premium look"],
+].forEach(([a, b]) => { txt(nx, y, a, "l"); txt(nx, y + 20, b, "s"); y += 64; });
+window.__ready = true;
+</script></body></html>

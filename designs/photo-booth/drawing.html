@@ -1,0 +1,128 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Slikai Photo Booth: 2D drawing</title>
+<style>
+html,body{margin:0;background:#fff}
+svg{display:block;width:100%;height:auto;font-family:"Work Sans","Segoe UI",Arial,sans-serif}
+.ttl{font:800 30px Fraunces,Georgia,serif;fill:#23180F}
+.vt{font-weight:700;font-size:17px;fill:#23180F}
+.sm{font-size:13px;fill:#3B2A1E}
+.dim{font-size:13px;fill:#23180F;font-weight:600}
+.ph{fill:#B4471A}
+.hid{fill:none;stroke:#6b5a4a;stroke-width:1.2;stroke-dasharray:6 4}
+</style></head><body>
+<svg id="s" viewBox="0 0 1900 1150" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+// Slikai Photo Booth, concept drawing. Sizes in mm (approximate, for pictures, not for building).
+// Same numbers as viewer.html.
+const SCR = { w: 398, h: 708 }, TOPX = 190, BOTX = 270, BEZ = 10, RIM = 46;
+const GLASS = { w: SCR.w + 2 * BEZ, h: TOPX + SCR.h + BOTX };
+const W = GLASS.w + 2 * RIM, H = GLASS.h + 2 * RIM, D = 270, R = 44, Y0 = 620, TOP = Y0 + H;
+const SCR_Y0 = Y0 + RIM + BOTX, CAM_Y = SCR_Y0 + SCR.h + TOPX / 2 + 5, SLOT_Y = Y0 + RIM + 120;
+const COL = 70, BASE = { d: 450, h: 30 };
+const K = 0.42, FLOOR = 1010;   // px per mm, floor line in px
+
+const C = { panel: "#FFFFFF", edge: "#3B2A1E", glass: "#151210", screen: "#3a332e", oak: "#B98A5E", dark: "#000" };
+const svg = document.getElementById("s"), NS = "http://www.w3.org/2000/svg";
+function el(tag, a, p = svg) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; }
+function bg(t) { t.setAttribute("paint-order", "stroke"); t.setAttribute("stroke", "#fff"); t.setAttribute("stroke-width", 4); }
+function txt(x, y, s, cls = "sm", ex = {}) { const t = el("text", Object.assign({ x, y, class: cls }, ex)); t.textContent = s; return t; }
+el("defs", {}).innerHTML = '<marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#23180F"/></marker>';
+function dim(x1, y1, x2, y2, off, label, cls = "dim") {
+  const horiz = Math.abs(y2 - y1) < Math.abs(x2 - x1);
+  const g = el("g", { stroke: "#23180F", "stroke-width": 0.9, fill: "none" });
+  let ax1, ay1, ax2, ay2;
+  if (horiz) { ay1 = ay2 = y1 + off; ax1 = x1; ax2 = x2; el("line", { x1, y1, x2: x1, y2: ay1 + Math.sign(off) * 5 }, g); el("line", { x1: x2, y1: y2, x2, y2: ay2 + Math.sign(off) * 5 }, g); }
+  else { ax1 = ax2 = x1 + off; ay1 = y1; ay2 = y2; el("line", { x1, y1, x2: ax1 + Math.sign(off) * 5, y2: y1 }, g); el("line", { x1: x2, y1: y2, x2: ax2 + Math.sign(off) * 5, y2 }, g); }
+  el("line", { x1: ax1, y1: ay1, x2: ax2, y2: ay2, "marker-start": "url(#a)", "marker-end": "url(#a)" }, g);
+  const mx = (ax1 + ax2) / 2, my = (ay1 + ay2) / 2;
+  if (horiz) bg(txt(mx, my - 5, label, cls, { "text-anchor": "middle" }));
+  else bg(txt(mx - 5, my, label, cls, { "text-anchor": "middle", transform: `rotate(-90 ${mx - 5} ${my})` }));
+}
+function note(x1, y1, x2, y2, label, anchor = "start", cls = "sm") {
+  el("line", { x1, y1, x2, y2, stroke: "#23180F", "stroke-width": 0.8 });
+  el("circle", { cx: x1, cy: y1, r: 2.2, fill: "#23180F" });
+  bg(txt(x2 + (anchor === "start" ? 4 : -4), y2 + 4, label, cls, { "text-anchor": anchor }));
+}
+const view = cx => ({ X: x => cx + x * K, Y: y => FLOOR - y * K, L: v => v * K });
+function rr(x, y, w, h, r, fill, ex = {}) { return el("rect", Object.assign({ x, y, width: w, height: h, rx: r, fill, stroke: C.edge, "stroke-width": 1.2 }, ex)); }
+function stand(X, Y, L) {
+  rr(X(-BASE.d / 2), Y(BASE.h), L(BASE.d), L(BASE.h), 4, C.oak);
+  rr(X(-COL / 2), Y(Y0), L(COL), L(Y0 - BASE.h), 0, C.panel);
+}
+
+txt(60, 62, "Slikai Photo Booth", "ttl");
+txt(60, 90, "Concept drawing, draft 1 · 3 Dec 2026 · sizes in mm, approximate · not a manufacturing drawing", "sm", { style: "font-size:15px" });
+
+// ---------- FRONT ----------
+{
+  const { X, Y, L } = view(300);
+  stand(X, Y, L);
+  rr(X(-W / 2), Y(TOP), L(W), L(H), L(R), C.panel);
+  rr(X(-GLASS.w / 2), Y(Y0 + RIM + GLASS.h), L(GLASS.w), L(GLASS.h), 3, C.glass, { stroke: "none" });
+  rr(X(-SCR.w / 2), Y(SCR_Y0 + SCR.h), L(SCR.w), L(SCR.h), 0, C.screen, { stroke: "none" });
+  txt(X(0), Y(SCR_Y0 + SCR.h / 2), "32\" touchscreen", "sm", { "text-anchor": "middle", style: "fill:#E6D8BF" });
+  txt(X(0), Y(SCR_Y0 + SCR.h / 2) + 18, "portrait", "sm", { "text-anchor": "middle", style: "fill:#E6D8BF" });
+  el("circle", { cx: X(0), cy: Y(CAM_Y), r: L(30), fill: "#2b2724" }); el("circle", { cx: X(0), cy: Y(CAM_Y), r: L(18), fill: "#16213a" });
+  rr(X(-90), Y(SLOT_Y + 9), L(180), L(18), L(9), C.dark, { stroke: "#666" });
+  dim(X(-W / 2), Y(TOP), X(W / 2), Y(TOP), -18, "510");
+  dim(X(-W / 2), Y(TOP), X(-W / 2), Y(0), -60, "≈ 1880 overall");
+  dim(X(-W / 2), Y(Y0), X(-W / 2), Y(0), -24, "620");
+  dim(X(SCR.w / 2), Y(SCR_Y0 + SCR.h), X(SCR.w / 2), Y(SCR_Y0), 32, "708");
+  dim(X(-SCR.w / 2), Y(SCR_Y0), X(SCR.w / 2), Y(SCR_Y0), 14, "398");
+  dim(X(-BASE.d / 2), Y(0), X(BASE.d / 2), Y(0), 26, "Ø450 oak base");
+  note(X(18), Y(CAM_Y), X(W / 2 + 60), Y(CAM_Y + 60), "hidden camera, lens at ≈1744");
+  note(X(60), Y(SLOT_Y), X(W / 2 + 60), Y(SLOT_Y - 60), "print slot 180 × 18, at ≈786");
+  note(X(W / 2 - 23), Y(TOP - 300), X(W / 2 + 60), Y(TOP - 250), "white border 46");
+  note(X(-GLASS.w / 2 + 40), Y(Y0 + RIM + 60), X(W / 2 + 60), Y(Y0 + RIM + 10), "black glass, one sheet");
+  txt(X(0), FLOOR + 70, "FRONT", "vt", { "text-anchor": "middle" });
+}
+
+// ---------- SIDE ----------
+{
+  const { X, Y, L } = view(870);
+  stand(X, Y, L);
+  rr(X(-D / 2), Y(TOP), L(D), L(H), L(R), C.panel);
+  el("line", { x1: X(-D / 2), y1: Y(Y0 + RIM), x2: X(-D / 2), y2: Y(Y0 + RIM + GLASS.h), stroke: C.glass, "stroke-width": 4 });
+  // inside, approximate
+  rr(X(-D / 2 + 8), Y(SCR_Y0 + SCR.h), L(45), L(SCR.h), 0, "none", { class: "hid", stroke: "#6b5a4a" });
+  rr(X(-D / 2 + 15), Y(CAM_Y + 45), L(125), L(90), 0, "none", { class: "hid", stroke: "#6b5a4a" });
+  rr(X(-D / 2 + 20), Y(Y0 + RIM + 10 + 197), L(241), L(197), 0, "none", { class: "hid", stroke: "#6b5a4a" });
+  txt(X(-D / 2 + 26), Y(Y0 + RIM + 10 + 197) + 18, "printer", "sm", { fill: "#6b5a4a" });
+  txt(X(-D / 2 + 22), Y(CAM_Y + 45) - 6, "camera", "sm", { fill: "#6b5a4a" });
+  dim(X(-D / 2), Y(TOP), X(D / 2), Y(TOP), -18, "270");
+  dim(X(D / 2), Y(TOP), X(D / 2), Y(Y0), 26, "1260 enclosure");
+  dim(X(COL / 2), Y(Y0), X(COL / 2), Y(BASE.h), 36, "column Ø70");
+  note(X(-D / 2 + 30), Y(SCR_Y0 + 520), X(D / 2 + 110), Y(SCR_Y0 + 600), "screen (dashed)", "start");
+  txt(X(0), FLOOR + 70, "SIDE", "vt", { "text-anchor": "middle" });
+  txt(X(-D / 2), Y(TOP) - 40, "front ←", "sm", { fill: "#6b5a4a" });
+}
+
+// ---------- BACK ----------
+{
+  const { X, Y, L } = view(1260);
+  stand(X, Y, L);
+  rr(X(-W / 2), Y(TOP), L(W), L(H), L(R), C.panel);
+  rr(X(-W / 2 + 40), Y(TOP - 40), L(W - 80), L(H - 80), L(24), "none", { "stroke-dasharray": "3 3", stroke: "#8a7a6a" });
+  el("circle", { cx: X(0), cy: Y(Y0 + 75), r: L(15), fill: "#9a948c", stroke: C.edge }); el("circle", { cx: X(0), cy: Y(Y0 + 75), r: L(9), fill: "#000" });
+  note(X(W / 2 - 40), Y(TOP - 400), X(W / 2 + 40), Y(TOP - 350), "service panel", "start");
+  note(X(0), Y(Y0 + 75), X(W / 2 + 40), Y(Y0 + 30), "cable hole", "start");
+  dim(X(-W / 2), Y(TOP), X(W / 2), Y(TOP), -18, "510");
+  txt(X(0), FLOOR + 70, "BACK", "vt", { "text-anchor": "middle" });
+}
+
+// ---------- NOTES ----------
+{
+  const x = 1530; let y = 180;
+  txt(x, y, "PARTS", "vt"); y += 26;
+  ["32\" touchscreen, portrait only", "Canon R-series camera, hidden", "  behind the black glass", "DNP QW410 printer inside", "Mini PC inside", "White enclosure, rounded edges", "White column on a round oak base"]
+    .forEach(s => { txt(x, y, (s.startsWith("  ") ? "   " : "•  ") + s.trim()); y += 21; });
+  y += 18; txt(x, y, "VERSIONS", "vt"); y += 26;
+  ["White, cream #FFFBF2 or sand #E6D8BF", "Each in gloss or satin"].forEach(s => { txt(x, y, "•  " + s); y += 21; });
+  y += 18; txt(x, y, "TO CHECK LATER", "vt", { class: "vt ph" }); y += 26;
+  ["All sizes are approximate,", "  for pictures only", "Printer fit and slot height", "Stability of the column", "  on a 450 base", "Service panel and cable hole", "  are placeholders"]
+    .forEach(s => { txt(x, y, (s.startsWith("  ") ? "   " : "•  ") + s.trim(), "sm ph"); y += 21; });
+  y += 16; el("line", { x1: x, y1: y, x2: x + 40, y2: y, class: "hid" }); txt(x + 50, y + 4, "dashed = inside, approximate");
+}
+el("line", { x1: 40, y1: FLOOR, x2: 1480, y2: FLOOR, stroke: "#bbb", "stroke-width": 1 });
+window.__ready = true;
+</script></body></html>

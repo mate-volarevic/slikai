@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- Source for the link preview (Open Graph) images: og/card.html?v=home → site/og/home.png,
+     og/card.html?v=raise → site/og/raise.png. Render with og/render.ps1. 1200×630. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,900&family=Work+Sans:wght@500;600&display=block">
+<style>
+:root { --paper:#FFFFFF; --cream:#FFFBF2; --brown:#3B2A1E; --espresso:#23180F; --orange:#D9632B; --rust:#B4471A; --mustard:#E8B23A; --teal:#2E6E6A; --sage:#6FA8A2; --film:#2A1D14; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1200px; height: 630px; overflow: hidden; background: var(--paper); }
+body { position: relative; font-family: "Work Sans", sans-serif; color: var(--brown); }
+.text { position: absolute; left: 80px; top: 64px; bottom: 60px; width: 640px; display: flex; flex-direction: column; }
+.logo { display: flex; align-items: center; gap: 14px; font-family: "Fraunces", serif; font-weight: 900; font-size: 40px; letter-spacing: -0.5px; color: var(--brown); }
+.logo svg { width: 42px; height: 42px; }
+h1 { font-family: "Fraunces", serif; font-weight: 900; letter-spacing: -2px; line-height: .98; margin-top: auto; }
+.home h1 { font-size: 88px; margin-top: 36px; }
+.home .sub { font-size: 26px; max-width: 640px; }
+.raise h1 { font-size: 88px; }
+h1 .hl { color: var(--rust); }
+.sub { margin-top: 26px; font-size: 28px; line-height: 1.35; font-weight: 500; color: var(--brown); max-width: 600px; }
+.foot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; font-size: 24px; font-weight: 600; }
+.ticker { flex-basis: 100%; font-family: "Fraunces", serif; font-weight: 900; font-size: 46px; letter-spacing: -0.5px; line-height: 1; color: var(--brown); }
+.pill { background: var(--teal); color: var(--cream); border-radius: 999px; padding: 8px 18px; font-size: 22px; }
+.url { color: var(--rust); }
+.strip-box { position: absolute; right: 120px; top: -64px; width: 268px; transform: rotate(-4deg); }
+.strip { background: var(--film); padding: 12px 32px; display: flex; flex-direction: column; gap: 10px;
+  background-image: repeating-linear-gradient(var(--paper) 0 9px, transparent 9px 21px), repeating-linear-gradient(var(--paper) 0 9px, transparent 9px 21px);
+  background-size: 11px 100%, 11px 100%; background-position: 11px 6px, calc(100% - 11px) 6px; background-repeat: no-repeat;
+  box-shadow: 0 24px 50px rgba(35,24,15,.22); }
+.shot { height: 176px; }
+.bar { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: linear-gradient(90deg, var(--orange) 0 25%, var(--mustard) 25% 50%, var(--teal) 50% 75%, var(--brown) 75% 100%); }
+</style>
+</head>
+<body>
+<div class="text">
+  <div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#2A1D14" fill-rule="evenodd" d="M9 0H91A9 9 0 0 1 100 9V91A9 9 0 0 1 91 100H9A9 9 0 0 1 0 91V9A9 9 0 0 1 9 0ZM9.5 6h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM34.5 6h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM59.5 6h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM84.5 6h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM9.5 83h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM34.5 83h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM59.5 83h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM84.5 83h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5z"/><circle cx="50" cy="50" r="30" fill="#D9632B"/><circle cx="50" cy="50" r="26.4" fill="#E8B23A"/><circle cx="50" cy="50" r="12.6" fill="#2E6E6A"/></svg>Slikai</div>
+  <h1 id="h1"></h1>
+  <p class="sub" id="sub"></p>
+  <div class="foot" id="foot"></div>
+</div>
+<div class="strip-box">
+  <div class="strip">
+    <div class="shot" style="background: var(--orange)"></div>
+    <div class="shot" style="background: var(--mustard)"></div>
+    <div class="shot" style="background: var(--teal)"></div>
+    <div class="shot" style="background: var(--sage)"></div>
+  </div>
+</div>
+<div class="bar"></div>
+<script>
+var v = new URLSearchParams(location.search).get("v") || "home";
+var cards = {
+  home: {
+    h1: 'Snap.<br><span class="hl">Pick a theme.</span><br>Print.',
+    sub: "Photo booths with instant AI photo edits for weddings, birthdays and other celebrations.",
+    foot: '<span class="pill">Event rentals in Croatia</span><span class="url">slikai.me</span>'
+  },
+  raise: {
+    h1: 'Backable <span class="hl">raise</span>',
+    sub: "Raising $20,000 to build one Photo Booth and two Photo Boxes and run our first event season in Croatia.",
+    foot: '<span class="ticker">$SLIK</span><span class="pill">Launching 15 December 2026</span><span class="url">slikai.me/raise</span>'
+  }
+};
+document.body.className = v;
+document.getElementById("h1").innerHTML = cards[v].h1;
+document.getElementById("sub").textContent = cards[v].sub;
+document.getElementById("foot").innerHTML = cards[v].foot;
+</script>
+</body>
+</html>

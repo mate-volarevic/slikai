@@ -3,11 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Slikai | Photo booth s AI uređivanjem</title>
-<meta name="description" content="Slikai: najam photo boothova s AI uređivanjem fotografija za vjenčanja, rođendane i druge događaje u Hrvatskoj.">
+<title>Najam photo bootha za vjenčanja i svadbe | Slikai</title>
+<meta name="description" content="Iznajmljivanje photo bootha s AI uređivanjem fotografija za vjenčanja, svadbe, rođendane i druge proslave u Hrvatskoj. Gosti odaberu temu i odmah dobiju ispis.">
+<link rel="canonical" href="https://slikai.me/">
+<link rel="alternate" hreflang="hr" href="https://slikai.me/">
+<link rel="alternate" hreflang="x-default" href="https://slikai.me/">
+<link rel="alternate" type="text/markdown" href="https://slikai.me/index.md" title="Slikai (Markdown)">
 <meta property="og:title" content="Slikai">
 <meta property="og:description" content="Photo booths with instant AI photo edits for weddings, birthdays and other events in Croatia.">
-<meta name="theme-color" content="#F3E9D2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Slikai">
+<meta property="og:url" content="https://slikai.me/">
+<meta property="og:image" content="https://slikai.me/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Slikai: Snap. Pick a theme. Print. A film strip of one group photo in four AI themes.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@slikaime">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,8 +32,12 @@
    Layout: film-stripe top, hero with a film-strip of AI edits, 4-step flow, before/after slider, two product cards,
    three event photos, orange contact band. Colours and type come from brand-kit/tokens.json. */
 :root {
-  --paper: #F3E9D2;
-  --card: #FFFBF2;
+  --paper: #FFFFFF;
+  --cream: #FFFBF2;
+  --card: #F6F6F4;
+  --ink: #141414;
+  --muted: #555555;
+  --line: #E4E4E4;
   --white: #FFFFFF;
   --brown: #3B2A1E;
   --espresso: #23180F;
@@ -33,8 +50,8 @@
   --film: #2A1D14;
   --f-display: "Fraunces", Georgia, "Times New Roman", serif;
   --f-body: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --shadow-soft: 0 20px 40px rgba(59, 42, 30, 0.28);
-  --shadow-photo: 0 14px 30px rgba(59, 42, 30, 0.2);
+  --shadow-soft: 0 16px 36px rgba(0, 0, 0, 0.16);
+  --shadow-photo: 0 10px 26px rgba(0, 0, 0, 0.12);
   --gutter: max(16px, env(safe-area-inset-left, 0px));
   color-scheme: light;
 }
@@ -50,19 +67,29 @@ a { color: inherit; }
 img { display: block; }
 :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
 .wrap { max-width: 1180px; margin: 0 auto; padding-inline: max(24px, var(--gutter)); }
-.film { height: 12px; background: linear-gradient(var(--orange) 0 33%, var(--mustard) 33% 66%, var(--teal) 66% 100%); }
+.film { height: 6px; background: linear-gradient(90deg, var(--orange) 0 33.3%, var(--mustard) 33.3% 66.6%, var(--teal) 66.6% 100%); }
 .sec-title { font-size: clamp(40px, 6vw, 60px); line-height: 1; letter-spacing: -0.03em; }
 
 /* Header */
-.bar { position: sticky; top: 0; z-index: 20; background: var(--paper); }
+.bar { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--line); }
 .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; }
 .logo { font-family: var(--f-display); font-weight: 900; font-size: 34px; letter-spacing: -1px; text-decoration: none; line-height: 1; display: inline-flex; align-items: center; gap: .28em; }
 .logo .mark { flex: none; width: .9em; height: .9em; }
 .nav { display: flex; align-items: center; gap: 26px; font-weight: 500; }
 .nav a.link { text-decoration: none; }
 .nav a.link:hover { color: var(--rust); }
+/* Small dots in the step colours separate the menu links. */
+.nav a.link { position: relative; }
+.nav a.link + a.link::before { content: ""; position: absolute; left: -17px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 999px; background: var(--orange); }
+.nav a.link + a.link:nth-of-type(3)::before { background: var(--mustard); }
+.nav a.link + a.link:nth-of-type(4)::before { background: var(--sage); }
+/* "For investors" is a rust pill so investors find it at once; /raise has a matching "Home" pill in the same place. */
+.nav a.inv { background: var(--rust); color: var(--white); border-radius: 999px; padding: 9px 20px; font-weight: 600; font-size: 15px; line-height: 1.2; transition: transform .12s; }
+.nav a.inv:hover { color: var(--white); transform: translateY(-2px); }
+.nav a.link + a.link.inv::before { display: none; }
+@media (prefers-reduced-motion: reduce) { .nav a.inv { transition: none; } .nav a.inv:hover { transform: none; } }
 .lang { display: inline-flex; border-radius: 999px; background: var(--brown); padding: 3px; }
-.lang button { font: inherit; font-weight: 600; font-size: 14px; border: 0; border-radius: 999px; padding: 5px 12px; background: transparent; color: var(--paper); cursor: pointer; }
+.lang button { font: inherit; font-weight: 600; font-size: 14px; border: 0; border-radius: 999px; padding: 5px 12px; background: transparent; color: var(--cream); cursor: pointer; }
 .lang button[aria-pressed="true"] { background: var(--mustard); color: var(--espresso); }
 
 /* Buttons */
@@ -70,12 +97,12 @@ img { display: block; }
 .btn:hover { transform: translateY(-2px); }
 .btn.primary { background: var(--rust); color: var(--white); }
 .btn.ghost { box-shadow: inset 0 0 0 2px var(--brown); }
-.btn.dark { background: var(--brown); color: var(--paper); padding: 12px 22px; font-size: 17px; }
+.btn.dark { background: var(--brown); color: var(--cream); padding: 12px 22px; font-size: 17px; }
 
 /* Hero */
 .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 64px; padding-block: 56px 96px; }
 .hero-text { flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
-.tag { background: var(--teal); color: var(--paper); border-radius: 999px; padding: 7px 16px; font-weight: 600; font-size: 14px; }
+.tag { background: var(--teal); color: var(--cream); border-radius: 999px; padding: 7px 16px; font-weight: 600; font-size: 14px; }
 .hero h1 { font-size: clamp(54px, 9vw, 96px); line-height: .95; letter-spacing: -0.03em; }
 .hero h1 .hl { color: var(--rust); }
 .lead { max-width: 460px; font-size: 20px; }
@@ -86,25 +113,25 @@ img { display: block; }
   background-size: 12px 100%, 12px 100%; background-position: 11px 0, calc(100% - 11px) 0; background-repeat: no-repeat; }
 .shot { position: relative; height: 158px; overflow: hidden; }
 .shot img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.25) saturate(1.1); }
-.shot b { position: absolute; bottom: 6px; left: 8px; color: var(--mustard); font-weight: 600; font-size: 12px; letter-spacing: 1px; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+.shot b { position: absolute; bottom: 6px; left: 6px; padding: 3px 8px; border-radius: 999px; background: var(--espresso); color: var(--mustard); font-weight: 700; font-size: 12px; line-height: 1.2; letter-spacing: 1px; }
 
 /* Steps */
-.how { background: var(--brown); color: var(--paper); }
+.how { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .how .wrap { padding-block: 88px; display: flex; flex-direction: column; gap: 40px; }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; counter-reset: s; }
-.steps li { counter-increment: s; border-radius: 24px; padding: 28px; color: var(--espresso); display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.steps li::before { content: counter(s); font-family: var(--f-display); font-weight: 900; font-size: 48px; line-height: 1; }
-.steps li:nth-child(1) { background: var(--orange); }
-.steps li:nth-child(2) { background: var(--mustard); }
-.steps li:nth-child(3) { background: var(--sage); }
-.steps li:nth-child(4) { background: var(--paper); }
+.steps li { counter-increment: s; border-radius: 24px; padding: 28px; color: var(--espresso); box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.steps li::before { content: counter(s); width: 48px; height: 48px; border-radius: 999px; display: grid; place-items: center; font-family: var(--f-display); font-weight: 900; font-size: 26px; line-height: 1; color: var(--espresso); }
+.steps li:nth-child(1)::before { background: var(--orange); }
+.steps li:nth-child(2)::before { background: var(--mustard); }
+.steps li:nth-child(3)::before { background: var(--sage); }
+.steps li:nth-child(4)::before { background: var(--card); box-shadow: inset 0 0 0 2px var(--brown); }
 .steps h3 { font-size: 21px; font-weight: 600; }
 .steps p { font-size: 16px; line-height: 1.5; }
 
 /* Before / after */
 .ba .wrap { padding-block: 96px; display: flex; flex-direction: column; gap: 24px; }
 .ba p.sub { font-size: 19px; }
-.compare { position: relative; width: 100%; max-width: 980px; align-self: center; margin-top: 8px; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 28px; border: 10px solid var(--white); background: var(--film); box-shadow: var(--shadow-soft); user-select: none; --pos: 42%; }
+.compare { position: relative; width: 100%; max-width: 980px; align-self: center; margin-top: 8px; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 28px; border: 10px solid var(--card); background: var(--film); box-shadow: var(--shadow-soft); user-select: none; --pos: 42%; }
 .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .compare .before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
 .compare .line { position: absolute; top: 0; bottom: 0; left: calc(var(--pos) - 2px); width: 4px; background: var(--paper); pointer-events: none; }
@@ -118,7 +145,7 @@ img { display: block; }
 /* Products */
 .offer .wrap { padding-block: 24px 96px; display: flex; flex-direction: column; gap: 32px; }
 .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 28px; }
-.card { background: var(--card); border-radius: 32px; padding: clamp(28px, 4vw, 40px); display: flex; flex-direction: column; gap: 16px; box-shadow: inset 0 0 0 2px var(--brown); min-width: 0; }
+.card { background: var(--paper); border-radius: 32px; padding: clamp(28px, 4vw, 40px); display: flex; flex-direction: column; gap: 16px; box-shadow: inset 0 0 0 1px var(--line); min-width: 0; }
 .pill { align-self: flex-start; color: var(--white); border-radius: 999px; padding: 5px 14px; font-weight: 600; font-size: 14px; }
 .pill.wed { background: var(--rust); }
 .pill.box { background: var(--teal); }
@@ -130,7 +157,7 @@ img { display: block; }
 /* Events */
 .events .wrap { padding-block: 24px 104px; display: flex; flex-direction: column; gap: 40px; }
 .photos { display: flex; flex-wrap: wrap; justify-content: center; gap: 36px; }
-.photo { margin: 0; flex: 0 1 320px; background: var(--white); padding: 14px 14px 22px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow-photo); }
+.photo { margin: 0; flex: 0 1 320px; background: var(--white); outline: 1px solid var(--line); padding: 14px 14px 22px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow-photo); }
 .photo:nth-child(1) { transform: rotate(-2deg); }
 .photo:nth-child(2) { transform: rotate(1.5deg); }
 .photo:nth-child(3) { transform: rotate(-1deg); }
@@ -139,22 +166,39 @@ img { display: block; }
 .photo figcaption { font-family: var(--f-display); font-weight: 600; font-size: 24px; text-align: center; }
 
 /* Contact */
-.contact { background: var(--orange); color: var(--espresso); }
+.contact { border-top: 1px solid var(--line); color: var(--espresso); }
 .contact .wrap { padding-block: 88px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; }
 .contact .text { flex: 1 1 420px; display: flex; flex-direction: column; gap: 14px; }
 .contact h2 { font-size: clamp(44px, 7vw, 68px); letter-spacing: -0.03em; line-height: 1; }
 .contact p { font-size: 19px; max-width: 40ch; }
 .reach { flex: 0 1 360px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-.reach .mail { display: block; background: var(--espresso); color: var(--paper); border-radius: 999px; padding: 16px 24px; font-weight: 600; font-size: 18px; text-align: center; text-decoration: none; overflow-wrap: anywhere; transition: transform 120ms; }
+.reach .mail { display: block; background: var(--espresso); color: var(--cream); border-radius: 999px; padding: 16px 24px; font-weight: 600; font-size: 18px; text-align: center; text-decoration: none; overflow-wrap: anywhere; transition: transform 120ms; }
 .reach .mail:hover { transform: translateY(-2px); }
 @media (prefers-reduced-motion: reduce) { .reach .mail { transition: none; } .reach .mail:hover { transform: none; } }
-.reach .btn { background: var(--paper); color: var(--brown); }
-.film2 { height: 12px; background: linear-gradient(var(--mustard) 0 50%, var(--teal) 50% 100%); }
-footer { background: var(--film); color: var(--sand); padding: 20px 24px; text-align: center; font-size: 14px; }
+.reach .btn { background: var(--paper); color: var(--brown); box-shadow: inset 0 0 0 2px var(--brown); }
+.film2 { display: none; }
+footer { border-top: 1px solid var(--line); color: var(--muted); padding: 24px 24px 40px; text-align: center; font-size: 14px; }
+
+/* Language swap without layout shift: in the menu and the hero, both languages sit in one grid cell
+   and the inactive one is only made invisible, so each element keeps the size of its longer language. */
+.nav a.link, .hero .btn { display: inline-grid; justify-items: center; }
+.hero .tag { display: inline-grid; justify-items: center; }
+.hero h1, .hero .lead { display: grid; }
+:is(.nav a.link, .hero .btn, .hero .tag, .hero h1, .hero .lead) > :is(.hr, .en) { grid-area: 1 / 1; }
+html[lang="hr"] :is(.nav a.link, .hero .btn, .hero .tag, .hero h1, .hero .lead) > .en,
+html[lang="en"] :is(.nav a.link, .hero .btn, .hero .tag, .hero h1, .hero .lead) > .hr { display: block; visibility: hidden; }
 
 @media (max-width: 700px) {
   .nav { gap: 14px; }
   .nav a.link { display: none; }
+  .nav a.link.inv { display: inline-grid; padding: 6px 11px; font-size: 12.5px; white-space: nowrap; }
+}
+@media (max-width: 420px) {
+  .bar .wrap { padding-inline: 16px; gap: 10px; }
+  .nav { gap: 8px; }
+  .logo { font-size: 24px; }
+  .nav a.link.inv { padding: 5px 9px; font-size: 11.5px; }
+  .lang button { padding: 5px 9px; font-size: 13px; }
   .logo { font-size: 30px; }
   .hero { padding-block: 32px 72px; gap: 48px; }
   .btn.primary, .btn.ghost { width: 100%; }
@@ -178,6 +222,7 @@ footer { background: var(--film); color: var(--sand); padding: 20px 24px; text-a
       <a class="link" href="#kako"><span class="hr">Kako radi</span><span class="en">How it works</span></a>
       <a class="link" href="#ponuda"><span class="hr">Ponuda</span><span class="en">Products</span></a>
       <a class="link" href="#kontakt"><span class="hr">Kontakt</span><span class="en">Contact</span></a>
+      <a class="link inv" href="/raise"><span class="hr">Za investitore</span><span class="en">For investors</span></a>
       <div class="lang" role="group" aria-label="Language / Jezik">
         <button type="button" data-set="hr" aria-pressed="true">HR</button>
         <button type="button" data-set="en" aria-pressed="false">EN</button>
@@ -189,7 +234,7 @@ footer { background: var(--film); color: var(--sand); padding: 20px 24px; text-a
 <main id="top">
   <section class="wrap hero">
     <div class="hero-text">
-      <span class="tag"><span class="hr">Najam za događaje u Hrvatskoj</span><span class="en">Event rentals in Croatia</span></span>
+      <span class="tag"><span class="hr">Najam photo bootha u Hrvatskoj</span><span class="en">Event rentals in Croatia</span></span>
       <h1>
         <span class="hr">Slikaj.<br><span class="hl">Odaberi temu.</span><br>Ispiši.</span>
         <span class="en">Snap.<br><span class="hl">Pick a theme.</span><br>Print.</span>
@@ -240,7 +285,7 @@ footer { background: var(--film); color: var(--sand); padding: 20px 24px; text-a
   <section class="ba">
     <div class="wrap">
       <h2 class="sec-title"><span class="hr">Prije i poslije</span><span class="en">Before and after</span></h2>
-      <p class="sub"><span class="hr">Gost se slika, odabere stil na ekranu i za par sekundi dobije uređenu fotku.</span><span class="en">A guest takes a photo, picks a style on screen and gets the edited photo in seconds.</span></p>
+      <p class="sub"><span class="hr">Gost se slika, odabere stil na ekranu i za nekoliko sekundi dobije uređenu fotku.</span><span class="en">A guest takes a photo, picks a style on screen and gets the edited photo in seconds.</span></p>
       <div class="compare" id="compare">
         <img src="/img/after-cavemen.webp" alt="Poslije: AI uređena fotografija" data-alt-en="After: the AI-edited photo" loading="lazy">
         <img class="before" src="/img/before-group.webp" alt="Prije: originalna fotografija" data-alt-en="Before: the original photo" loading="lazy">
@@ -308,6 +353,7 @@ footer { background: var(--film); color: var(--sand); padding: 20px 24px; text-a
       <a class="btn" href="https://x.com/slikaime" target="_blank" rel="noopener">X: @slikaime</a>
       <a class="btn" href="https://www.instagram.com/slikai_me/" target="_blank" rel="noopener">Instagram: @slikai_me</a>
       <a class="btn" href="https://www.tiktok.com/@slikaime" target="_blank" rel="noopener">TikTok: @slikaime</a>
+      <a class="btn" href="/raise"><span class="hr">Za investitore: naš raise</span><span class="en">For investors: our raise</span></a>
     </div>
   </div>
 </section>
@@ -327,12 +373,17 @@ footer { background: var(--film); color: var(--sand); padding: 20px 24px; text-a
     for (var i = 0; i < btns.length; i++) btns[i].setAttribute("aria-pressed", String(btns[i].dataset.set === l));
     for (var j = 0; j < imgs.length; j++) imgs[j].alt = l === "en" ? imgs[j].dataset.altEn : imgs[j].dataset.altHr;
     if (range) range.setAttribute("aria-label", l === "en" ? range.dataset.labelEn : range.dataset.labelHr);
-    try { localStorage.setItem("slikai-lang", l); } catch (e) {}
   }
+  // Default language: the visitor's own choice if they made one, otherwise what the server picked
+  // from their country (Croatian in HR, BA, RS, ME and SI, English elsewhere), otherwise Croatian.
   var saved = null;
-  try { saved = localStorage.getItem("slikai-lang"); } catch (e) {}
-  set(saved === "en" || saved === "hr" ? saved : "hr");
-  for (var k = 0; k < btns.length; k++) btns[k].addEventListener("click", function () { set(this.dataset.set); });
+  try { saved = localStorage.getItem("slikai-lang-choice"); } catch (e) {}
+  var geo = root.getAttribute("data-geo-lang");
+  set(saved === "en" || saved === "hr" ? saved : geo === "en" || geo === "hr" ? geo : "hr");
+  for (var k = 0; k < btns.length; k++) btns[k].addEventListener("click", function () {
+    set(this.dataset.set);
+    try { localStorage.setItem("slikai-lang-choice", this.dataset.set); } catch (e) {}
+  });
 
   var cmp = document.getElementById("compare");
   if (cmp && range) {

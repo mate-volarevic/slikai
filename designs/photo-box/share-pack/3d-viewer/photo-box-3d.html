@@ -1,0 +1,321 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slikai Photo Box</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,900&family=Work+Sans:wght@500;600&display=block">
+<style>
+:root { --ink:#3B2A1E; --paper:#FFFFFF; --line:#E4E4E4; --soft:#F6F6F4; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); font-family: "Work Sans", system-ui, sans-serif; }
+#stage { position: fixed; inset: 0; }
+.ui { position: fixed; left: 16px; right: 16px; top: 16px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; pointer-events: none; }
+.ui h1 { font-family: "Fraunces", serif; font-weight: 900; font-size: 22px; margin: 0 8px 0 0; }
+.group { display: inline-flex; background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 3px; pointer-events: auto; }
+.group button { border: 0; background: transparent; color: var(--ink); font: 600 13px "Work Sans", sans-serif; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+.group button[aria-pressed="true"] { background: var(--ink); color: #FFFBF2; }
+.hint { position: fixed; left: 16px; bottom: 14px; font-size: 13px; color: #6b5a4c; }
+body.clean .ui, body.clean .hint { display: none; }
+html, body { background: #ECE8E2; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="ui">
+  <h1>Slikai Photo Box</h1>
+  <div class="group" data-key="c"><button data-v="cream">Cream</button><button data-v="sand">Sand + mustard</button><button data-v="sandall">All sand</button><button data-v="white">White, no logo</button></div>
+  <div class="group" data-key="f"><button data-v="gloss">Gloss</button><button data-v="satin">Satin</button></div>
+  <div class="group" data-key="o"><button data-v="landscape">Landscape</button><button data-v="portrait">Portrait</button></div>
+  <div class="group" data-key="v"><button data-v="hero">3/4</button><button data-v="front">A front</button><button data-v="side">C print side</button><button data-v="top">B top</button><button data-v="back">E back</button></div>
+</div>
+<div class="hint">Drag to turn · scroll to zoom · concept model, sizes in mm</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script>
+// Slikai Photo Box concept model. All sizes in mm.
+// Axes: x = width (D left side at 0, C right side at 577), y = height (F bottom at 0, B top at 345),
+// z = depth (A front at 0, E back at -300).
+const P = new URLSearchParams(location.search);
+const state = { c: P.get("c") || "white", f: P.get("f") || "gloss", o: P.get("o") || "landscape", v: P.get("v") || "hero" };
+if (P.get("ui") === "0") document.body.classList.add("clean");
+
+const W = 577, H = 345, D = 300, T = 3;           // outer size, acrylic thickness
+const SCREEN = { w: 531, h: 299 };                // 24" 16:9 visible area
+const PROFILE = 20;                               // 2020 aluminium profile
+const HOUSING = { w: 140, h: 95, d: 120 };        // lens housing on B, at the front edge
+const LENS = { cy: H + 45, r: 35 };               // RF-S 18-45 mm, about 70 mm across
+const HANDLE = { w: 140, d: 45, depth: 35, cz: -D / 2 };
+const SLOT = { len: 165, h: 15, cz: -161, cy: 93 }; // print slot on C
+let logoMesh = null;  // hidden in the "white" version
+const COLORS = { white: "#FFFFFF", teal: "#2E6E6A", cream: "#FFFBF2", sand: "#E6D8BF", mustard: "#E8B23A", orange: "#D9632B", espresso: "#23180F", brown: "#3B2A1E" };
+
+THREE.ColorManagement.legacyMode = false;
+const stage = document.getElementById("stage");
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.NoToneMapping;   // keep brand colours true
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color("#ECE8E2");
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(30, 1, 10, 20000);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI * 0.495;
+controls.minDistance = 500; controls.maxDistance = 4000;
+
+// Lights
+scene.add(new THREE.HemisphereLight(0xffffff, 0xd9d2c6, 0.2));
+const key = new THREE.DirectionalLight(0xffffff, 0.6);
+key.position.set(900, 1000, 1300); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+Object.assign(key.shadow.camera, { left: -900, right: 900, top: 900, bottom: -900, near: 100, far: 4000 });
+key.shadow.radius = 6; key.shadow.bias = -0.0004;
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xffffff, 0.4);   // soft light from behind so the door (E) isn't in the dark
+rim.position.set(-900, 900, -1300); scene.add(rim);
+
+// Floor that only shows the shadow
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.ShadowMaterial({ opacity: 0.16 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+// Materials
+const panelMat = new THREE.MeshPhysicalMaterial({ color: COLORS.cream });
+const housingMat = new THREE.MeshPhysicalMaterial({ color: COLORS.mustard });
+const accentMat = new THREE.MeshPhysicalMaterial({ color: COLORS.orange });
+const blackFrameMat = new THREE.MeshStandardMaterial({ color: "#151210", metalness: 0.55, roughness: 0.42 }); // black anodised 2020
+const darkMat = new THREE.MeshStandardMaterial({ color: "#1a1613", roughness: 0.85, side: THREE.BackSide });
+const holeMat = new THREE.MeshStandardMaterial({ color: "#0d0b0a", roughness: 0.9 });
+const hingeMat = new THREE.MeshStandardMaterial({ color: "#2a2623", metalness: 0.6, roughness: 0.4 });
+function setFinish() {
+  const gloss = state.f === "gloss";
+  [panelMat, housingMat, accentMat].forEach(m => {
+    m.roughness = gloss ? 0.12 : 0.55;
+    m.clearcoat = gloss ? 1 : 0;
+    m.clearcoatRoughness = 0.04;
+    m.envMapIntensity = 0.45;
+    m.needsUpdate = true;
+  });
+  // Colour versions: cream body + mustard housing, sand body + mustard housing, all sand
+  const v = { cream: ["cream", "mustard", "orange"], sand: ["sand", "mustard", "orange"], sandall: ["sand", "sand", "orange"], white: ["white", "white", "teal"] }[state.c] || ["cream", "mustard", "orange"];
+  panelMat.color.set(COLORS[v[0]]);
+  housingMat.color.set(COLORS[v[1]]);
+  accentMat.color.set(COLORS[v[2]]);
+  if (logoMesh) logoMesh.visible = state.c !== "white";
+}
+
+const box = new THREE.Group();          // the whole Photo Box, built in box coordinates
+const holder = new THREE.Group();       // turns the box for portrait mode
+holder.add(box); scene.add(holder);
+box.position.set(-W / 2, 0, D / 2);
+
+function cuboid(x0, x1, y0, y1, z0, z1, mat, shadow = true) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), mat);
+  m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+  m.castShadow = shadow; m.receiveShadow = shadow;
+  box.add(m); return m;
+}
+function roundRect(path, x, y, w, h, r) {
+  path.moveTo(x + r, y); path.lineTo(x + w - r, y); path.quadraticCurveTo(x + w, y, x + w, y + r);
+  path.lineTo(x + w, y + h - r); path.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  path.lineTo(x + r, y + h); path.quadraticCurveTo(x, y + h, x, y + h - r);
+  path.lineTo(x, y + r); path.quadraticCurveTo(x, y, x + r, y); return path;
+}
+function plate(outer, holes, depth, mat) {
+  const s = new THREE.Shape(); roundRect(s, ...outer);
+  holes.forEach(h => { const p = new THREE.Path(); roundRect(p, ...h); s.holes.push(p); });
+  const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: false, curveSegments: 12 });
+  const m = new THREE.Mesh(g, mat); m.castShadow = true; m.receiveShadow = true; return m;
+}
+
+// F bottom, D left, E back (the door)
+cuboid(0, W, 0, T, -D, 0, panelMat);
+cuboid(0, T, T, H - T, -D + T, 0, panelMat);
+cuboid(0, W, 0, H, -D, -D + T, panelMat);
+
+// B top, with the recessed handle opening in the middle. Shape drawn in (x, z), then laid flat.
+{
+  const hx = (W - HANDLE.w) / 2, hz = HANDLE.cz - HANDLE.d / 2;
+  const top = plate([0, -D + T, W, D - T, 0.01], [[hx, hz, HANDLE.w, HANDLE.d, 12]], T, panelMat);
+  top.geometry.rotateX(Math.PI / 2); top.position.y = H; box.add(top);
+  // Pocket under the opening, seen from inside
+  cuboid(hx, hx + HANDLE.w, H - T - HANDLE.depth, H - T, hz, hz + HANDLE.d, darkMat, false);
+}
+
+// C right side, with the print slot. Shape drawn in (u = -z, y), then turned to face +x.
+{
+  const su = -SLOT.cz - SLOT.len / 2, sy = SLOT.cy - SLOT.h / 2;
+  // Maps a shape drawn in (u, v) and extruded along z onto the C side: x = base + z, y = v, z = -u
+  const onC = base => new THREE.Matrix4().set(0, 0, 1, base, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 0, 1);
+  const right = plate([0.0, T, D - T, H - 2 * T, 0.01], [[su, sy, SLOT.len, SLOT.h, 6]], T, panelMat);
+  right.geometry.applyMatrix4(onC(W - T)); box.add(right);
+  // Dark slot pocket behind the opening
+  cuboid(W - T - 30, W - T, sy, sy + SLOT.h, SLOT.cz - SLOT.len / 2, SLOT.cz + SLOT.len / 2, darkMat, false);
+  // Orange surround around the slot
+  const ring = plate([su - 16, sy - 16, SLOT.len + 32, SLOT.h + 32, 23.5], [[su, sy, SLOT.len, SLOT.h, 6]], 1.2, accentMat);
+  ring.geometry.applyMatrix4(onC(W)); box.add(ring);
+}
+
+// A front: black 2020 frame around the screen
+{
+  const x0 = T, x1 = W - T, y0 = T, y1 = H - T, z0 = -PROFILE;
+  cuboid(x0, x1, y1 - PROFILE, y1, z0, 0, blackFrameMat);
+  cuboid(x0, x1, y0, y0 + PROFILE, z0, 0, blackFrameMat);
+  cuboid(x0, x0 + PROFILE, y0 + PROFILE, y1 - PROFILE, z0, 0, blackFrameMat);
+  cuboid(x1 - PROFILE, x1, y0 + PROFILE, y1 - PROFILE, z0, 0, blackFrameMat);
+  cuboid(x0 + PROFILE, x1 - PROFILE, y0 + PROFILE, y1 - PROFILE, z0 - 2, z0, holeMat, false);  // monitor bezel behind the glass
+}
+
+// Screen content, drawn on a canvas (landscape and portrait versions)
+function screenTexture(portrait) {
+  const c = document.createElement("canvas");
+  c.width = 2124; c.height = 1196;  // portrait art is drawn turned, so it reads upright once the box stands on D
+  const g = c.getContext("2d");
+  const grd = g.createLinearGradient(0, 0, c.width, c.height);
+  grd.addColorStop(0, "#2A1D14"); grd.addColorStop(1, "#140d08");
+  g.fillStyle = grd; g.fillRect(0, 0, c.width, c.height);
+  const s = c.width / (portrait ? 1196 : 2124);
+  const cols = ["#D9632B", "#E8B23A", "#2E6E6A", "#6FA8A2"], names = ["Original", "Pirates", "Fantasy", "Anime"];
+  g.fillStyle = "#FFFBF2"; g.textBaseline = "alphabetic";
+  if (!portrait) {
+    g.font = "900 150px Fraunces"; g.fillText("Pick a theme.", 130, 300);
+    g.font = "600 56px 'Work Sans'"; g.fillStyle = "#E6D8BF"; g.fillText("Tap a style, then smile at the camera above.", 136, 400);
+    const tw = 420, th = 470, gap = 40, x0 = 130, y0 = 520;
+    cols.forEach((col, i) => {
+      const x = x0 + i * (tw + gap);
+      g.fillStyle = col; roundRect(new Path2D(), 0, 0, 0, 0, 0);
+      g.beginPath(); g.roundRect ? g.roundRect(x, y0, tw, th, 28) : g.rect(x, y0, tw, th); g.fill();
+      g.fillStyle = "#23180F"; g.font = "600 46px 'Work Sans'"; g.fillText(names[i], x + 30, y0 + th - 34);
+    });
+  } else {
+    g.setTransform(0, 1, -1, 0, c.width, 0);
+    g.font = "900 140px Fraunces"; g.fillText("Pick a", 110, 300); g.fillText("theme.", 110, 440);
+    g.font = "600 52px 'Work Sans'"; g.fillStyle = "#E6D8BF"; g.fillText("Tap a style, then smile.", 116, 540);
+    const tw = 455, th = 640, gap = 66, x0 = 110, y0 = 660;
+    cols.forEach((col, i) => {
+      const x = x0 + (i % 2) * (tw + gap), y = y0 + Math.floor(i / 2) * (th + gap);
+      g.fillStyle = col; g.beginPath(); g.roundRect ? g.roundRect(x, y, tw, th, 28) : g.rect(x, y, tw, th); g.fill();
+      g.fillStyle = "#23180F"; g.font = "600 46px 'Work Sans'"; g.fillText(names[i], x + 30, y + th - 34);
+    });
+  }
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t;
+}
+const screenMat = new THREE.MeshPhysicalMaterial({ color: 0x000000, emissive: 0xffffff, emissiveIntensity: 1, roughness: 0.05, clearcoat: 0.6, clearcoatRoughness: 0.02 });
+const screen = new THREE.Mesh(new THREE.PlaneGeometry(SCREEN.w, SCREEN.h), screenMat);
+screen.position.set(W / 2, H / 2, -1.5); box.add(screen);
+
+// B: lens housing at the front edge, centred left to right, with the lens set back 12 mm
+{
+  const hx = (W - HOUSING.w) / 2;
+  const ex = W / 2, rx = 50, ry = 38;
+  const s = new THREE.Shape(); roundRect(s, hx, H, HOUSING.w, HOUSING.h, 0.01);
+  // round the top corners
+  s.curves = []; s.moveTo(hx, H); s.lineTo(hx + HOUSING.w, H); s.lineTo(hx + HOUSING.w, H + HOUSING.h - 16);
+  s.quadraticCurveTo(hx + HOUSING.w, H + HOUSING.h, hx + HOUSING.w - 16, H + HOUSING.h); s.lineTo(hx + 16, H + HOUSING.h);
+  s.quadraticCurveTo(hx, H + HOUSING.h, hx, H + HOUSING.h - 16); s.lineTo(hx, H);
+  const front = new THREE.Shape(); front.moveTo(hx, H); front.lineTo(hx + HOUSING.w, H); front.lineTo(hx + HOUSING.w, H + HOUSING.h - 16);
+  front.quadraticCurveTo(hx + HOUSING.w, H + HOUSING.h, hx + HOUSING.w - 16, H + HOUSING.h); front.lineTo(hx + 16, H + HOUSING.h);
+  front.quadraticCurveTo(hx, H + HOUSING.h, hx, H + HOUSING.h - 16); front.lineTo(hx, H);
+  const hole = new THREE.Path(); hole.absellipse(ex, LENS.cy, rx, ry, 0, Math.PI * 2, true);
+  front.holes.push(hole);
+  const plateG = new THREE.ExtrudeGeometry(front, { depth: 12, bevelEnabled: false, curveSegments: 48 });
+  const fp = new THREE.Mesh(plateG, housingMat); fp.position.z = -12; fp.castShadow = true; box.add(fp);
+  const bodyG = new THREE.ExtrudeGeometry(s, { depth: HOUSING.d - 12, bevelEnabled: false, curveSegments: 16 });
+  const body = new THREE.Mesh(bodyG, housingMat); body.position.z = -HOUSING.d; body.castShadow = true; body.receiveShadow = true; box.add(body);
+  // Dark recess behind the oval, then the lens
+  const back = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape().absellipse(ex, LENS.cy, rx, ry, 0, Math.PI * 2)), holeMat);
+  back.position.z = -11.9; box.add(back);
+  const barrel = new THREE.Mesh(new THREE.CylinderGeometry(LENS.r, LENS.r, 6, 48), new THREE.MeshStandardMaterial({ color: "#111", roughness: 0.5, metalness: 0.3 }));
+  barrel.rotation.x = Math.PI / 2; barrel.position.set(ex, LENS.cy, -9); box.add(barrel);
+  const glass = new THREE.Mesh(new THREE.CircleGeometry(LENS.r - 7, 48), new THREE.MeshPhysicalMaterial({ color: "#0b1630", roughness: 0.02, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0 }));
+  glass.position.set(ex, LENS.cy, -5.9); box.add(glass);
+}
+
+// Logo on C, above the print slot
+{
+  const c = document.createElement("canvas"); c.width = 1024; c.height = 300;
+  const g = c.getContext("2d");
+  const mark = new Image();
+  mark.onload = () => {
+    g.drawImage(mark, 20, 40, 220, 220);
+    g.fillStyle = "#3B2A1E"; g.font = "900 190px Fraunces"; g.textBaseline = "middle"; g.fillText("Slikai", 280, 160);
+    logoTex.needsUpdate = true;
+  };
+  mark.src = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="#2A1D14" fill-rule="evenodd" d="M9 0H91A9 9 0 0 1 100 9V91A9 9 0 0 1 91 100H9A9 9 0 0 1 0 91V9A9 9 0 0 1 9 0ZM9.5 6h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM34.5 6h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM59.5 6h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM84.5 6h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM9.5 83h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM34.5 83h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM59.5 83h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM84.5 83h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5z"/><circle cx="50" cy="50" r="30" fill="#D9632B"/><circle cx="50" cy="50" r="26.4" fill="#E8B23A"/><circle cx="50" cy="50" r="12.6" fill="#2E6E6A"/></svg>');
+  const logoTex = new THREE.CanvasTexture(c); logoTex.encoding = THREE.sRGBEncoding; logoTex.anisotropy = 8;
+  const logo = new THREE.Mesh(new THREE.PlaneGeometry(150, 44), new THREE.MeshStandardMaterial({ map: logoTex, transparent: true, roughness: 0.4 }));
+  logo.rotation.y = Math.PI / 2; logo.position.set(W + 0.6, SLOT.cy + 95, SLOT.cz); box.add(logo);
+  logoMesh = logo; logo.visible = state.c !== "white";
+}
+
+// E back door: hinges on the D edge, finger pull on the C edge, cable hole in the lower D corner
+{
+  [70, H - 110].forEach(y => {
+    const h = new THREE.Mesh(new THREE.CylinderGeometry(5, 5, 40, 20), hingeMat);
+    h.position.set(4, y + 20, -D - 1); h.castShadow = true; box.add(h);
+  });
+  const pull = new THREE.Mesh(new THREE.BoxGeometry(14, 80, 2), holeMat); pull.position.set(W - 30, H / 2, -D - 0.6); box.add(pull);
+  const grommet = new THREE.Mesh(new THREE.RingGeometry(9, 15, 40), hingeMat); grommet.rotation.y = Math.PI; grommet.position.set(40, 40, -D - 0.6); box.add(grommet);
+  const cable = new THREE.Mesh(new THREE.CircleGeometry(9, 40), holeMat); cable.rotation.y = Math.PI; cable.position.set(40, 40, -D - 0.5); box.add(cable);
+}
+
+// Views and orientation
+const CENTER = new THREE.Vector3(0, H / 2, 0);
+const VIEWS = {
+  hero:  [ 1050, 640, 1400],
+  front: [    0, 260, 2000],
+  side:  [ 2000, 300,  -40],
+  top:   [    0, 2000, 380],
+  back:  [-1050, 640, -1400],
+};
+function applyOrientation() {
+  const portrait = state.o === "portrait";
+  holder.rotation.z = portrait ? Math.PI / 2 : 0;
+  holder.position.set(portrait ? H / 2 : 0, portrait ? W / 2 : 0, 0);
+  screenMat.map = portrait ? texP : texL; screenMat.emissiveMap = screenMat.map; screenMat.needsUpdate = true;
+  CENTER.set(0, portrait ? W / 2 : H / 2, 0);
+}
+function applyView() {
+  const p = VIEWS[state.v] || VIEWS.hero;
+  const lift = state.o === "portrait" ? (W - H) / 2 : 0;
+  camera.position.set(p[0], p[1] + lift, p[2]);
+  controls.target.copy(CENTER); controls.update();
+}
+function syncButtons() {
+  document.querySelectorAll(".group").forEach(gr => gr.querySelectorAll("button").forEach(b =>
+    b.setAttribute("aria-pressed", String(state[gr.dataset.key] === b.dataset.v))));
+}
+document.querySelectorAll(".group button").forEach(b => b.addEventListener("click", () => {
+  const k = b.parentElement.dataset.key; state[k] = b.dataset.v;
+  if (k === "f" || k === "c") setFinish();
+  if (k === "o") { applyOrientation(); applyView(); }
+  if (k === "v") applyView();
+  syncButtons();
+}));
+
+function resize() {
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+window.addEventListener("resize", resize);
+
+let texL, texP;
+document.fonts.load("900 100px Fraunces").then(() => document.fonts.load("600 40px 'Work Sans'")).catch(() => {}).finally(() => {
+  texL = screenTexture(false); texP = screenTexture(true);
+  setFinish(); applyOrientation(); resize(); applyView(); syncButtons();
+  (function loop() { controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop); })();
+  window.__ready = true;
+});
+</script>
+</body>
+</html>
+

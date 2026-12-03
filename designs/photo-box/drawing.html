@@ -1,0 +1,163 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Slikai Photo Box: 2D drawing</title>
+<style>
+html,body{margin:0;background:#fff}
+svg{display:block;width:100%;height:auto;font-family:"Work Sans","Segoe UI",Arial,sans-serif}
+.ttl{font:800 30px Fraunces,Georgia,serif;fill:#23180F}
+.vt{font-weight:700;font-size:17px;fill:#23180F}
+.sm{font-size:13px;fill:#3B2A1E}
+.dim{font-size:13px;fill:#23180F;font-weight:600}
+.ph{fill:#B4471A}
+.hid{fill:none;stroke:#6b5a4a;stroke-width:1.2;stroke-dasharray:6 4}
+</style></head><body>
+<svg id="s" viewBox="0 0 1900 1150" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+// All sizes in mm. 1 SVG unit = 1 mm.
+const W = 577, H = 345, D = 300;
+const C = { panel: "#FFFBF2", edge: "#3B2A1E", black: "#1f1a17", screen: "#3a332e", mustard: "#E8B23A", orange: "#D9632B", dark: "#2A1D14", metal: "#9a948c" };
+const svg = document.getElementById("s"), NS = "http://www.w3.org/2000/svg";
+function el(tag, a, parent = svg) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); parent.appendChild(e); return e; }
+function txt(x, y, s, cls = "sm", extra = {}) { const t = el("text", Object.assign({ x, y, class: cls }, extra)); t.textContent = s; return t; }
+function rect(x, y, w, h, fill, extra = {}) { return el("rect", Object.assign({ x, y, width: w, height: h, fill, stroke: C.edge, "stroke-width": 1.2 }, extra)); }
+el("defs", {}).innerHTML = '<marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#23180F"/></marker>';
+// Dimension line between two points, pushed out by `off` (perpendicular), with extension lines
+function dim(x1, y1, x2, y2, off, label, cls = "dim") {
+  const horiz = Math.abs(y2 - y1) < Math.abs(x2 - x1);
+  const g = el("g", { stroke: "#23180F", "stroke-width": 0.9, fill: "none" });
+  let ax1, ay1, ax2, ay2;
+  if (horiz) { ay1 = ay2 = y1 + off; ax1 = x1; ax2 = x2; el("line", { x1, y1, x2: x1, y2: ay1 + Math.sign(off) * 5 }, g); el("line", { x1: x2, y1: y2, x2, y2: ay2 + Math.sign(off) * 5 }, g); }
+  else { ax1 = ax2 = x1 + off; ay1 = y1; ay2 = y2; el("line", { x1, y1, x2: ax1 + Math.sign(off) * 5, y2: y1 }, g); el("line", { x1: x2, y1: y2, x2: ax2 + Math.sign(off) * 5, y2 }, g); }
+  el("line", { x1: ax1, y1: ay1, x2: ax2, y2: ay2, "marker-start": "url(#a)", "marker-end": "url(#a)" }, g);
+  const mx = (ax1 + ax2) / 2, my = (ay1 + ay2) / 2;
+  if (horiz) { const t = txt(mx, my - 5, label, cls, { "text-anchor": "middle" }); bg(t); }
+  else { const t = txt(mx - 5, my, label, cls, { "text-anchor": "middle", transform: `rotate(-90 ${mx - 5} ${my})` }); bg(t); }
+}
+function bg(t) { /* white halo so text stays readable over lines */ t.setAttribute("paint-order", "stroke"); t.setAttribute("stroke", "#fff"); t.setAttribute("stroke-width", 4); }
+function note(x1, y1, x2, y2, label, anchor = "start", cls = "sm") {
+  el("line", { x1, y1, x2, y2, stroke: "#23180F", "stroke-width": 0.8 });
+  el("circle", { cx: x1, cy: y1, r: 2.2, fill: "#23180F" });
+  const t = txt(x2 + (anchor === "start" ? 4 : -4), y2 + 4, label, cls, { "text-anchor": anchor }); bg(t);
+}
+function roundTop(x, y, w, h, r, fill) { // rectangle with rounded top corners; y is the top
+  return el("path", { d: `M${x},${y + h} V${y + r} Q${x},${y} ${x + r},${y} H${x + w - r} Q${x + w},${y} ${x + w},${y + r} V${y + h} Z`, fill, stroke: C.edge, "stroke-width": 1.2 });
+}
+
+// Shared design numbers (same as viewer.html)
+const HX = (W - 140) / 2, HW = 140, HH = 95, HD = 120;       // lens housing
+const LENS_Y = H + 45, LRX = 50, LRY = 38, LR = 35;           // lens opening and lens
+const HANDLE = { w: 140, d: 45, z0: D / 2 - 22.5 };           // recessed handle, depth from front
+const SLOT = { len: 165, h: 15, cz: 161, cy: 93 };            // print slot on C
+const PR = { x0: W - 3 - 15 - 241, x1: W - 3 - 15, z0: 161 - 101.5, z1: 161 + 101.5, y0: 23, y1: 23 + 197 }; // printer, approx.
+
+// Title
+txt(60, 62, "Slikai Photo Box", "ttl");
+txt(60, 90, "Concept drawing, draft 1 · 3 Dec 2026 · all sizes in mm · not a manufacturing drawing", "sm", { style: "font-size:15px" });
+
+// ---------- TOP VIEW (B), front edge at the bottom ----------
+{
+  const ox = 140, oy = 470; const X = x => ox + x, Y = z => oy - z;
+  txt(ox, 150, "TOP (B)", "vt");
+  rect(X(0), Y(D), W, D, C.panel);
+  el("line", { x1: X(0), y1: Y(0), x2: X(W), y2: Y(0), stroke: C.black, "stroke-width": 4 });
+  rect(X(HX), Y(HD), HW, HD, C.mustard);
+  el("rect", { x: X(HX), y: Y(HANDLE.z0 + HANDLE.d), width: HANDLE.w, height: HANDLE.d, rx: 12, fill: C.dark });
+  el("rect", { x: X(PR.x0), y: Y(PR.z1), width: PR.x1 - PR.x0, height: PR.z1 - PR.z0, class: "hid" });
+  txt(X(PR.x0) + 8, Y(PR.z1) + 20, "printer (inside)", "sm", { fill: "#6b5a4a" });
+  dim(X(0), Y(D), X(0), Y(0), -30, "300 (depth)");
+  dim(X(HX + HW), Y(HD), X(HX + HW), Y(0), 22, "120");
+  dim(X(HX + HW), Y(HANDLE.z0 + HANDLE.d), X(HX + HW), Y(HANDLE.z0), 22, "45");
+  note(X(HX + 20), Y(HD + 3.75), X(HX - 120), Y(HD + 40), "7.5 gap", "end", "dim ph");
+  note(X(HX + 110), Y(HANDLE.z0 + 30), X(HX + 260), Y(HANDLE.z0 + 70), "recessed handle 140 × 45, 35 deep, centre of B");
+  note(X(HX + 70), Y(60), X(HX - 120), Y(40), "lens housing", "end");
+  txt(X(W / 2), Y(0) + 22, "front (A)", "sm", { "text-anchor": "middle" });
+}
+
+// ---------- FRONT VIEW (A) ----------
+{
+  const ox = 140, oy = 985; const X = x => ox + x, Y = y => oy - y;
+  txt(ox, 1075, "FRONT (A)", "vt");
+  rect(X(0), Y(H), W, H, C.panel);
+  rect(X(3), Y(H - 3), W - 6, H - 6, C.black, { stroke: "none" });
+  rect(X(23), Y(H - 23), 531, 299, C.screen, { stroke: "none" });
+  txt(X(W / 2), Y(H / 2) + 6, "24\" touchscreen · 531 × 299 visible", "sm", { style: "font-size:15px;fill:#E6D8BF", "text-anchor": "middle" });
+  roundTop(X(HX), Y(H + HH), HW, HH, 16, C.mustard);
+  el("ellipse", { cx: X(W / 2), cy: Y(LENS_Y), rx: LRX, ry: LRY, fill: C.dark });
+  el("circle", { cx: X(W / 2), cy: Y(LENS_Y), r: LR, fill: "#111", stroke: "#444", "stroke-width": 3 });
+  el("circle", { cx: X(W / 2), cy: Y(LENS_Y), r: LR - 8, fill: "#16213a" });
+  dim(X(0), Y(0), X(W), Y(0), 32, "577");
+  dim(X(23), Y(23), X(554), Y(23), -14, "531 screen");
+  dim(X(0), Y(H), X(0), Y(0), -30, "345");
+  dim(X(23), Y(322), X(23), Y(23), 16, "299");
+  dim(X(HX), Y(H + HH), X(HX + HW), Y(H + HH), -16, "140");
+  dim(X(HX + HW), Y(H + HH), X(HX + HW), Y(H), 22, "95");
+  note(X(W / 2 + 40), Y(LENS_Y + 26), X(W / 2 + 140), Y(H + 140), "lens opening 100 × 76 oval, lens 12 back");
+  note(X(10), Y(H - 13), X(-10), Y(H + 40), "20 black frame bar", "end");
+}
+
+// ---------- RIGHT SIDE VIEW (C), front (A) on the left ----------
+{
+  const ox = 820, oy = 985; const X = z => ox + z, Y = y => oy - y;
+  txt(ox, 1075, "RIGHT SIDE (C)", "vt");
+  rect(X(0), Y(H), D, H, C.panel);
+  el("line", { x1: X(0), y1: Y(0), x2: X(0), y2: Y(H), stroke: C.black, "stroke-width": 4 });
+  rect(X(0), Y(H + HH), HD, HH, C.mustard);
+  // slot with orange surround
+  const s0 = SLOT.cz - SLOT.len / 2, sy = SLOT.cy - SLOT.h / 2;
+  el("rect", { x: X(s0 - 16), y: Y(sy + SLOT.h + 16), width: SLOT.len + 32, height: SLOT.h + 32, rx: 23, fill: C.orange });
+  el("rect", { x: X(s0), y: Y(sy + SLOT.h), width: SLOT.len, height: SLOT.h, rx: 6, fill: C.dark });
+  txt(X(SLOT.cz), Y(SLOT.cy + 95) + 8, "Slikai logo", "sm", { "text-anchor": "middle", style: "font:800 22px Fraunces,Georgia,serif;fill:#3B2A1E" });
+  // hidden: monitor, printer, camera
+  el("rect", { x: X(3), y: Y(322), width: 40, height: 299, class: "hid" });
+  el("rect", { x: X(PR.z0), y: Y(PR.y1), width: PR.z1 - PR.z0, height: PR.y1 - PR.y0, class: "hid" });
+  txt(X(PR.z0) + 8, Y(PR.y0) - 10, "printer (inside)", "sm", { fill: "#6b5a4a" });
+  el("rect", { x: X(12), y: Y(LENS_Y + LR), width: 45, height: 2 * LR, class: "hid" });
+  el("rect", { x: X(57), y: Y(H + 88), width: 69, height: 86, class: "hid", stroke: "#B4471A" });
+  txt(X(HD) + 14, Y(H + 50), "camera (inside housing)", "sm", { fill: "#6b5a4a" });
+  dim(X(0), Y(0), X(D), Y(0), 32, "300");
+  dim(X(D), Y(H), X(D), Y(0), 30, "345");
+  dim(X(s0), Y(sy + SLOT.h + 16), X(s0 + SLOT.len), Y(sy + SLOT.h + 16), -14, "165 slot");
+  dim(X(D - 20), Y(SLOT.cy), X(D - 20), Y(0), 0, "93");
+  note(X(s0 + 4), Y(sy + 2), X(s0 - 70), Y(-62), "slot 15 high · ≈70 above inside floor (placeholder)", "start", "dim ph");
+  note(X(25), Y(270), X(60), Y(300), "monitor 40 deep (placeholder)", "start", "sm ph");
+  dim(X(0), Y(H + HH), X(HD), Y(H + HH), -16, "120");
+}
+
+// ---------- BACK VIEW (E), seen from behind: D on the right ----------
+{
+  const ox = 1240, oy = 985; const X = x => ox + (W - x), Y = y => oy - y;
+  txt(ox, 1075, "BACK (E) · door", "vt");
+  rect(X(W), Y(H), W, H, C.panel);
+  rect(X(W - 6), Y(H - 6), W - 12, H - 12, "none", { "stroke-dasharray": "3 3", stroke: "#8a7a6a" });
+  roundTop(X(HX + HW), Y(H + HH), HW, HH, 16, C.mustard);
+  [70, H - 110].forEach(y => rect(X(9), Y(y + 40), 10, 40, C.metal));
+  rect(X(W - 23), Y(H / 2 + 40), 14, 80, C.dark, { stroke: "none", rx: 4 });
+  el("circle", { cx: X(40), cy: Y(40), r: 15, fill: C.metal, stroke: C.edge, "stroke-width": 1 });
+  el("circle", { cx: X(40), cy: Y(40), r: 9, fill: C.dark });
+  dim(X(W), Y(0), X(0), Y(0), 32, "577");
+  note(X(4), Y(H - 90), X(90), Y(H - 60), "hinges on the D edge", "end");
+  note(X(W - 16), Y(H / 2 + 30), X(W - 90), Y(H / 2 + 80), "finger pull, C edge", "start");
+  note(X(40), Y(40), X(120), Y(85), "power cable hole Ø30", "end");
+  txt(X(W), 1100, "D (left side) is on the right in this view", "sm", { fill: "#6b5a4a" });
+}
+
+// ---------- Notes ----------
+{
+  const x = 1000; let y = 150;
+  txt(x, y, "PARTS AND NOTES", "vt"); y += 28;
+  [
+    "Screen: 24\" thin-bezel touchscreen, 531 × 299 visible, fills the whole front (A).",
+    "Camera: Canon EOS R50 (body ≈116 × 86 × 69) + RF-S 18-45 lens (≈70 across, 45 long), lens 12 back.",
+    "Printer: DNP QW410 (≈203 × 241 × 197, 5.9 kg), screwed to F, paper exit facing C, 15 clear around.",
+    "Frame: 2020 black aluminium profile, 12 bars. Front bars stay black; 3 mm acrylic covers the rest.",
+    "Stands on F (landscape, main) or on D (portrait). Rear door E hinges like a house door.",
+  ].forEach(s => { txt(x, y, "•  " + s); y += 22; });
+  y += 12; txt(x, y, "TO CHECK", "vt", { class: "vt ph" }); y += 26;
+  [
+    "Placeholders: monitor thickness 40 · slot height ≈70 above inside floor · acrylic 3 · housing depth 120.",
+    "Camera + lens ≈126 long from the housing front, housing is 120 deep: the body would stick out 6 at the back.",
+    "Handle sits only 7.5 behind the housing. A deeper housing would need the handle moved back.",
+  ].forEach(s => { txt(x, y, "•  " + s, "sm ph"); y += 22; });
+  y += 10; el("line", { x1: x, y1: y, x2: x + 40, y2: y, class: "hid" }); txt(x + 50, y + 4, "dashed = inside the box, approximate");
+}
+window.__ready = true;
+</script></body></html>

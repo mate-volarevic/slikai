@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>slikai | photo booths with instant AI edits</title>
+<meta name="description" content="slikai is raising $20,000 on Backable to build one Photo Booth and two Photo Boxes and run its first event season in Croatia.">
+<meta property="og:title" content="slikai | the raise">
+<meta property="og:description" content="Photo booths with instant AI edits. Raising $20,000 on Backable, launching 15 December 2026.">
+<link rel="canonical" href="https://slikai.me/raise">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Slikai">
+<meta property="og:url" content="https://slikai.me/raise">
+<meta property="og:image" content="https://slikai.me/og/raise.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Slikai Backable raise: $20,000 to build one Photo Booth and two Photo Boxes.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@slikaime">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,900&family=Work+Sans:wght@400..700&display=swap">
+<style>
+/* Investor page for the Backable raise. English and USD only (brand kit: investors get English and USD).
+   Laid out like the raise proposal doc: one plain column, black text on white, no section backgrounds.
+   Brand shows only in the logo, the film stripe, and the colours of the two charts and the roadmap.
+   Content comes from the Backable raise proposal (Claude Doc), as of 2026-12-02. */
+:root {
+  --bg: #FFFFFF;
+  --ink: #141414;
+  --muted: #555555;
+  --line: #E4E4E4;
+  --soft: #F6F6F4;
+  --orange: #D9632B;
+  --rust: #B4471A;
+  --mustard: #E8B23A;
+  --teal: #2E6E6A;
+  --sage: #6FA8A2;
+  --brown: #3B2A1E;
+  --f-logo: "Fraunces", Georgia, serif;
+  --f-body: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gutter: max(20px, env(safe-area-inset-left, 0px));
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 24px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 17px; font-weight: 450; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.015em; text-wrap: balance; }
+p { margin: 0; }
+a { color: var(--ink); text-decoration-color: rgba(20,20,20,.35); text-underline-offset: 3px; }
+a:hover { color: var(--rust); text-decoration-color: currentColor; }
+img { display: block; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+.wrap { max-width: 760px; margin: 0 auto; padding-inline: var(--gutter); }
+.film { height: 6px; background: linear-gradient(90deg, var(--orange) 0 33.3%, var(--mustard) 33.3% 66.6%, var(--teal) 66.6% 100%); }
+
+/* Header */
+/* The header copies the home page header's size and spacing exactly, so the "Home" pill sits in the very
+   spot where "For investors" sits on the home page. The hidden .lang-space holds the place of the home
+   page's HR/EN switch, and the pill is sized by hidden copies of both "For investors" labels. */
+.topbar { max-width: 1180px; margin: 0 auto; padding: 16px max(24px, env(safe-area-inset-left, 0px)); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.top-nav { display: flex; align-items: center; gap: 26px; }
+.topbar .logo { font-size: 34px; letter-spacing: -1px; gap: .28em; }
+.home-btn { display: inline-grid; justify-items: center; background: var(--rust); color: #FFFFFF; border-radius: 999px; padding: 9px 20px; font-weight: 600; font-size: 15px; line-height: 1.2; text-decoration: none; transition: transform .12s; }
+.home-btn > span { grid-area: 1 / 1; }
+.home-btn > span[aria-hidden] { visibility: hidden; }
+.home-btn:hover { color: #FFFFFF; transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .home-btn { transition: none; } .home-btn:hover { transform: none; } }
+.lang-space { display: inline-flex; padding: 3px; visibility: hidden; line-height: 1.55; }
+.lang-space span { font-weight: 600; font-size: 14px; padding: 5px 12px; }
+@media (max-width: 700px) {
+  .top-nav { gap: 14px; }
+  .topbar .logo { font-size: 30px; }
+  .home-btn { padding: 6px 11px; font-size: 12.5px; white-space: nowrap; }
+}
+@media (max-width: 420px) {
+  .topbar { padding-inline: 16px; gap: 10px; }
+  .top-nav { gap: 8px; }
+  .topbar .logo { font-size: 24px; }
+  .home-btn { padding: 5px 9px; font-size: 11.5px; }
+  .lang-space span { padding: 5px 9px; font-size: 13px; }
+}
+.logo { font-family: var(--f-logo); font-weight: 900; font-size: 26px; letter-spacing: -0.5px; text-decoration: none; line-height: 1; display: inline-flex; align-items: center; gap: .3em; color: var(--ink); }
+.logo:hover { color: var(--ink); }
+.logo .mark { flex: none; width: .9em; height: .9em; }
+
+/* Body flow */
+main { padding-block: 48px 40px; }
+main > section { padding-block: 36px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 18px; }
+main > section.top { border-top: 0; padding-top: 0; }
+main > section.top h1 { margin-bottom: 18px; }
+ol.plain { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 8px; }
+table.compare td:first-child { font-weight: 600; white-space: nowrap; }
+table.compare th, table.compare td { width: 40%; } table.compare td:first-child, table.compare th:first-child { width: 20%; }
+h1 { font-size: clamp(34px, 6vw, 46px); line-height: 1.1; letter-spacing: -0.025em; }
+h2 { font-size: 27px; line-height: 1.2; }
+h3 { font-size: 19px; line-height: 1.3; letter-spacing: -0.01em; }
+.sub { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+ul.plain { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; }
+
+/* Links row under the intro */
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+.btn { display: inline-block; border-radius: 8px; padding: 11px 20px; font-weight: 600; font-size: 16px; line-height: 1.2; text-decoration: none; }
+.btn.primary { background: var(--ink); color: var(--bg); }
+.btn.primary:hover { background: var(--rust); color: var(--bg); }
+.btn.ghost { box-shadow: inset 0 0 0 1.5px var(--ink); color: var(--ink); }
+.btn.ghost:hover { box-shadow: inset 0 0 0 1.5px var(--rust); }
+
+/* Photo row: the same photo, original and three themes */
+.shots { margin: 6px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.shots div { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 6px; background: var(--soft); }
+.shots img { width: 100%; height: 100%; object-fit: cover; }
+.shots figcaption { grid-column: 1 / -1; font-size: 14px; color: var(--muted); }
+.shots b { position: absolute; left: 6px; bottom: 5px; color: #fff; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-shadow: 0 1px 3px rgba(0,0,0,.7); }
+
+/* Photo Box 3D model (white, gloss), drawn in /photo-box-3d */
+.model { margin: 6px 0 0; display: flex; flex-direction: column; gap: 6px; }
+.model iframe { display: block; width: 100%; aspect-ratio: 16 / 10; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); }
+.model figcaption { font-size: 14px; color: var(--muted); }
+
+/* Key numbers */
+.facts { margin: 8px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 10px; }
+.facts div { padding: 16px 18px; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 2px; min-width: 0; }
+.facts div + div { border-left: 1px solid var(--line); }
+.facts dt { font-size: 14px; color: var(--muted); line-height: 1.4; }
+.facts dd { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+/* Raise date, ticker and target under the title: label on top, and three across on phones too */
+.facts.deal { margin: 0 0 10px; }
+.facts.deal div { flex-direction: column; }
+.facts.deal dd { font-size: 24px; white-space: nowrap; }
+
+/* Tables */
+.tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 9px 12px; border: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; background: var(--soft); }
+td.n, th.n { text-align: right; white-space: nowrap; }
+th.n { white-space: normal; }
+.nw { white-space: nowrap; }
+tr.total td { font-weight: 600; }
+table.spec td:first-child { font-weight: 600; white-space: nowrap; width: 1%; }
+.sm { display: none; }
+
+/* Use of funds bar */
+.funds-bar { display: flex; height: 18px; border-radius: 999px; overflow: hidden; margin-top: 4px; }
+.funds-bar span { display: block; height: 100%; }
+.c1 { background: var(--orange); } .c2 { background: var(--mustard); } .c3 { background: var(--teal); } .c4 { background: var(--sage); } .c5 { background: var(--brown); }
+.key { display: inline-block; width: 11px; height: 11px; border-radius: 999px; margin-right: 9px; vertical-align: 0; }
+
+/* Quarterly revenue chart: realistic and bear case, same scale */
+.qchart { margin: 4px 0 0; display: flex; flex-direction: column; gap: 10px; }
+.qrow { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; align-items: center; font-size: 14px; }
+.qrow > span { color: var(--muted); }
+.qbars { display: flex; flex-direction: column; gap: 3px; }
+.qbar { position: relative; height: 14px; border-radius: 0 4px 4px 0; }
+.qbar i { position: absolute; left: calc(100% + 6px); top: 50%; transform: translateY(-50%); font-style: normal; font-size: 12px; font-weight: 600; line-height: 1; white-space: nowrap; color: var(--ink); }
+.qbar.re { background: var(--teal); }
+.qbar.be { background: var(--mustard); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--muted); }
+
+/* Roadmap */
+.timeline { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; }
+.timeline li { position: relative; padding: 0 0 22px 40px; display: flex; flex-direction: column; gap: 2px; }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li:not(:last-child)::after { content: ""; position: absolute; left: 11px; top: 26px; bottom: 2px; width: 2px; background: var(--line); }
+.timeline .dot { position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 999px; display: grid; place-items: center; font-size: 13px; font-weight: 700; line-height: 1; color: #fff; }
+.timeline li:nth-child(1) .dot { background: var(--orange); }
+.timeline li:nth-child(2) .dot { background: var(--mustard); color: var(--ink); }
+.timeline li:nth-child(3) .dot { background: var(--teal); }
+.timeline li:nth-child(4) .dot { background: var(--brown); }
+.timeline .when { font-size: 14px; font-weight: 600; color: var(--muted); }
+
+/* Contact */
+.reach { display: flex; flex-wrap: wrap; gap: 12px; }
+
+footer { border-top: 1px solid var(--line); }
+footer .wrap { padding-block: 24px 40px; font-size: 14px; color: var(--muted); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  main { padding-block: 36px 28px; }
+  main > section { padding-block: 30px; }
+  h2 { font-size: 24px; }
+  .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts { grid-template-columns: 1fr; }
+  .facts div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .facts.deal { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .facts.deal div { padding: 10px 10px; }
+  .facts.deal div + div { border-top: 0; border-left: 1px solid var(--line); }
+  .facts.deal dt { font-size: 12px; }
+  .facts.deal dd { font-size: 16px; }
+  .cta .btn, .reach .btn { flex: 1 1 100%; text-align: center; }
+  th, td { padding: 8px 7px; font-size: 14px; }
+  .lg { display: none; } .sm { display: inline; }
+  th.n { white-space: nowrap; }
+  table.compare td:first-child { white-space: normal; }
+  .qrow { grid-template-columns: 58px minmax(0, 1fr); gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<div class="film" aria-hidden="true"></div>
+<header>
+  <div class="topbar">
+    <a class="logo" href="/" aria-label="Slikai home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path fill="#2A1D14" fill-rule="evenodd" d="M9 0H91A9 9 0 0 1 100 9V91A9 9 0 0 1 91 100H9A9 9 0 0 1 0 91V9A9 9 0 0 1 9 0ZM9.5 6h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM34.5 6h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM59.5 6h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM84.5 6h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM9.5 83h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM34.5 83h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM59.5 83h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5zM84.5 83h6a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-6a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5z"/><circle cx="50" cy="50" r="30" fill="#D9632B"/><circle cx="50" cy="50" r="26.4" fill="#E8B23A"/><circle cx="50" cy="50" r="12.6" fill="#2E6E6A"/></svg>Slikai</a>
+    <nav class="top-nav" aria-label="Main"><a class="home-btn" href="/"><span>Home</span><span aria-hidden="true">Za investitore</span><span aria-hidden="true">For investors</span></a><span class="lang-space" aria-hidden="true"><span>HR</span><span>EN</span></span></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="top" id="summary">
+    <h1>slikai: Backable raise</h1>
+    <dl class="facts deal">
+      <div><dt>Raise date</dt><dd>Dec 15, 2026</dd></div>
+      <div><dt>Ticker</dt><dd>$SLIK</dd></div>
+      <div><dt>Target</dt><dd>$20,000</dd></div>
+    </dl>
+    <h2>Summary</h2>
+    <p>We rent out photo booths and boxes with instant AI photo edits for weddings, birthdays and other events: guests pick a theme, take a photo and leave with an AI-edited print. We are raising $20,000 on Backable ($30,000 cap) to build one Photo Booth and two Photo Boxes and run our first event season in Croatia.</p>
+    <p>We will launch the pilot in Croatia in Q1 2027, with the goal of breaking even by the end of the quarter, by covering roughly 10 weddings and 50 birthday parties.</p>
+    <p>Full target for 2027 is 250 birthdays, 80 weddings, and 4 business conferences, summing up to roughly $94,000 revenue.</p>
+    <p>If all goes as planned in H1, we intend to reinvest capital from the revenue or raise a followup round of up to $150k to scale the business region-wide and increase above mentioned targets by x2 - x10, depending on the market interest.</p>
+    <p><b>Where we are today:</b> the website <a href="/">slikai.me</a> is live in Croatian and English, the brand is ready, our 𝕏, Instagram and TikTok accounts are set up, and we are members of Superteam Balkan.</p>
+  </section>
+
+  <section id="team">
+    <h2>Team</h2>
+    <p>We are two brothers from Metković (Croatia), with operations and scaling experience.</p>
+    <ul class="plain">
+      <li><b>Mate Volarević</b>, cofounder · <a href="https://x.com/volarevicmate" target="_blank" rel="noopener">@volarevicmate</a><br>Took over a family business and scaled revenue 3x within a year, to $250k. Familiar with crypto and the financial side of running a business.</li>
+      <li><b>Ante Volarević</b>, cofounder · <a href="https://x.com/Ante_Volarevic" target="_blank" rel="noopener">@Ante_Volarevic</a><br>Logistics Manager at Musgrave MRPI, Ireland's largest private employer.</li>
+    </ul>
+  </section>
+
+  <section id="what">
+    <h2>What we do</h2>
+    <p>We turn a photo booth into an instant AI photo studio: a guest takes a photo, picks a theme, and gets an AI-edited print on the spot.</p>
+    <ol class="plain">
+      <li><b>Pick a theme.</b> They choose a style, such as pirates, fantasy or anime.</li>
+      <li><b>Snap.</b> The guest takes photos at the booth.</li>
+      <li><b>Print.</b> The AI edit appears on screen and prints as a keepsake.</li>
+    </ol>
+    <figure class="shots">
+      <div><img src="/img/strip-original.webp" alt="The original group photo" width="306" height="204" fetchpriority="high"><b>ORIGINAL</b></div>
+      <div><img src="/img/strip-pirati.webp" alt="The same photo in the Pirates theme" width="306" height="204"><b>PIRATES</b></div>
+      <div><img src="/img/strip-fantasy.webp" alt="The same photo in the Fantasy theme" width="306" height="204"><b>FANTASY</b></div>
+      <div><img src="/img/strip-anime.webp" alt="The same photo in the Anime theme" width="306" height="204"><b>ANIME</b></div>
+    </figure>
+    <p>The booths run our own software with AI photo editing built in, setting us apart from a standard rental booth which requires physical props to set the mood. You can see real AI-edited examples on <a href="/">slikai.me</a>.</p>
+  </section>
+
+  <section id="product">
+    <h2>Products and pricing</h2>
+    <p>We've developed a blueprint for two similar devices that cover different types of events.</p>
+    <p>The <b>Photo Booth</b> is a human-sized standing booth made for larger events like weddings and business conferences.</p>
+    <p>The <b>Photo Box</b> is a lightweight, portable device built to be easy to carry and set up. It's fully self-service and ideal for smaller events like birthday parties.</p>
+    <figure class="model">
+      <iframe src="/photo-box-3d" title="Photo Box 3D concept model. Drag to turn it." loading="lazy"></iframe>
+      <figcaption>Photo Box concept model. Drag to turn it.</figcaption>
+    </figure>
+    <div class="tbl-wrap">
+      <table class="compare">
+        <thead><tr><th></th><th>Photo Booth</th><th>Photo Box</th></tr></thead>
+        <tbody>
+          <tr><td>form</td><td>large: mirror-sized, human-height touchscreen</td><td>small, portable box</td></tr>
+          <tr><td>best for</td><td>larger venues like weddings and conferences</td><td>birthdays and other events where a portable device is more practical</td></tr>
+          <tr><td>rental price (USD)</td><td>$400 per wedding and $3,000 per conference</td><td>$200 per event</td></tr>
+          <tr><td>hardware cost (USD)</td><td>$4,000</td><td>$3,000</td></tr>
+          <tr><td>main parts</td><td>32-inch touchscreen, mini PC, Canon EOS R100, DNP QW410 printer, custom enclosure on a stand</td><td>24-inch touchscreen, mini PC, Canon EOS R100, DNP QW410 printer, portable smaller enclosure</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="market">
+    <h2>Market and go-to-market</h2>
+    <p>The average wedding in Eastern Europe has 150-300 guests and most happen during the summer (Q2 and Q3), with birthdays filling the rest of the year. Our pilot starts first with weddings and birthdays in Croatia.</p>
+    <ul class="plain">
+      <li>we sell to engaged couples, people planning birthdays, wedding venues, business conferences as well as other related services.</li>
+      <li>our front facing socials are <a href="/">slikai.me</a> website in localized languages and English, plus Instagram <a href="https://www.instagram.com/slikai_me/" target="_blank" rel="noopener">@slikai_me</a> and TikTok <a href="https://www.tiktok.com/@slikaime" target="_blank" rel="noopener">@slikaime</a>.</li>
+      <li>we reach our customers with a direct approach to newly engaged couples and to wedding venues, run partly by an automated customer search we are setting up.</li>
+      <li>we plan to partner with wedding, birthday and business event venues, and with services that work closely with them, such as wedding photographers.</li>
+    </ul>
+  </section>
+
+  <section id="competition">
+    <h2>Competition</h2>
+    <p>Traditional photo booth rentals offer a camera, a printer and a box of physical props, and advertise mostly on Facebook. We differentiate through:</p>
+    <ul class="plain">
+      <li><b>AI built into our software -</b> guests pick a theme and get an AI-edited photo, which gives them a far wider variety of pictures than standard physical props.</li>
+      <li><b>self-service -</b> our booths run without staff on site, so each event doesn't depend on hiring people or tying up capital in labour.</li>
+      <li><b>automated marketing -</b> we find customers and plan events with a custom agentic setup for lead generation, whereas traditional booths rely on Facebook ads alone.</li>
+    </ul>
+    <p>Because our logistics run on AI and the Photo Box needs no staff, it can continue to operate cheaply at scale. Our costs per event are lower, so we can compete on price and undercut traditional photo booth rentals by 10–20%.</p>
+  </section>
+
+  <section id="raise">
+    <h2>The raise</h2>
+    <p>We are raising a minimum of $20,000 on <a href="https://www.backable.biz" target="_blank" rel="noopener">Backable</a>, with a stretch goal of $30,000.</p>
+    <p>$20,000 is sufficient to run the full pilot program, and additional $10,000 gives us some leeway for marketing, operational, or pivoting costs.</p>
+    <div class="funds-bar" role="img" aria-label="Use of $20,000: Photo Booth $4,000, two Photo Boxes $6,000, buffer and operations $4,000, marketing $2,000, liquidity $4,000">
+      <span class="c1" style="width:20%"></span><span class="c2" style="width:30%"></span><span class="c3" style="width:20%"></span><span class="c4" style="width:10%"></span><span class="c5" style="width:20%"></span>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Use of funds at $20,000</th><th class="n">Amount (USD)</th></tr></thead>
+        <tbody>
+          <tr><td><span class="key c1"></span>1 Photo Booth</td><td class="n">$4,000</td></tr>
+          <tr><td><span class="key c2"></span>2 Photo Boxes</td><td class="n">$6,000</td></tr>
+          <tr><td><span class="key c3"></span>Buffer and operations</td><td class="n">$4,000</td></tr>
+          <tr><td><span class="key c4"></span>Marketing</td><td class="n">$2,000</td></tr>
+          <tr><td><span class="key c5"></span>Liquidity</td><td class="n">$4,000</td></tr>
+          <tr class="total"><td>Total</td><td class="n">$20,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>We mostly expect community members and angels from the Solana, Superteam, and Backable ecosystem to back us.</p>
+  </section>
+
+  <section id="targets">
+    <h2>Targets and returns</h2>
+    <p>Our 2027 targets add up to about $94,000 of revenue, assuming only the 3 initial devices, with the bear case being $48,000.</p>
+    <div class="qchart" role="img" aria-label="Revenue per quarter in 2027. Realistic case: Q1 $14,000, Q2 $23,000, Q3 $34,000, Q4 $23,000. Bear case: Q1 $8,000, Q2 $12,000, Q3 $16,000, Q4 $12,000.">
+      <div class="qrow"><span>Q1</span><div class="qbars"><div class="qbar re" style="width:28.8%"><i>$14,000</i></div><div class="qbar be" style="width:16.5%"><i>$8,000</i></div></div></div>
+      <div class="qrow"><span>Q2</span><div class="qbars"><div class="qbar re" style="width:47.4%"><i>$23,000</i></div><div class="qbar be" style="width:24.7%"><i>$12,000</i></div></div></div>
+      <div class="qrow"><span>Q3</span><div class="qbars"><div class="qbar re" style="width:70%"><i>$34,000</i></div><div class="qbar be" style="width:32.9%"><i>$16,000</i></div></div></div>
+      <div class="qrow"><span>Q4</span><div class="qbars"><div class="qbar re" style="width:47.4%"><i>$23,000</i></div><div class="qbar be" style="width:24.7%"><i>$12,000</i></div></div></div>
+      <div class="legend" aria-hidden="true"><span><span class="key" style="background:var(--teal)"></span>Realistic case</span><span><span class="key" style="background:var(--mustard)"></span>Bear case</span></div>
+    </div>
+    <p><b>Bear case:</b></p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Quarter</th><th class="n"><span class="lg">Weddings<br><span class="nw">(× $400)</span></span><span class="sm">Wed.</span></th><th class="n"><span class="lg">Birthdays<br><span class="nw">(× $200)</span></span><span class="sm">B-day</span></th><th class="n"><span class="lg">Conferences<br><span class="nw">(× $3,000)</span></span><span class="sm">Conf.</span></th><th class="n"><span class="lg">Revenue<br><span class="nw">(USD)</span></span><span class="sm">Revenue</span></th></tr></thead>
+        <tbody>
+          <tr><td>Q1: pilot, aiming breakeven</td><td class="n">5</td><td class="n">30</td><td class="n">0</td><td class="n">$8,000</td></tr>
+          <tr><td>Q2: wedding season start</td><td class="n">10</td><td class="n">40</td><td class="n">0</td><td class="n">$12,000</td></tr>
+          <tr><td>Q3: peak season</td><td class="n">15</td><td class="n">50</td><td class="n">1</td><td class="n">$16,000</td></tr>
+          <tr><td>Q4: off season</td><td class="n">10</td><td class="n">40</td><td class="n">1</td><td class="n">$12,000</td></tr>
+          <tr class="total"><td>2027 total</td><td class="n">40</td><td class="n">160</td><td class="n">2</td><td class="n">$48,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><b>Realistic case</b> with a slight dose of optimism:</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Quarter</th><th class="n"><span class="lg">Weddings<br><span class="nw">(× $400)</span></span><span class="sm">Wed.</span></th><th class="n"><span class="lg">Birthdays<br><span class="nw">(× $200)</span></span><span class="sm">B-day</span></th><th class="n"><span class="lg">Conferences<br><span class="nw">(× $3,000)</span></span><span class="sm">Conf.</span></th><th class="n"><span class="lg">Revenue<br><span class="nw">(USD)</span></span><span class="sm">Revenue</span></th></tr></thead>
+        <tbody>
+          <tr><td>Q1: pilot, aiming breakeven</td><td class="n">10</td><td class="n">50</td><td class="n">0</td><td class="n">$14,000</td></tr>
+          <tr><td>Q2: wedding season start</td><td class="n">20</td><td class="n">60</td><td class="n">1</td><td class="n">$23,000</td></tr>
+          <tr><td>Q3: peak season</td><td class="n">30</td><td class="n">80</td><td class="n">2</td><td class="n">$34,000</td></tr>
+          <tr><td>Q4: off season</td><td class="n">20</td><td class="n">60</td><td class="n">1</td><td class="n">$23,000</td></tr>
+          <tr class="total"><td>2027 total</td><td class="n">80</td><td class="n">250</td><td class="n">4</td><td class="n">$94,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The revenue here is bookings × price ($400 per wedding, $200 per birthday, $3,000 per business conference), before costs. By the end of 2027 we expect a 3–5x return on the initial investment in one Photo Booth and two Photo Boxes (about $10,000 of hardware).</p>
+    <p><b>Running costs are minimal.</b> We already have the logistics and transport in place for the Photo Booth, so the only recurring costs per event are fuel to the venue, AI tokens for the photo edits, and print paper. Software development is done in-house.</p>
+    <div class="sub">
+      <h3>Bull case for 2028</h3>
+      <p>Assuming our 2027 has performed well and we've raised additional $140k raise to scale the inventory to 12 Photo Booths and 50 Photo Boxes, we'd scale across and outside of Croatia, and could serve up to:</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Quarter</th><th class="n"><span class="lg">Weddings<br><span class="nw">(× $400)</span></span><span class="sm">Wed.</span></th><th class="n"><span class="lg">Birthdays<br><span class="nw">(× $200)</span></span><span class="sm">B-day</span></th><th class="n"><span class="lg">Conferences<br><span class="nw">(× $3,000)</span></span><span class="sm">Conf.</span></th><th class="n"><span class="lg">Revenue<br><span class="nw">(USD)</span></span><span class="sm">Revenue</span></th></tr></thead>
+          <tbody>
+            <tr><td>Q1</td><td class="n">200</td><td class="n">2400</td><td class="n">2</td><td class="n">$566,000</td></tr>
+            <tr><td>Q2</td><td class="n">300</td><td class="n">3000</td><td class="n">2</td><td class="n">$726,000</td></tr>
+            <tr><td>Q3</td><td class="n">300</td><td class="n">3000</td><td class="n">4</td><td class="n">$732,000</td></tr>
+            <tr><td>Q4</td><td class="n">240</td><td class="n">2400</td><td class="n">4</td><td class="n">$588,000</td></tr>
+            <tr class="total"><td>2028 total</td><td class="n">1040</td><td class="n">10800</td><td class="n">12</td><td class="n">$2,612,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <h2>Roadmap</h2>
+    <p>Once the raise closes, we run the pilot in Q1 2027 aiming to break even. A successful Q1 break-even is what we pitch the follow-up raise on in Q2, as the wedding season starts.</p>
+    <p>The raise funds Q1 setup; the Q2 wedding season clears break-even.</p>
+    <ol class="timeline">
+      <li><span class="dot" aria-hidden="true">1</span><span class="when">Launch 15 Dec 2026</span><h3>Raise</h3><p>Luma livestream, launch on Backable. Gate: raise closes at the $20,000 minimum on Backable.</p></li>
+      <li><span class="dot" aria-hidden="true">2</span><span class="when">Q1 2027</span><h3>Build and launch</h3><p>Build 1 Booth and 2 Boxes, Booth software, 10 weddings, 50 birthdays</p></li>
+      <li><span class="dot" aria-hidden="true">3</span><span class="when">Q2 2027</span><h3>Wedding season</h3><p>20 weddings, 60 birthdays, 1 conference, about $23k revenue, follow-up raise of $100k to $150k</p></li>
+      <li><span class="dot" aria-hidden="true">4</span><span class="when">Q3 to Q4 2027</span><h3>Scale</h3><p>Peak wedding season, 3 to 5x return on hardware by year end</p></li>
+    </ol>
+  </section>
+
+  <section id="risks">
+    <h2>Risks and how we handle them</h2>
+    <p>The biggest risk is that the demand for this type of photo booth isn't yet proven in Croatia and Eastern Europe. Another big risk is that we can't guarantee scaling can be done cost efficiently until we reach the point of scaling.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Risk</th><th>How we handle it</th></tr></thead>
+        <tbody>
+          <tr><td>demand is unproven: market size and willingness to pay are not yet verified</td><td>that is why we start with a small pilot raise, testing demand before we commit larger capital</td></tr>
+          <tr><td>scaling may not stay cost-efficient without hiring more staff</td><td>The Photo Box is self-service and our logistics run on AI, so each new device adds little labour. Self-service models like BoxNow's parcel lockers show this can scale, and we use the same kind of logistics</td></tr>
+          <tr><td>weddings are seasonal, mostly in Q2 and Q3</td><td>Photo Boxes serve birthdays, which happen all year, and Photo Booths also target business events and conferences, which run off-season too</td></tr>
+          <tr><td>Booth software not built yet</td><td>Clickable prototype first with the AI step mocked, then the real AI edit; cameras, screens and printers are off-the-shelf.</td></tr>
+          <tr><td>No bookings yet</td><td>Outreach to engaged couples and venues starts before the devices are built; Q1 results are the proof for the follow-up raise.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="reach">
+      <a class="btn primary" href="mailto:info@slikai.me">info@slikai.me</a>
+      <a class="btn ghost" href="https://t.me/matevolarevic" target="_blank" rel="noopener">Telegram: @matevolarevic</a>
+      <a class="btn ghost" href="https://x.com/slikaime" target="_blank" rel="noopener">𝕏: @slikaime</a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 slikai · Metković, Croatia · slikai.me</div></footer>
+
+</body>
+</html>

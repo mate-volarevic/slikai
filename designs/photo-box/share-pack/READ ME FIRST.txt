@@ -1,0 +1,57 @@
+SLIKAI PHOTO BOX: PROMO PACK
+White version, gloss and satin finish
+Made 3 December 2026
+
+These are computer renders of the Slikai Photo Box CONCEPT. It is a prototype
+design, not a finished product and not a photo of a real box.
+
+
+WHAT'S IN HERE
+
+videos/   8 turntable videos: the box turns once through 360°.
+          12 seconds, 30 fps, MP4 (H.264). Each loops cleanly, so you can
+          repeat it or cut it shorter.
+            ...-square     1080 x 1080 for feed posts
+            ...-vertical   1080 x 1920 for Reels, TikTok and Stories
+            landscape      box lying flat, screen wide
+            portrait       box standing on its side, screen tall
+            gloss / satin  the two panel finishes
+
+stills/   8 images, 1600 x 1000, on a plain warm-grey background.
+            hero           front corner view, the main picture
+            side           right side with the print slot
+            back           back door
+            hero-portrait  the box standing in portrait mode
+
+3d-viewer/photo-box-3d.html
+          Double-click to open in Chrome or Edge (needs internet).
+          Drag to turn the box and scroll to zoom. The buttons at the top
+          switch the finish, landscape/portrait and the view. To make your
+          own clips, screen-record it while you turn the box.
+          It also has other colour versions. Only use White for now.
+
+
+HOW TO TALK ABOUT IT
+
+OK to say:
+  - It's the Slikai Photo Box concept / prototype design.
+  - Guests pick a theme on the touchscreen, the camera above takes the photo,
+    and the print comes out of the slot on the side.
+  - Shows in landscape or portrait.
+
+Please don't:
+  - Call it available, launched or for sale, or give a price or a date.
+    None of that has been decided.
+  - Present the renders as photos of a real box.
+  - Quote sizes or specs. They are still being worked out.
+  - Name or show the camera or printer brands inside it unless Mate says so.
+  - Treat the "Pick a theme." screen as the real app. It's a placeholder.
+
+If something isn't covered here, ask Mate before posting.
+
+
+IF A VIDEO WON'T UPLOAD
+
+Some editing apps are picky about how an MP4 file is packaged. If one
+refuses a file, open it in CapCut (or your usual editor) and export it
+again. That fixes it.
