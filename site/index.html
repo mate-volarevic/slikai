@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Najam photo bootha za vjenčanja i svadbe | Slikai</title>
-<meta name="description" content="Iznajmljivanje photo bootha s AI uređivanjem fotografija za vjenčanja, svadbe, rođendane i druge proslave u Hrvatskoj. Gosti odaberu temu i odmah dobiju ispis.">
+<meta name="description" content="Iznajmljivanje photo bootha s virtualnim temama za vjenčanja, svadbe, rođendane i druge proslave u Hrvatskoj. Gosti odaberu temu i odmah dobiju ispis.">
 <link rel="canonical" href="https://slikai.me/">
 <link rel="alternate" hreflang="hr" href="https://slikai.me/">
 <link rel="alternate" hreflang="x-default" href="https://slikai.me/">
 <link rel="alternate" type="text/markdown" href="https://slikai.me/index.md" title="Slikai (Markdown)">
 <meta property="og:title" content="Slikai">
-<meta property="og:description" content="Photo booths with instant AI photo edits for weddings, birthdays and other events in Croatia.">
+<meta property="og:description" content="Photo booths with virtual themes for weddings, birthdays and other events in Croatia.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Slikai">
 <meta property="og:url" content="https://slikai.me/">
-<meta property="og:image" content="https://slikai.me/og/home.jpg">
+<meta property="og:image" content="https://slikai.me/og/home.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Slikai: Snap. Pick a theme. Print. A film strip of one group photo in four AI themes.">
@@ -177,6 +177,36 @@ img { display: block; }
 @media (prefers-reduced-motion: reduce) { .reach .mail { transition: none; } .reach .mail:hover { transform: none; } }
 .reach .btn { background: var(--paper); color: var(--brown); box-shadow: inset 0 0 0 2px var(--brown); }
 .film2 { display: none; }
+
+/* Booking pop-up */
+.booking { width: min(520px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 28px; background: var(--paper); color: var(--espresso); box-shadow: var(--shadow-soft); }
+.booking::backdrop { background: rgba(35, 24, 15, .55); }
+.booking form { position: relative; padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+.booking h2 { font-size: 34px; letter-spacing: -0.02em; line-height: 1.05; padding-right: 40px; }
+.booking .lead-in { font-size: 16px; color: var(--muted); margin-top: -4px; }
+.booking label { display: flex; flex-direction: column; gap: 5px; min-width: 0; flex: 1 1 0; }
+.booking .lbl { font-size: 14px; font-weight: 600; }
+.booking .row { display: flex; gap: 12px; }
+.booking input, .booking select, .booking textarea { font: inherit; font-size: 16px; color: var(--espresso); background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; width: 100%; min-width: 0; }
+.booking textarea { resize: vertical; }
+.booking :is(input, select, textarea):focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; }
+.booking .err { color: var(--rust); font-size: 14px; font-weight: 600; }
+.booking .send { font: inherit; font-weight: 600; font-size: 17px; border: 0; border-radius: 999px; padding: 15px 22px; background: var(--espresso); color: var(--cream); cursor: pointer; margin-top: 4px; }
+.booking .send:hover { background: var(--rust); }
+.booking .alt { font-size: 14px; color: var(--muted); text-align: center; }
+.booking .alt b { color: var(--espresso); }
+.booking .copy { font: inherit; font-weight: 600; font-size: 13px; border: 0; border-radius: 999px; padding: 3px 10px; margin-left: 4px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); color: var(--espresso); cursor: pointer; }
+.booking .after { background: var(--card); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px; text-align: center; font-size: 15px; font-weight: 600; }
+.booking .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.booking .way { font: inherit; font-size: 15px; font-weight: 600; border: 0; border-radius: 999px; padding: 10px 12px; background: var(--paper); color: var(--brown); box-shadow: inset 0 0 0 2px var(--brown); text-decoration: none; text-align: center; cursor: pointer; }
+.booking .way:hover { background: var(--brown); color: var(--cream); }
+.booking .x { position: absolute; top: 18px; right: 18px; width: 40px; height: 40px; border: 0; border-radius: 999px; background: var(--card); color: var(--espresso); font-size: 26px; line-height: 1; cursor: pointer; }
+@media (max-width: 520px) {
+  .booking form { padding: 22px 18px; gap: 12px; }
+  .booking .row { flex-direction: column; gap: 12px; }
+  .booking h2 { font-size: 28px; }
+  .booking .way { padding: 10px 6px; font-size: 14px; }
+}
 footer { border-top: 1px solid var(--line); color: var(--muted); padding: 24px 24px 40px; text-align: center; font-size: 14px; }
 
 /* Language swap without layout shift: in the menu and the hero, both languages sit in one grid cell
@@ -240,8 +270,8 @@ html[lang="en"] :is(.nav a.link, .hero .btn, .hero .tag, .hero h1, .hero .lead) 
         <span class="en">Snap.<br><span class="hl">Pick a theme.</span><br>Print.</span>
       </h1>
       <p class="lead">
-        <span class="hr">Photo booth s AI uređivanjem fotografija na licu mjesta. Za vjenčanja, rođendane i druge proslave.</span>
-        <span class="en">Photo booths with instant AI photo edits. For weddings, birthdays and other celebrations.</span>
+        <span class="hr">Photo boothovi sa virtualnim temama. Za vjenčanja, rođendane i druge proslave.</span>
+        <span class="en">Photo booths with virtual themes. For weddings, birthdays and other celebrations.</span>
       </p>
       <div class="cta">
         <a class="btn primary" href="#kontakt"><span class="hr">Provjeri termin</span><span class="en">Check your date</span></a>
@@ -334,7 +364,7 @@ html[lang="en"] :is(.nav a.link, .hero .btn, .hero .tag, .hero h1, .hero .lead) 
     <div class="wrap">
       <h2 class="sec-title"><span class="hr">Za svaku proslavu</span><span class="en">For every celebration</span></h2>
       <div class="photos">
-        <figure class="photo"><div><img src="/img/event-wedding.jpg" alt="Gost na vjenčanju" data-alt-en="A wedding guest" loading="lazy" style="object-position: center 30%;"></div><figcaption><span class="hr">Vjenčanja</span><span class="en">Weddings</span></figcaption></figure>
+        <figure class="photo"><div><img src="/img/event-wedding.jpg?v=2" alt="Mladenci na vjenčanju" data-alt-en="A bride and groom at their wedding" loading="lazy" style="object-position: center 40%;"></div><figcaption><span class="hr">Vjenčanja</span><span class="en">Weddings</span></figcaption></figure>
         <figure class="photo"><div><img src="/img/event-birthday.jpg" alt="Prijatelji na rođendanu" data-alt-en="Friends at a birthday party" loading="lazy" style="object-position: center 42%; transform: scale(1.32);"></div><figcaption><span class="hr">Rođendani</span><span class="en">Birthdays</span></figcaption></figure>
         <figure class="photo"><div><img src="/img/event-party.jpg" alt="Gošća na proslavi" data-alt-en="A guest at a party" loading="lazy" style="object-position: center 40%;"></div><figcaption><span class="hr">Ostali događaji</span><span class="en">Other events</span></figcaption></figure>
       </div>
@@ -349,14 +379,60 @@ html[lang="en"] :is(.nav a.link, .hero .btn, .hero .tag, .hero h1, .hero .lead) 
       <p><span class="hr">Javi nam datum i vrstu događaja, a mi se javljamo s ponudom.</span><span class="en">Send us your date and the type of event, and we will get back to you with an offer.</span></p>
     </div>
     <div class="reach">
-      <a class="mail" href="mailto:info@slikai.me">info@slikai.me</a>
+      <a class="mail" href="mailto:info@slikai.me" data-booking>info@slikai.me</a>
       <a class="btn" href="https://x.com/slikaime" target="_blank" rel="noopener">X: @slikaime</a>
       <a class="btn" href="https://www.instagram.com/slikai_me/" target="_blank" rel="noopener">Instagram: @slikai_me</a>
       <a class="btn" href="https://www.tiktok.com/@slikaime" target="_blank" rel="noopener">TikTok: @slikaime</a>
-      <a class="btn" href="/raise"><span class="hr">Za investitore: naš raise</span><span class="en">For investors: our raise</span></a>
     </div>
   </div>
 </section>
+<!-- Booking request pop-up. "Send" writes the request into the visitor's own email app (mailto),
+     so nothing is sent from the site. Without JavaScript the address stays a plain mailto link. -->
+<dialog id="booking" class="booking" aria-labelledby="booking-title">
+  <form id="booking-form" method="dialog" novalidate>
+    <button type="button" class="x" data-close aria-label="Zatvori / Close">×</button>
+    <h2 id="booking-title"><span class="hr">Upit za najam</span><span class="en">Booking request</span></h2>
+    <p class="lead-in"><span class="hr">Ispuni što znaš, a mi se javljamo s ponudom.</span><span class="en">Fill in what you know and we will get back to you with an offer.</span></p>
+    <label><span class="lbl"><span class="hr">Ime i prezime</span><span class="en">Your name</span></span>
+      <input name="name" autocomplete="name"></label>
+    <div class="row">
+      <label><span class="lbl"><span class="hr">Vrsta događaja</span><span class="en">Type of event</span> *</span>
+        <select name="event" required>
+          <option value="" data-hr="Odaberi…" data-en="Choose…">Odaberi…</option>
+          <option data-hr="Vjenčanje" data-en="Wedding">Vjenčanje</option>
+          <option data-hr="Rođendan" data-en="Birthday">Rođendan</option>
+          <option data-hr="Poslovni događaj" data-en="Business event">Poslovni događaj</option>
+          <option data-hr="Drugo" data-en="Other">Drugo</option>
+        </select></label>
+      <label><span class="lbl"><span class="hr">Datum</span><span class="en">Date</span></span>
+        <input name="date" type="date"></label>
+    </div>
+    <div class="row">
+      <label><span class="lbl"><span class="hr">Mjesto</span><span class="en">Place</span></span>
+        <input name="place" data-hr="npr. Split" data-en="e.g. Split" placeholder="npr. Split"></label>
+      <label><span class="lbl"><span class="hr">Uređaj</span><span class="en">Device</span></span>
+        <select name="device">
+          <option value="" data-hr="Nisam siguran/na" data-en="Not sure yet">Nisam siguran/na</option>
+          <option>Photo Booth</option>
+          <option>Photo Box</option>
+        </select></label>
+    </div>
+    <label><span class="lbl"><span class="hr">Poruka</span><span class="en">Message</span></span>
+      <textarea name="note" rows="3" data-hr="Broj gostiju, vrijeme, pitanja…" data-en="Number of guests, time, questions…" placeholder="Broj gostiju, vrijeme, pitanja…"></textarea></label>
+    <p class="err" id="booking-err" hidden><span class="hr">Odaberi vrstu događaja.</span><span class="en">Please choose the type of event.</span></p>
+    <button type="submit" class="send"><span class="hr">Pošalji upit</span><span class="en">Send request</span></button>
+    <div class="after" id="booking-after" hidden>
+      <p><span class="hr">Upit je spreman. Pošalji ga preko:</span><span class="en">Your request is ready. Send it with:</span></p>
+      <div class="ways">
+        <a class="way" id="via-gmail" target="_blank" rel="noopener">Gmail</a>
+        <a class="way" id="via-outlook" target="_blank" rel="noopener">Outlook</a>
+        <a class="way" id="via-app"><span class="hr">Aplikacija za e-mail</span><span class="en">Email app</span></a>
+        <button type="button" class="way" id="copy-req"><span class="hr">Kopiraj upit</span><span class="en">Copy request</span></button>
+      </div>
+    </div>
+    <p class="alt"><span class="hr">Ili nam piši izravno na</span><span class="en">Or write to us directly at</span> <b>info@slikai.me</b> <button type="button" class="copy" data-copy><span class="hr">Kopiraj</span><span class="en">Copy</span></button></p>
+  </form>
+</dialog>
 <div class="film2" aria-hidden="true"></div>
 <footer>© 2026 Slikai · Metković, <span class="hr">Hrvatska</span><span class="en">Croatia</span> · slikai.me</footer>
 
@@ -373,6 +449,12 @@ html[lang="en"] :is(.nav a.link, .hero .btn, .hero .tag, .hero h1, .hero .lead) 
     for (var i = 0; i < btns.length; i++) btns[i].setAttribute("aria-pressed", String(btns[i].dataset.set === l));
     for (var j = 0; j < imgs.length; j++) imgs[j].alt = l === "en" ? imgs[j].dataset.altEn : imgs[j].dataset.altHr;
     if (range) range.setAttribute("aria-label", l === "en" ? range.dataset.labelEn : range.dataset.labelHr);
+    // Booking form: option labels and placeholders can't hold the hr/en spans
+    var tr = document.querySelectorAll("#booking [data-hr]");
+    for (var t = 0; t < tr.length; t++) {
+      var txt = l === "en" ? tr[t].dataset.en : tr[t].dataset.hr;
+      if (tr[t].tagName === "OPTION") tr[t].textContent = txt; else tr[t].placeholder = txt;
+    }
   }
   // Default language: the visitor's own choice if they made one, otherwise what the server picked
   // from their country (Croatian in HR, BA, RS, ME and SI, English elsewhere), otherwise Croatian.
@@ -390,6 +472,70 @@ html[lang="en"] :is(.nav a.link, .hero .btn, .hero .tag, .hero h1, .hero .lead) 
     var upd = function () { cmp.style.setProperty("--pos", range.value + "%"); };
     range.addEventListener("input", upd);
     upd();
+  }
+
+  // Booking pop-up: collects the details, then opens the visitor's email app with the request written out.
+  var dlg = document.getElementById("booking");
+  if (dlg && typeof dlg.showModal === "function") {
+    var form = document.getElementById("booking-form");
+    var err = document.getElementById("booking-err");
+    var opener = null;
+    var dateIn = form.elements.date;
+    dateIn.min = new Date().toISOString().slice(0, 10);
+    var links = document.querySelectorAll("[data-booking]");
+    for (var b = 0; b < links.length; b++) links[b].addEventListener("click", function (e) {
+      e.preventDefault(); opener = this; err.hidden = true; after.hidden = true; dlg.showModal();
+    });
+    dlg.addEventListener("close", function () { if (opener) opener.focus(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });   // click outside the card
+    dlg.querySelector("[data-close]").addEventListener("click", function () { dlg.close(); });
+    dlg.querySelector("[data-copy]").addEventListener("click", function () {
+      var btn = this, en = root.lang === "en";
+      var done = function () { btn.textContent = en ? "Copied" : "Kopirano"; };
+      if (navigator.clipboard) navigator.clipboard.writeText("info@slikai.me").then(done, function () {}); else done();
+    });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = form.elements, en = root.lang === "en";
+      if (!f.event.value) { err.hidden = false; f.event.focus(); return; }
+      err.hidden = true;
+      var opt = function (s) { return s.value ? s.options[s.selectedIndex].text : ""; };
+      var date = "";
+      if (f.date.value) {
+        var p = f.date.value.split("-");
+        date = en ? new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })
+                  : +p[2] + ". " + +p[1] + ". " + p[0] + ".";
+      }
+      var event = opt(f.event), device = opt(f.device);
+      var L = en
+        ? { subj: "Booking request", hi: "Hello,", ask: "I would like to ask about renting a Slikai photo booth.", ev: "Event", dt: "Date", pl: "Place", dv: "Device", nt: "Message", tbd: "not set yet", bye: "Kind regards," }
+        : { subj: "Upit za najam", hi: "Pozdrav,", ask: "Zanima me najam Slikai photo bootha.", ev: "Događaj", dt: "Datum", pl: "Mjesto", dv: "Uređaj", nt: "Poruka", tbd: "još nije određen", bye: "Lijep pozdrav," };
+      var lines = [L.hi, "", L.ask, "", L.ev + ": " + event, L.dt + ": " + (date || L.tbd)];
+      if (f.place.value.trim()) lines.push(L.pl + ": " + f.place.value.trim());
+      if (device) lines.push(L.dv + ": " + device);
+      if (f.note.value.trim()) lines.push("", L.nt + ":", f.note.value.trim());
+      lines.push("", L.bye, f.name.value.trim());
+      var subject = L.subj + ": " + event + (date ? ", " + date : "");
+      var body = lines.join("\r\n"), s = encodeURIComponent(subject), bd = encodeURIComponent(body);
+      // The visitor picks how to send: Gmail or Outlook on the web, their email app (mailto, which does
+      // nothing on computers with no email app set up), or copying the text.
+      document.getElementById("via-gmail").href = "https://mail.google.com/mail/?view=cm&fs=1&to=info@slikai.me&su=" + s + "&body=" + bd;
+      document.getElementById("via-outlook").href = "https://outlook.live.com/mail/0/deeplink/compose?to=info@slikai.me&subject=" + s + "&body=" + bd;
+      reqText = subject + "\r\n\r\n" + body;
+      document.getElementById("via-app").href = "mailto:info@slikai.me?subject=" + s + "&body=" + bd;
+      after.hidden = false;
+      after.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      document.getElementById("via-gmail").focus({ preventScroll: true });
+    });
+    var after = document.getElementById("booking-after"), reqText = "";
+    form.addEventListener("input", function () { after.hidden = true; });   // details changed: press Send again
+    document.getElementById("copy-req").addEventListener("click", function () {
+      var btn = this, en = root.lang === "en";
+      var done = function () { btn.textContent = en ? "Copied" : "Kopirano"; };
+      if (navigator.clipboard) navigator.clipboard.writeText(reqText).then(done, function () {});
+    });
+    var langBtns = document.querySelectorAll(".lang button");
+    for (var q = 0; q < langBtns.length; q++) langBtns[q].addEventListener("click", function () { after.hidden = true; });
   }
 })();
 </script>

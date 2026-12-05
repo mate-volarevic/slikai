@@ -1,8 +1,10 @@
 /* Slikai brand kit v2 (Retro film): generated from tokens.json. Edit tokens.json, not this file. */
 :root {
-  --paper: #FFFBF2;
-  --card: #F7EFDF;
-  --surface: #FFFFFF;
+  --paper: #FFFFFF;
+  --card: #F6F6F4;
+  --line: #E4E4E4;
+  --muted: #555555;
+  --cream: #FFFBF2;
   --brown: #3B2A1E;
   --espresso: #23180F;
   --film: #2A1D14;
@@ -25,9 +27,10 @@
   --radius-frame: 28px;
   --radius-card: 32px;
   --radius-square: 0px;
-  --shadow-soft: 0 20px 40px rgba(59, 42, 30, 0.28);
-  --shadow-photo: 0 14px 30px rgba(59, 42, 30, 0.2);
-  --outline-card: inset 0 0 0 2px #3B2A1E;
+  --shadow-soft: 0 16px 36px rgba(0, 0, 0, 0.16);
+  --shadow-photo: 0 10px 26px rgba(0, 0, 0, 0.12);
+  --outline-card: inset 0 0 0 1px #E4E4E4;
+  --outline-ghost: inset 0 0 0 2px #3B2A1E;
   --border-outline: 2px;
   --border-photo: 10px;
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;

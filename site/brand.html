@@ -7,21 +7,22 @@
 <meta name="robots" content="noindex">
 <!-- Hidden from search engines on purpose. Do not block /brand in robots.txt: crawlers must load it to see this tag. -->
 <meta name="description" content="Slikai brand kit v2 (Retro film): logo, colours, type, components, photos and voice.">
-<meta name="theme-color" content="#FFFBF2">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Work+Sans:wght@400;500;600&display=swap">
 <style>
-/* Slikai brand kit page. Values mirror brand-kit/tokens.json (v2, Retro film). */
+/* Slikai brand kit page. Values mirror brand-kit/tokens.json (v2, Retro film; white paper since 2026-12-03, as on slikai.me). */
 :root {
-  --paper: #FFFBF2; --card: #F7EFDF; --surface: #FFFFFF; --brown: #3B2A1E; --espresso: #23180F; --film: #2A1D14;
+  --paper: #FFFFFF; --card: #F6F6F4; --line: #E4E4E4; --muted: #555555; --cream: #FFFBF2; --surface: #FFFFFF; --brown: #3B2A1E; --espresso: #23180F; --film: #2A1D14;
   --orange: #D9632B; --rust: #B4471A; --mustard: #E8B23A; --teal: #2E6E6A; --sage: #6FA8A2; --sand: #E6D8BF;
   --f-display: "Fraunces", Georgia, "Times New Roman", serif;
   --f-body: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --shadow-soft: 0 20px 40px rgba(59, 42, 30, 0.28);
-  --shadow-photo: 0 14px 30px rgba(59, 42, 30, 0.2);
-  --outline-card: inset 0 0 0 2px #3B2A1E;
+  --shadow-soft: 0 16px 36px rgba(0, 0, 0, 0.16);
+  --shadow-photo: 0 10px 26px rgba(0, 0, 0, 0.12);
+  --outline-card: inset 0 0 0 1px #E4E4E4;
+  --outline-ghost: inset 0 0 0 2px #3B2A1E;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
@@ -34,7 +35,7 @@ img { display: block; }
 code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .88em; }
 :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
 .wrap { max-width: 1180px; margin: 0 auto; padding-inline: max(24px, env(safe-area-inset-left, 0px)); }
-.film-top { height: 12px; background: linear-gradient(var(--orange) 0 33%, var(--mustard) 33% 66%, var(--teal) 66% 100%); }
+.film-top { height: 6px; background: linear-gradient(90deg, var(--orange) 0 33.3%, var(--mustard) 33.3% 66.6%, var(--teal) 66.6% 100%); }
 .logo { font-family: var(--f-display); font-weight: 900; letter-spacing: -1px; line-height: 1; text-decoration: none; display: inline-flex; align-items: center; gap: .28em; }
 .logo .mark { flex: none; width: .9em; height: .9em; --frame: var(--film); }
 .files { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; font-size: 14.5px; font-weight: 500; }
@@ -45,7 +46,7 @@ code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-siz
 .rings i { width: 18px; height: 18px; border-radius: 50%; flex: none; }
 
 /* Header + nav */
-.bar { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid rgba(59,42,30,.15); }
+.bar { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--line); }
 .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
 .bar .logo { font-size: 30px; }
 .toc { display: flex; gap: 18px; font-weight: 500; font-size: 15px; overflow-x: auto; scrollbar-width: none; }
@@ -54,7 +55,7 @@ code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-siz
 
 /* Hero */
 .hero { padding-block: 64px 72px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; }
-.kicker { display: inline-block; background: var(--teal); color: var(--paper); border-radius: 999px; padding: 7px 16px; font-weight: 600; font-size: 14px; margin-bottom: 20px; }
+.kicker { display: inline-block; background: var(--teal); color: var(--cream); border-radius: 999px; padding: 7px 16px; font-weight: 600; font-size: 14px; margin-bottom: 20px; }
 .hero h1 { font-family: var(--f-display); font-weight: 900; font-size: clamp(52px, 8vw, 92px); line-height: .95; letter-spacing: -0.03em; }
 .hero h1 em { font-style: normal; color: var(--rust); }
 .hero p { margin-top: 22px; font-size: 20px; max-width: 34em; }
@@ -66,7 +67,7 @@ code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-siz
 .hero-strip div { height: 120px; }
 
 /* Sections */
-section.block { padding-block: 72px; border-top: 1px solid rgba(59,42,30,.15); scroll-margin-top: 64px; }
+section.block { padding-block: 72px; border-top: 1px solid var(--line); scroll-margin-top: 64px; }
 .head { display: grid; grid-template-columns: 220px 1fr; gap: 32px; margin-bottom: 36px; }
 .head .num { font-family: var(--f-display); font-weight: 900; font-size: 18px; color: var(--rust); padding-top: 10px; }
 .head h2 { font-family: var(--f-display); font-weight: 900; font-size: clamp(40px, 5.5vw, 60px); line-height: 1; letter-spacing: -0.03em; }
@@ -76,27 +77,27 @@ section.block { padding-block: 72px; border-top: 1px solid rgba(59,42,30,.15); s
 .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 28px; }
 .rule { border-radius: 24px; padding: 22px 24px; }
 .rule.do { background: var(--card); box-shadow: var(--outline-card); }
-.rule.dont { background: var(--brown); color: var(--paper); }
+.rule.dont { background: var(--brown); color: var(--cream); }
 .rule h3 { font-size: 15px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
 .rule ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
 
 /* Logo */
-.logos { grid-template-columns: 1.4fr 1fr 1fr; }
+.logos { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); }
 .logo-pane { border-radius: 24px; min-height: 200px; display: flex; flex-direction: column; justify-content: space-between; padding: 24px; gap: 18px; }
-.logo-pane .logo { font-size: clamp(56px, 7vw, 84px); }
+.logo-pane .logo { font-size: clamp(40px, 5vw, 84px); }
 .logo-pane small { font-size: 14px; font-weight: 500; }
 .lp1 { background: var(--card); box-shadow: var(--outline-card); }
-.lp2 { background: var(--film); color: var(--paper); }
+.lp2 { background: var(--film); color: var(--cream); }
 .lp2 small { color: var(--sand); }
-.lp2 .logo .mark { --frame: var(--paper); }
-.lp3 { background: var(--teal); color: var(--paper); }
+.lp2 .logo .mark { --frame: var(--cream); }
+.lp3 { background: var(--teal); color: var(--cream); }
 .lp1 .logo, .lp1 { color: var(--brown); }
-.logo-pane .logo.clear { font-size: clamp(40px, 5vw, 56px); align-self: flex-start; padding: .45em; outline: 2px dashed var(--rust); outline-offset: 0; }
+.logo-pane .logo.clear { font-size: clamp(32px, 3.6vw, 56px); align-self: flex-start; padding: .45em; outline: 2px dashed var(--rust); outline-offset: 0; }
 
 /* Colour */
 .swatches { grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); }
 .sw { border-radius: 24px; overflow: hidden; background: var(--card); box-shadow: var(--outline-card); display: flex; flex-direction: column; }
-.sw .chip { height: 128px; padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: inset 0 -2px 0 var(--brown); }
+.sw .chip { height: 128px; padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: inset 0 -1px 0 var(--line); }
 .sw .chip b { font-family: var(--f-display); font-weight: 900; font-size: 30px; line-height: 1; }
 .sw .chip i { font-style: normal; font-size: 13px; font-weight: 600; }
 .sw .info { padding: 14px 18px 18px; font-size: 14.5px; display: flex; flex-direction: column; gap: 6px; }
@@ -109,7 +110,7 @@ section.block { padding-block: 72px; border-top: 1px solid rgba(59,42,30,.15); s
 .stripes span { display: block; height: 24px; margin-bottom: 12px; border-radius: 6px; }
 
 /* Type */
-.type-row { display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: baseline; padding-block: 22px; border-bottom: 1px solid rgba(59,42,30,.15); }
+.type-row { display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: baseline; padding-block: 22px; border-bottom: 1px solid var(--line); }
 .type-row:first-child { padding-top: 0; }
 .type-row .spec { font-size: 14px; }
 .type-row .spec b { display: block; font-size: 15px; margin-bottom: 2px; }
@@ -142,42 +143,43 @@ section.block { padding-block: 72px; border-top: 1px solid rgba(59,42,30,.15); s
 .btn { display: inline-block; border-radius: 999px; padding: 16px 28px; font-weight: 600; font-size: 18px; line-height: 1.2; text-decoration: none; text-align: center; transition: transform .12s; }
 .btn:hover { transform: translateY(-2px); }
 .btn.primary { background: var(--rust); color: var(--surface); }
-.btn.ghost { box-shadow: inset 0 0 0 2px var(--brown); }
-.btn.dark { background: var(--brown); color: var(--paper); padding: 12px 22px; font-size: 17px; }
-.on-orange { background: var(--orange); border-radius: 20px; padding: 18px; display: flex; flex-wrap: wrap; gap: 12px; }
-.on-orange .btn { background: var(--paper); color: var(--brown); }
-.on-orange .mail { background: var(--espresso); color: var(--paper); border-radius: 999px; padding: 16px 24px; font-weight: 600; }
+.btn.ghost { box-shadow: var(--outline-ghost); }
+.btn.dark { background: var(--brown); color: var(--cream); padding: 12px 22px; font-size: 17px; }
+.contact-demo { background: var(--paper); border-radius: 20px; padding: 18px; display: flex; flex-wrap: wrap; gap: 12px; box-shadow: var(--outline-card); }
+.contact-demo .btn { background: var(--paper); color: var(--brown); box-shadow: var(--outline-ghost); }
+.contact-demo .mail { background: var(--espresso); color: var(--cream); border-radius: 999px; padding: 16px 24px; font-weight: 600; }
+.p-inv { background: var(--rust); color: var(--surface); font-weight: 600; }
 .pills { display: flex; flex-wrap: wrap; gap: 10px; }
 .pill { border-radius: 999px; padding: 6px 15px; font-weight: 600; font-size: 14px; }
-.p-teal { background: var(--teal); color: var(--paper); }
+.p-teal { background: var(--teal); color: var(--cream); }
 .p-rust { background: var(--rust); color: var(--surface); }
 .p-mus { background: var(--mustard); color: var(--espresso); }
 .p-paper { background: var(--paper); color: var(--espresso); box-shadow: var(--outline-card); }
 .lang { display: inline-flex; border-radius: 999px; background: var(--brown); padding: 3px; align-self: flex-start; }
-.lang span { border-radius: 999px; padding: 5px 12px; font-weight: 600; font-size: 14px; color: var(--paper); }
+.lang span { border-radius: 999px; padding: 5px 12px; font-weight: 600; font-size: 14px; color: var(--cream); }
 .lang span.on { background: var(--mustard); color: var(--espresso); }
-.product { background: var(--card); border-radius: 32px; padding: 32px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--outline-card); }
+.product { background: var(--paper); border-radius: 32px; padding: 32px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--outline-card); }
 .comp .product { background: var(--surface); }
 .product h4 { margin: 0; font-family: var(--f-display); font-weight: 900; font-size: 40px; letter-spacing: -1px; line-height: 1.05; }
 .product ul { margin: 0; padding-left: 20px; font-size: 16px; }
 .product .price { margin-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-weight: 600; }
-.steps-band { background: var(--brown); border-radius: 24px; padding: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
-.step { border-radius: 24px; padding: 20px; color: var(--espresso); display: flex; flex-direction: column; gap: 6px; }
-.step b { font-family: var(--f-display); font-weight: 900; font-size: 40px; line-height: 1; }
+.steps-band { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+.step { border-radius: 24px; padding: 20px; color: var(--espresso); background: var(--paper); box-shadow: var(--outline-card); display: flex; flex-direction: column; gap: 10px; }
+.step b { width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center; font-family: var(--f-display); font-weight: 900; font-size: 24px; line-height: 1; }
 .step h4 { margin: 0; font-size: 18px; font-weight: 600; }
-.s1 { background: var(--orange); } .s2 { background: var(--mustard); } .s3 { background: var(--sage); } .s4 { background: var(--paper); }
+.s1 b { background: var(--orange); } .s2 b { background: var(--mustard); } .s3 b { background: var(--sage); } .s4 b { background: var(--card); box-shadow: inset 0 0 0 2px var(--brown); }
 .photo-row { display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: center; padding-block: 12px; }
 .strip { width: 200px; background: var(--film); padding: 10px 26px; display: flex; flex-direction: column; gap: 9px; transform: rotate(-3deg); box-shadow: var(--shadow-soft);
   background-image: repeating-linear-gradient(var(--paper) 0 8px, transparent 8px 19px), repeating-linear-gradient(var(--paper) 0 8px, transparent 8px 19px);
   background-size: 9px 100%, 9px 100%; background-position: 9px 0, calc(100% - 9px) 0; background-repeat: no-repeat; }
 .shot { position: relative; height: 98px; overflow: hidden; }
 .shot img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.25) saturate(1.1); }
-.shot b { position: absolute; bottom: 5px; left: 7px; color: var(--mustard); font-size: 11px; font-weight: 600; letter-spacing: 1px; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
-.pol { margin: 0; width: 200px; background: var(--surface); padding: 12px 12px 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow-photo); transform: rotate(1.5deg); }
+.shot b { position: absolute; bottom: 5px; left: 6px; padding: 2px 7px; border-radius: 999px; background: var(--espresso); color: var(--mustard); font-size: 10px; font-weight: 700; letter-spacing: 1px; line-height: 1.2; }
+.pol { margin: 0; width: 200px; background: var(--surface); outline: 1px solid var(--line); padding: 12px 12px 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow-photo); transform: rotate(1.5deg); }
 .pol div { height: 200px; overflow: hidden; }
 .pol img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; filter: sepia(0.2); }
 .pol figcaption { font-family: var(--f-display); font-weight: 600; font-size: 21px; text-align: center; }
-.compare { position: relative; width: min(340px, 100%); aspect-ratio: 3 / 2; overflow: hidden; border-radius: 20px; border: 6px solid var(--surface); box-shadow: var(--shadow-soft); background: var(--film); --pos: 50%; }
+.compare { position: relative; width: min(340px, 100%); aspect-ratio: 3 / 2; overflow: hidden; border-radius: 20px; border: 6px solid var(--card); box-shadow: var(--shadow-soft); background: var(--film); --pos: 50%; }
 .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .compare .before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
 .compare .line { position: absolute; top: 0; bottom: 0; left: calc(var(--pos) - 2px); width: 4px; background: var(--paper); pointer-events: none; }
@@ -201,12 +203,12 @@ section.block { padding-block: 72px; border-top: 1px solid rgba(59,42,30,.15); s
 .list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; max-width: 52em; }
 
 /* Footer */
-.foot-band { background: var(--orange); color: var(--espresso); }
+.foot-band { background: var(--paper); color: var(--espresso); border-top: 1px solid var(--line); }
 .foot-band .wrap { padding-block: 56px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
 .foot-band h2 { font-family: var(--f-display); font-weight: 900; font-size: clamp(36px, 5vw, 52px); letter-spacing: -0.03em; line-height: 1; }
-.foot-band .btn { background: var(--paper); color: var(--brown); }
-.film2 { height: 12px; background: linear-gradient(var(--mustard) 0 50%, var(--teal) 50% 100%); }
-footer { background: var(--film); color: var(--sand); padding: 20px 24px; text-align: center; font-size: 14px; }
+.foot-band .btn { background: var(--espresso); color: var(--cream); }
+
+footer { border-top: 1px solid var(--line); color: var(--muted); padding: 24px 24px 40px; text-align: center; font-size: 14px; }
 
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; padding-block: 40px 56px; }
@@ -250,7 +252,7 @@ footer { background: var(--film); color: var(--sand); padding: 20px 24px; text-a
       <span class="kicker">Brand kit v2 · Retro film</span>
       <h1>Warm, nostalgic, <em>a little bit film.</em></h1>
       <p>How Slikai looks and sounds: the logo, colours, type, components and photo rules behind slikai.me, the photo booth screens, the Backable raise page and anything printed with our name on it.</p>
-      <div class="meta"><span>Updated 2026-11-30</span><span>Fraunces + Work Sans</span><span>12 colours</span></div>
+      <div class="meta"><span>Updated 2026-12-03</span><span>Fraunces + Work Sans</span><span>14 colours</span></div>
     </div>
     <div class="hero-strip" aria-hidden="true">
       <div style="background: var(--orange)"></div>
@@ -266,8 +268,8 @@ footer { background: var(--film); color: var(--sand); padding: 20px 24px; text-a
       <div class="head"><div class="num">01</div><div><h2>Logo</h2><p>A square film frame with four sprocket holes on each edge, holding the film rings: the site's three-colour stripe wrapped into a circle. It sits before "Slikai" in Fraunces 900. Final mark, chosen 2026-11-30.</p></div></div>
       <div class="body">
         <div class="grid logos">
-          <div class="logo-pane lp1"><span class="logo clear"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Slikai</span><small>On paper or card. Dashed line shows the clear space: half the mark's width on every side.</small></div>
-          <div class="logo-pane lp2"><span class="logo"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Slikai</span><small>On film or brown: frame and word in paper, rings unchanged.</small></div>
+          <div class="logo-pane lp1"><span class="logo clear"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Slikai</span><small>On white paper or card. Dashed line shows the clear space: half the mark's width on every side.</small></div>
+          <div class="logo-pane lp2"><span class="logo"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Slikai</span><small>On film or brown: frame and word in cream, rings unchanged.</small></div>
           <div class="logo-pane lp1"><span class="logo" style="font-size: 34px"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Slikai</span><small>Header size: 34px.</small></div>
         </div>
         <div class="files">
@@ -292,29 +294,31 @@ footer { background: var(--film); color: var(--sand); padding: 20px 24px; text-a
   <!-- 02 Colour -->
   <section class="block" id="colour">
     <div class="wrap">
-      <div class="head"><div class="num">02</div><div><h2>Colour</h2><p>Cream paper, 70s film colours and warm browns. Orange leads, then mustard, teal and sage. Each chip shows the text colour that goes on it and the contrast ratio.</p></div></div>
+      <div class="head"><div class="num">02</div><div><h2>Colour</h2><p>White paper with soft greys, 70s film colours and warm browns. Orange leads, then mustard, teal and sage. Each chip shows the text colour that goes on it and the contrast ratio. White paper since 2026-12-03, as on slikai.me (cream before).</p></div></div>
       <div class="body">
         <div class="group-label">Grounds and text</div>
         <div class="grid swatches">
-          <div class="sw"><div class="chip" style="background:#FFFBF2;color:#3B2A1E"><b>Aa</b><i>brown 13.2:1</i></div><div class="info"><div class="name">paper <code>#FFFBF2</code></div>Page background.</div></div>
-          <div class="sw"><div class="chip" style="background:#F7EFDF;color:#3B2A1E"><b>Aa</b><i>brown 12.0:1</i></div><div class="info"><div class="name">card <code>#F7EFDF</code></div>Product cards, with a 2px brown outline.</div></div>
-          <div class="sw"><div class="chip" style="background:#FFFFFF;color:#3B2A1E"><b>Aa</b><i>brown 13.7:1</i></div><div class="info"><div class="name">surface <code>#FFFFFF</code></div>Photo frames and polaroids; white text on rust or teal.</div></div>
-          <div class="sw"><div class="chip" style="background:#3B2A1E;color:#FFFBF2"><b>Aa</b><i>paper 13.2:1</i></div><div class="info"><div class="name">brown <code>#3B2A1E</code></div>Main text. "How it works" band, dark buttons.</div></div>
-          <div class="sw"><div class="chip" style="background:#23180F;color:#FFFBF2"><b>Aa</b><i>paper 16.8:1</i></div><div class="info"><div class="name">espresso <code>#23180F</code></div>Text on orange, mustard and sage.</div></div>
-          <div class="sw"><div class="chip" style="background:#2A1D14;color:#E6D8BF"><b>Aa</b><i>sand 11.6:1</i></div><div class="info"><div class="name">film <code>#2A1D14</code></div>Film strip and footer.</div></div>
+          <div class="sw"><div class="chip" style="background:#FFFFFF;color:#3B2A1E"><b>Aa</b><i>brown 13.7:1</i></div><div class="info"><div class="name">paper <code>#FFFFFF</code></div>Page background, polaroid frames.</div></div>
+          <div class="sw"><div class="chip" style="background:#F6F6F4;color:#3B2A1E"><b>Aa</b><i>brown 12.6:1</i></div><div class="info"><div class="name">card <code>#F6F6F4</code></div>Soft grey fills: before/after frame, form fields, step 4 circle.</div></div>
+          <div class="sw"><div class="chip" style="background:#E4E4E4;color:#3B2A1E"><b>Aa</b><i>lines only</i></div><div class="info"><div class="name">line <code>#E4E4E4</code></div>1px borders and card outlines. Never text.</div></div>
+          <div class="sw"><div class="chip" style="background:#FFFFFF;color:#555555"><b>Aa</b><i>on paper 7.5:1</i></div><div class="info"><div class="name">muted <code>#555555</code></div>Footer, captions and hints.</div></div>
+          <div class="sw"><div class="chip" style="background:#FFFBF2;color:#3B2A1E"><b>Aa</b><i>on brown 13.2:1</i></div><div class="info"><div class="name">cream <code>#FFFBF2</code></div>Text on brown, espresso and teal; the logo frame on dark grounds.</div></div>
+          <div class="sw"><div class="chip" style="background:#3B2A1E;color:#FFFBF2"><b>Aa</b><i>cream 13.2:1</i></div><div class="info"><div class="name">brown <code>#3B2A1E</code></div>Main text. Language switch, dark buttons.</div></div>
+          <div class="sw"><div class="chip" style="background:#23180F;color:#FFFBF2"><b>Aa</b><i>cream 16.8:1</i></div><div class="info"><div class="name">espresso <code>#23180F</code></div>Text on orange, mustard and sage. The email pill.</div></div>
+          <div class="sw"><div class="chip" style="background:#2A1D14;color:#FFFBF2"><b>Aa</b><i>cream 15.8:1</i></div><div class="info"><div class="name">film <code>#2A1D14</code></div>Film strip and the logo frame.</div></div>
         </div>
         <div class="group-label">Film colours</div>
         <div class="grid swatches">
-          <div class="sw"><div class="chip" style="background:#D9632B;color:#23180F"><b>Aa</b><i>espresso 4.8:1</i></div><div class="info"><div class="name">orange <code>#D9632B</code></div>Lead colour: contact band, step 1, logo rim. Never white text on it.</div></div>
-          <div class="sw"><div class="chip" style="background:#B4471A;color:#FFFFFF"><b>Aa</b><i>white 5.4:1</i></div><div class="info"><div class="name">rust <code>#B4471A</code></div>Primary button, wedding pill, headline highlight (large text only on paper).</div></div>
+          <div class="sw"><div class="chip" style="background:#D9632B;color:#23180F"><b>Aa</b><i>espresso 4.8:1</i></div><div class="info"><div class="name">orange <code>#D9632B</code></div>Lead colour: step 1, logo rim, film stripe. Never white text on it.</div></div>
+          <div class="sw"><div class="chip" style="background:#B4471A;color:#FFFFFF"><b>Aa</b><i>white 5.4:1</i></div><div class="info"><div class="name">rust <code>#B4471A</code></div>Primary button, For investors and Home pills, wedding pill, headline highlight (large text only).</div></div>
           <div class="sw"><div class="chip" style="background:#E8B23A;color:#23180F"><b>Aa</b><i>espresso 9.0:1</i></div><div class="info"><div class="name">mustard <code>#E8B23A</code></div>Step 2, active language, slider knob, film labels.</div></div>
-          <div class="sw"><div class="chip" style="background:#2E6E6A;color:#FFFBF2"><b>Aa</b><i>paper 5.7:1</i></div><div class="info"><div class="name">teal <code>#2E6E6A</code></div>Hero tag, Photo Box pill, focus ring.</div></div>
-          <div class="sw"><div class="chip" style="background:#6FA8A2;color:#23180F"><b>Aa</b><i>espresso 6.5:1</i></div><div class="info"><div class="name">sage <code>#6FA8A2</code></div>Step 3 only.</div></div>
-          <div class="sw"><div class="chip" style="background:#E6D8BF;color:#2A1D14"><b>Aa</b><i>film 11.6:1</i></div><div class="info"><div class="name">sand <code>#E6D8BF</code></div>Footer text on film.</div></div>
+          <div class="sw"><div class="chip" style="background:#2E6E6A;color:#FFFBF2"><b>Aa</b><i>cream 5.7:1</i></div><div class="info"><div class="name">teal <code>#2E6E6A</code></div>Hero tag, Photo Box and launch pills, film stripe, focus ring.</div></div>
+          <div class="sw"><div class="chip" style="background:#6FA8A2;color:#23180F"><b>Aa</b><i>espresso 6.5:1</i></div><div class="info"><div class="name">sage <code>#6FA8A2</code></div>Step 3 and the menu dots.</div></div>
+          <div class="sw"><div class="chip" style="background:#E6D8BF;color:#2A1D14"><b>Aa</b><i>film 11.6:1</i></div><div class="info"><div class="name">sand <code>#E6D8BF</code></div>Not on the website now. Sand versions of the Photo Box and Booth.</div></div>
         </div>
         <div class="stripes">
-          <div><span style="background: linear-gradient(var(--orange) 0 33%, var(--mustard) 33% 66%, var(--teal) 66% 100%)"></span><b>Film stripe</b>: a 12px band of orange, mustard and teal across the top of every page.</div>
-          <div><span style="background: linear-gradient(var(--mustard) 0 50%, var(--teal) 50% 100%)"></span><b>Closing stripe</b>: mustard and teal, between the last band and the footer.</div>
+          <div><span style="background: linear-gradient(90deg, var(--orange) 0 33.3%, var(--mustard) 33.3% 66.6%, var(--teal) 66.6% 100%)"></span><b>Film stripe</b>: a 6px band across the top of every page: orange, mustard and teal side by side, a third each.</div>
+          <div><span style="background: var(--paper); box-shadow: inset 0 0 0 1px var(--line)"></span><b>No closing stripe</b>: pages end on white, with a 1px line above the footer.</div>
         </div>
       </div>
     </div>
@@ -334,7 +338,7 @@ footer { background: var(--film); color: var(--sand); padding: 20px 24px; text-a
         <div class="type-row"><div class="spec"><b>h2</b>Fraunces 900 · 46px · product names</div><div class="s t-h2">Photo Booth</div></div>
         <div class="type-row"><div class="spec"><b>step-number</b>Fraunces 900 · 48px</div><div class="s t-num">1 2 3 4</div></div>
         <div class="type-row"><div class="spec"><b>caption</b>Fraunces 600 · 24px · polaroids</div><div class="s t-cap">Vjenčanja</div></div>
-        <div class="type-row"><div class="spec"><b>lead</b>Work Sans 400 · 20px</div><div class="s t-lead">Photo booth s AI uređivanjem fotografija na licu mjesta.</div></div>
+        <div class="type-row"><div class="spec"><b>lead</b>Work Sans 400 · 20px</div><div class="s t-lead">Photo boothovi sa virtualnim temama.</div></div>
         <div class="type-row"><div class="spec"><b>body</b>Work Sans 400 · 18px · 1.55</div><div class="s t-body">Gosti na ekranu biraju kako će im fotka izgledati.</div></div>
         <div class="type-row"><div class="spec"><b>h3</b>Work Sans 600 · 21px · step titles</div><div class="s t-h3">Odaberi stil</div></div>
         <div class="type-row"><div class="spec"><b>button</b>Work Sans 600 · 18px</div><div class="s t-btn">Provjeri termin</div></div>
@@ -353,14 +357,14 @@ footer { background: var(--film); color: var(--sand); padding: 20px 24px; text-a
           <div class="comp wide">
             <h3>Buttons</h3>
             <div class="btns"><a class="btn primary" href="#components">Provjeri termin</a><a class="btn ghost" href="#components">Pogledaj ponudu</a><a class="btn dark" href="#components">Javi se za ponudu</a></div>
-            <div class="on-orange"><span class="mail">info@slikai.me</span><a class="btn" href="#components">X: @slikaime</a></div>
-            <p class="note">Primary is rust with white text, one per view. Ghost has a 2px brown outline. Dark sits inside cards. On the orange band, buttons turn paper. All are pills, lift 2px on hover and go full width on phones.</p>
+            <div class="contact-demo"><span class="mail">info@slikai.me</span><a class="btn" href="#components">X: @slikaime</a></div>
+            <p class="note">Primary is rust with white text, one per view. Ghost has a 2px brown outline. Dark sits inside cards. In the contact section the email is an espresso pill and the social links are ghost buttons. All are pills, lift 2px on hover and go full width on phones.</p>
           </div>
           <div class="comp">
             <h3>Pills and switch</h3>
-            <div class="pills"><span class="pill p-teal">Najam za događaje u Hrvatskoj</span><span class="pill p-rust">Za vjenčanja</span><span class="pill p-teal">Rođendani i ostalo</span><span class="pill p-paper">Prije</span><span class="pill p-mus">Poslije</span></div>
+            <div class="pills"><span class="pill p-inv">Za investitore</span><span class="pill p-teal">Najam photo bootha u Hrvatskoj</span><span class="pill p-rust">Za vjenčanja</span><span class="pill p-teal">Rođendani i ostalo</span><span class="pill p-paper">Prije</span><span class="pill p-mus">Poslije</span></div>
             <div class="lang" aria-hidden="true"><span class="on">HR</span><span>EN</span></div>
-            <p class="note">One line, two to four words. Pills never tilt and never sit on orange.</p>
+            <p class="note">One line, two to four words. The rust "For investors" pill in the header has a matching "Home" pill in the same spot on /raise. Pills never tilt and never sit on orange.</p>
           </div>
           <div class="comp">
             <h3>Product card</h3>
@@ -379,7 +383,7 @@ footer { background: var(--film); color: var(--sand); padding: 20px 24px; text-a
               <div class="step s3"><b>3</b><h4>AI uređivanje</h4></div>
               <div class="step s4"><b>4</b><h4>Ispis</h4></div>
             </div>
-            <p class="note">Always on the brown band, always in this colour order, espresso text.</p>
+            <p class="note">White cards with a 1px line, a coloured number circle in this order (orange, mustard, sage, then grey with a brown ring), espresso text.</p>
           </div>
         </div>
       </div>
@@ -389,7 +393,7 @@ footer { background: var(--film); color: var(--sand); padding: 20px 24px; text-a
   <!-- 05 Shape -->
   <section class="block" id="shape">
     <div class="wrap">
-      <div class="head"><div class="num">05</div><div><h2>Shape and depth</h2><p>Soft and rounded, like a photo album. Shadows are warm and blurred, never hard.</p></div></div>
+      <div class="head"><div class="num">05</div><div><h2>Shape and depth</h2><p>Soft and rounded, like a photo album. Cards get a 1px line; shadows are soft, neutral and blurred, never hard.</p></div></div>
       <div class="body">
         <div class="grid shapes">
           <div class="shape"><div class="demo" style="border-radius:999px"></div><b>radius-pill · 999px</b>Buttons, pills, switch.</div>
@@ -421,10 +425,10 @@ footer { background: var(--film); color: var(--sand); padding: 20px 24px; text-a
             <div class="knob" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#23180F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6"></path><path d="M15 6l6 6-6 6"></path></svg></div>
             <input type="range" min="0" max="100" value="50" aria-label="Compare the original and the AI-edited photo">
           </div>
-          <figure class="pol"><div><img src="/img/event-wedding.jpg" alt="A wedding guest" loading="lazy"></div><figcaption>Vjenčanja</figcaption></figure>
+          <figure class="pol"><div><img src="/img/event-wedding.jpg?v=2" alt="A bride and groom at their wedding" loading="lazy"></div><figcaption>Vjenčanja</figcaption></figure>
         </div>
         <div class="rules">
-          <div class="rule do"><h3>Do</h3><ul><li>Film strip: the original plus three AI themes, labelled in capitals.</li><li>Before/after slider for the product demo, colours shown true.</li><li>Polaroids for event types, tilted -2 to 1.5 degrees.</li><li>A light sepia warm-up (0.2–0.25) on strip and polaroid photos.</li><li>Alt text in both languages.</li></ul></div>
+          <div class="rule do"><h3>Do</h3><ul><li>Film strip: the original plus three AI themes, labelled in capitals on small espresso pills.</li><li>Before/after slider for the product demo, colours shown true.</li><li>Polaroids for event types, tilted -2 to 1.5 degrees.</li><li>A light sepia warm-up (0.2–0.25) on strip and polaroid photos.</li><li>Alt text in both languages.</li></ul></div>
           <div class="rule dont"><h3>Don't</h3><ul><li>Show anyone who hasn't agreed to be shown publicly.</li><li>Use stock photos that look like stock.</li><li>Round the photo corners inside strips or polaroids.</li><li>Add filters beyond the sepia warm-up.</li></ul></div>
         </div>
       </div>
@@ -459,7 +463,7 @@ footer { background: var(--film); color: var(--sand); padding: 20px 24px; text-a
     <a class="btn" href="/#kontakt">Contact Slikai</a>
   </div>
 </section>
-<div class="film2" aria-hidden="true"></div>
+
 <footer>© 2026 Slikai · Metković, Croatia · <a href="/">slikai.me</a></footer>
 
 <script>

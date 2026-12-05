@@ -40,7 +40,7 @@ Slikai rents out photo booths with instant AI photo edits for weddings, birthday
 ## Social images
 
 - `social/pfp-1080.png`: profile picture for X, Instagram and TikTok (1080×1080). The film-frame mark alone on `paper`, 700px wide, so its corners survive the round crop.
-- `social/x-banner-1500x500.png`: X header (1500×500). Film stripe on top, logo and "Photo booths with instant AI edits" centred, clear of the profile picture at the bottom left.
+- `social/x-banner-1500x500.png`: X header (1500×500). Film stripe on top, logo and the tagline centred ("Photo booths with virtual themes"; Croatian version "Photo boothovi sa virtualnim temama" in `x-banner-hr-1500x500.png`), clear of the profile picture at the bottom left.
 - Each PNG is rendered from the HTML file next to it (headless Edge or Chrome at the stated size). Edit the HTML, then re-render.
 
 ## Iconography

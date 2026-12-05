@@ -1,11 +1,11 @@
 <!doctype html>
-<!-- Source for x-banner-1500x500.png (render at 1500x500). X header: film stripe, logo and tagline, centred clear of the profile picture (bottom left). -->
+<!-- Source for x-banner-1500x500.png (English) and x-banner-hr-1500x500.png (Croatian, open with ?lang=hr). Render at 1500x500. X header: film stripe, logo and tagline, centred clear of the profile picture (bottom left). Colours as on slikai.me since 2026-12-03: white paper and the site's film stripe (orange, mustard, teal side by side). -->
 <html><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,900&family=Work+Sans:wght@500&display=swap">
 <style>
-  html, body { margin: 0; width: 1500px; height: 500px; background: #F3E9D2; overflow: hidden; }
-  .stripe { height: 30px; background: linear-gradient(#D9632B 0 33.3%, #E8B23A 33.3% 66.6%, #2E6E6A 66.6% 100%); }
-  .main { height: 440px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; }
+  html, body { margin: 0; width: 1500px; height: 500px; background: #FFFFFF; overflow: hidden; }
+  .stripe { height: 18px; background: linear-gradient(90deg, #D9632B 0 33.3%, #E8B23A 33.3% 66.6%, #2E6E6A 66.6% 100%); }
+  .main { height: 452px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; }
   .logo { font-family: "Fraunces", Georgia, serif; font-weight: 900; font-size: 168px; letter-spacing: -4px; line-height: 1; color: #3B2A1E; display: inline-flex; align-items: center; gap: .28em; }
   .mark { flex: none; width: .9em; height: .9em; display: block; }
   .tag { font-family: "Work Sans", system-ui, sans-serif; font-weight: 500; font-size: 34px; color: #3B2A1E; }
@@ -14,6 +14,7 @@
   <div class="stripe"></div>
   <div class="main">
     <span class="logo"><img class="mark" src="../logo/slikai-mark.svg" alt="">Slikai</span>
-    <span class="tag">Photo booths with instant AI edits</span>
+    <span class="tag" id="tag">Photo booths with virtual themes</span>
   </div>
+  <script>if (new URLSearchParams(location.search).get("lang") === "hr") document.getElementById("tag").textContent = "Photo boothovi sa virtualnim temama";</script>
 </body></html>

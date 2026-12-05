@@ -1,8 +1,8 @@
-# Slikai: photo booth rental with instant AI photo edits
+# Slikai: photo booth rental with virtual themes
 
-Event rentals in Croatia. Photo booths with instant AI photo edits, for weddings, birthdays and other celebrations.
+Event rentals in Croatia. Photo booths with virtual themes, for weddings, birthdays and other celebrations.
 
-*Na hrvatskom: najam photo bootha s AI uređivanjem fotografija na licu mjesta, za vjenčanja, svadbe, rođendane i druge proslave u Hrvatskoj.*
+*Na hrvatskom: najam photo boothova sa virtualnim temama, za vjenčanja, svadbe, rođendane i druge proslave u Hrvatskoj.*
 
 ## How it works
 
