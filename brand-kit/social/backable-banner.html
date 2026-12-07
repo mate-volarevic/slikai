@@ -5,7 +5,8 @@
 <style>
   html, body { margin: 0; width: 1920px; height: 1080px; background: #FFFFFF; overflow: hidden; }
   .stripe { height: 28px; background: linear-gradient(90deg, #D9632B 0 33.3%, #E8B23A 33.3% 66.6%, #2E6E6A 66.6% 100%); }
-  .main { height: 1052px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 44px; }
+  /* Logo and tagline sit in the top half: Backable covers the bottom of the banner with a dark overlay. */
+  .main { height: 1052px; box-sizing: border-box; padding-top: 140px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 44px; }
   .logo { font-family: "Fraunces", Georgia, serif; font-weight: 900; font-size: 240px; letter-spacing: -6px; line-height: 1; color: #3B2A1E; display: inline-flex; align-items: center; gap: .28em; }
   .mark { flex: none; width: .9em; height: .9em; display: block; }
   .tag { font-family: "Work Sans", system-ui, sans-serif; font-weight: 500; font-size: 52px; color: #3B2A1E; }
