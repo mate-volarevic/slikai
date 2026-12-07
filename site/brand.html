@@ -83,8 +83,8 @@ section.block { padding-block: 72px; border-top: 1px solid var(--line); scroll-m
 
 /* Logo */
 .logos { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); }
-.logo-pane { border-radius: 24px; min-height: 200px; display: flex; flex-direction: column; justify-content: space-between; padding: 24px; gap: 18px; }
-.logo-pane .logo { font-size: clamp(40px, 5vw, 84px); }
+.logo-pane { border-radius: 24px; min-height: 200px; display: flex; flex-direction: column; justify-content: space-between; padding: 24px; gap: 18px; container-type: inline-size; }
+.logo-pane .logo { font-size: clamp(28px, 22cqi, 84px); }
 .logo-pane small { font-size: 14px; font-weight: 500; }
 .lp1 { background: var(--card); box-shadow: var(--outline-card); }
 .lp2 { background: var(--film); color: var(--cream); }
@@ -92,7 +92,7 @@ section.block { padding-block: 72px; border-top: 1px solid var(--line); scroll-m
 .lp2 .logo .mark { --frame: var(--cream); }
 .lp3 { background: var(--teal); color: var(--cream); }
 .lp1 .logo, .lp1 { color: var(--brown); }
-.logo-pane .logo.clear { font-size: clamp(32px, 3.6vw, 56px); align-self: flex-start; padding: .45em; outline: 2px dashed var(--rust); outline-offset: 0; }
+.logo-pane .logo.clear { font-size: clamp(26px, 17cqi, 56px); align-self: flex-start; padding: .45em; outline: 2px dashed var(--rust); outline-offset: 0; }
 
 /* Colour */
 .swatches { grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); }
