@@ -384,12 +384,12 @@ html[lang="en"] :is(.nav a.link, .hero .btn, .hero .tag, .hero h1, .hero .lead) 
       <h2 class="sec-title"><span class="hr">Prije i poslije</span><span class="en">Before and after</span></h2>
       <p class="sub"><span class="hr">Gost se slika, odabere stil na ekranu i za nekoliko sekundi dobije uređenu fotografiju.</span><span class="en">A guest takes a photo, picks a style on screen and gets the edited photo in seconds.</span></p>
       <div class="compare" id="compare">
-        <img src="/img/after-cavemen.webp" alt="Poslije: AI uređena fotografija" data-alt-en="After: the AI-edited photo" loading="lazy">
-        <img class="before" src="/img/before-group.webp" alt="Prije: originalna fotografija" data-alt-en="Before: the original photo" loading="lazy">
+        <img id="cmp-b" src="/img/after-cavemen.webp" alt="Ista fotografija u temi Pećinski ljudi" data-alt-en="The same photo in the Cavemen theme" loading="lazy">
+        <img id="cmp-a" class="before" src="/img/before-group.webp" alt="Originalna fotografija" data-alt-en="The original photo" loading="lazy">
         <div class="line" aria-hidden="true"></div>
         <div class="knob" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#23180F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6"></path><path d="M15 6l6 6-6 6"></path></svg></div>
-        <span class="lbl l"><span class="hr">Prije</span><span class="en">Before</span></span>
-        <span class="lbl r"><span class="hr">Poslije</span><span class="en">After</span></span>
+        <span class="lbl l" id="cmp-l"><span class="hr">Original</span><span class="en">Original</span></span>
+        <span class="lbl r" id="cmp-r"><span class="hr">Pećinski ljudi</span><span class="en">Cavemen</span></span>
         <input type="range" min="0" max="100" step="1" value="42" aria-label="Usporedi originalnu i AI uređenu fotografiju" data-label-en="Compare the original and the AI-edited photo">
       </div>
     </div>
@@ -567,7 +567,37 @@ html[lang="en"] :is(.nav a.link, .hero .btn, .hero .tag, .hero h1, .hero .lead) 
 
   var cmp = document.getElementById("compare");
   if (cmp && range) {
-    var upd = function () { cmp.style.setProperty("--pos", range.value + "%"); };
+    // Theme loop: original → cavemen → pirates → fantasy → original… Each full slide to one side
+    // shows the next photo; the photo hidden behind it is then swapped for the one after.
+    // Layer A sits left of the handle (fully shown at 100), layer B right of it (fully shown at 0).
+    var SHOTS = [
+      { src: "/img/before-group.webp", hr: "Original", en: "Original", altHr: "Originalna fotografija", altEn: "The original photo" },
+      { src: "/img/after-cavemen.webp", hr: "Pećinski ljudi", en: "Cavemen", altHr: "Ista fotografija u temi Pećinski ljudi", altEn: "The same photo in the Cavemen theme" },
+      { src: "/img/after-pirates.webp", hr: "Pirati", en: "Pirates", altHr: "Ista fotografija u temi Pirati", altEn: "The same photo in the Pirates theme" },
+      { src: "/img/after-fantasy.webp", hr: "Fantasy", en: "Fantasy", altHr: "Ista fotografija u temi Fantasy", altEn: "The same photo in the Fantasy theme" }
+    ];
+    var layerA = document.getElementById("cmp-a"), layerB = document.getElementById("cmp-b");
+    var lblA = document.getElementById("cmp-l"), lblB = document.getElementById("cmp-r");
+    var a = 0, b = 1;
+    var show = function (img, lbl, k) {
+      var x = SHOTS[k];
+      if (img.getAttribute("src") !== x.src) img.src = x.src;
+      img.dataset.altHr = x.altHr; img.dataset.altEn = x.altEn;
+      img.alt = root.lang === "en" ? x.altEn : x.altHr;
+      lbl.innerHTML = '<span class="hr">' + x.hr + '</span><span class="en">' + x.en + '</span>';
+    };
+    var cache = [];   // load the other themes early so a swap never shows a blank
+    var preload = function () { if (!cache.length) for (var c = 0; c < SHOTS.length; c++) { cache[c] = new Image(); cache[c].src = SHOTS[c].src; } };
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { preload(); io.disconnect(); } }, { rootMargin: "300px" });
+      io.observe(cmp);
+    } else preload();
+    var upd = function () {
+      cmp.style.setProperty("--pos", range.value + "%");
+      var v = +range.value;
+      if (v <= 0 && a !== (b + 1) % SHOTS.length) { a = (b + 1) % SHOTS.length; show(layerA, lblA, a); }
+      if (v >= 100 && b !== (a + 1) % SHOTS.length) { b = (a + 1) % SHOTS.length; show(layerB, lblB, b); }
+    };
     range.addEventListener("input", upd);
     upd();
   }
