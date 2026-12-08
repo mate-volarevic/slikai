@@ -2,7 +2,7 @@
 
 Event rentals in Croatia, based in Metković (Dalmatia). Photo booths with virtual themes, for weddings, birthdays and other celebrations.
 
-*Na hrvatskom: najam photo boothova sa virtualnim temama, za vjenčanja, svadbe, rođendane i druge proslave u Hrvatskoj. Iz Metkovića: Photo Booth po Dalmaciji, Photo Box po cijeloj Hrvatskoj.*
+*Na hrvatskom: najam photo boothova s virtualnim temama, za vjenčanja, svadbe, rođendane i druge proslave u Hrvatskoj. Iz Metkovića: Photo Booth po Dalmaciji, Photo Box po cijeloj Hrvatskoj.*
 
 ## How it works
 
