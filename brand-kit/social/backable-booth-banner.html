@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- Source for backable-booth-banner-1920x1080.png: Backable raise page banner with the wedding Photo Booth model.
+     booth-white-gloss-F4EDE2.png is rendered from designs/photo-booth/viewer.html?ui=0&c=white&f=gloss&v=hero&bg=F4EDE2 at 1000x1080,
+     so its background matches this page exactly. Render at 1920x1080. -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,900&family=Work+Sans:wght@500;600&display=swap">
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; background: #F4EDE2; overflow: hidden; position: relative; }
+  .stripe { height: 28px; background: linear-gradient(90deg, #D9632B 0 33.3%, #E8B23A 33.3% 66.6%, #2E6E6A 66.6% 100%); }
+  .booth { position: absolute; right: 60px; top: 28px; height: 1052px; display: block; }
+  /* Logo and tagline sit in the top half: Backable covers the bottom of the banner with a dark overlay. */
+  .main { position: absolute; left: 150px; top: 230px; display: flex; flex-direction: column; align-items: flex-start; gap: 36px; }
+  .logo { font-family: "Fraunces", Georgia, serif; font-weight: 900; font-size: 200px; letter-spacing: -5px; line-height: 1; color: #3B2A1E; display: inline-flex; align-items: center; gap: .26em; }
+  .mark { flex: none; width: .9em; height: .9em; display: block; }
+  .tag { font-family: "Work Sans", system-ui, sans-serif; font-weight: 500; font-size: 52px; color: #3B2A1E; }
+  .uses { font-family: "Work Sans", system-ui, sans-serif; font-weight: 600; font-size: 34px; letter-spacing: .14em; text-transform: uppercase; color: #D9632B; }
+</style></head>
+<body>
+  <div class="stripe"></div>
+  <img class="booth" src="booth-white-gloss-F4EDE2.png" alt="">
+  <div class="main">
+    <span class="logo"><img class="mark" src="../logo/slikai-mark.svg" alt="">Slikai</span>
+    <span class="tag">Photo booths with virtual themes</span>
+    <span class="uses">Weddings · Birthdays · Events</span>
+  </div>
+</body></html>

@@ -63,7 +63,8 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 stage.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color("#ECE8E2");
+const BG = /^[0-9a-fA-F]{6}$/.test(P.get("bg") || "") ? "#" + P.get("bg") : "#ECE8E2";   // ?bg=F3ECE1 matches a banner background
+scene.background = new THREE.Color(BG);
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
 

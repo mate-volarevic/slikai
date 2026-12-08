@@ -42,6 +42,7 @@ Slikai rents out photo booths with instant AI photo edits for weddings, birthday
 - `social/pfp-1080.png`: profile picture for X, Instagram and TikTok (1080×1080). The film-frame mark alone on `paper`, 700px wide, so its corners survive the round crop.
 - `social/x-banner-1500x500.png`: X header (1500×500). Film stripe on top, logo and the tagline centred ("Photo booths with virtual themes"; Croatian version "Photo boothovi sa virtualnim temama" in `x-banner-hr-1500x500.png`), clear of the profile picture at the bottom left.
 - `social/backable-banner-1920x1080.png`: banner for the Backable raise page (1920×1080, Backable needs at least 1280×720). Same look as the X banner: film stripe on top, logo and tagline centred.
+- `social/backable-booth-banner-1920x1080.png`: Backable raise page banner with the white Photo Booth model on the right, logo, tagline and "Weddings · Birthdays · Events" on the left, all in the top half (Backable darkens the bottom). Source `backable-booth-banner.html`; the booth still `booth-white-gloss-F4EDE2.png` comes from `designs/photo-booth/viewer.html` with `bg=F4EDE2`.
 - Each PNG is rendered from the HTML file next to it (headless Edge or Chrome at the stated size). Edit the HTML, then re-render.
 
 ## Iconography
