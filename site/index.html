@@ -187,7 +187,6 @@ img { display: block; }
 /* 3D concept models under each product (iframes of /photo-booth-3d and /photo-box-3d, as on /raise) */
 .card .model { margin: 8px 0 0; display: flex; flex-direction: column; gap: 8px; }
 .card .model iframe { display: block; width: 100%; aspect-ratio: 4 / 3; border: 0; border-radius: 20px; background: var(--card); }
-.card .model figcaption { font-size: 14px; color: var(--muted); text-align: center; }
 .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 28px; }
 .card { background: var(--paper); border-radius: 32px; padding: clamp(28px, 4vw, 40px); display: flex; flex-direction: column; gap: 16px; box-shadow: inset 0 0 0 1px var(--line); min-width: 0; }
 .pill { align-self: flex-start; color: var(--white); border-radius: 999px; padding: 5px 14px; font-weight: 600; font-size: 14px; }
@@ -412,8 +411,7 @@ html[lang="en"] :is(.nav a.link, .hero .btn, .hero .tag, .hero h1, .hero .lead) 
           <!-- TODO: add the EUR rental price here once Mate confirms it (USD figures stay out of customer pricing). -->
           <div class="price"><span><span class="hr">Cijena po događaju</span><span class="en">Price per event</span></span><a class="btn dark" href="#kontakt"><span class="hr">Zatražite ponudu</span><span class="en">Get a quote</span></a></div>
           <figure class="model">
-            <iframe src="/photo-booth-3d" title="Photo Booth, 3D konceptni model / 3D concept model" loading="lazy"></iframe>
-            <figcaption><span class="hr">Konceptni model. Povucite za okretanje.</span><span class="en">Concept model. Drag to turn it.</span></figcaption>
+            <iframe src="/photo-booth-3d?still" title="Photo Booth, 3D konceptni model / 3D concept model" loading="lazy"></iframe>
           </figure>
         </article>
         <article class="card">
@@ -428,8 +426,7 @@ html[lang="en"] :is(.nav a.link, .hero .btn, .hero .tag, .hero h1, .hero .lead) 
           <!-- TODO: add the EUR rental price here once Mate confirms it. -->
           <div class="price"><span><span class="hr">Cijena po događaju</span><span class="en">Price per event</span></span><a class="btn dark" href="#kontakt"><span class="hr">Zatražite ponudu</span><span class="en">Get a quote</span></a></div>
           <figure class="model">
-            <iframe src="/photo-box-3d" title="Photo Box, 3D konceptni model / 3D concept model" loading="lazy"></iframe>
-            <figcaption><span class="hr">Konceptni model. Povucite za okretanje.</span><span class="en">Concept model. Drag to turn it.</span></figcaption>
+            <iframe src="/photo-box-3d?still" title="Photo Box, 3D konceptni model / 3D concept model" loading="lazy"></iframe>
           </figure>
         </article>
       </div>

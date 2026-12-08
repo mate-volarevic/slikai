@@ -60,6 +60,8 @@ controls.autoRotate = true;
 controls.autoRotateSpeed = 1.2;
 renderer.domElement.style.touchAction = "pan-y";   // OrbitControls sets "none"; keep page scrolling on phones
 controls.addEventListener("start", () => { controls.autoRotate = false; });
+// ?still: no turning on its own and no glide after letting go; it only moves while the visitor drags it (home page)
+if (new URLSearchParams(location.search).has("still")) { controls.autoRotate = false; controls.enableDamping = false; }
 
 scene.add(new THREE.HemisphereLight(0xffffff, 0xd9d2c6, 0.2));
 const key = new THREE.DirectionalLight(0xffffff, 0.6);
