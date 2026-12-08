@@ -3,10 +3,11 @@ Slikai rents out photo booths with instant AI photo edits for weddings, birthday
 ## Content fundamentals
 
 - **Two languages, split by audience.** Customers get Croatian. X, Backable and investors get English. A customer page offers a HR/EN switch with HR as the default.
-- **Currency follows the audience.** Customer pricing and the website show EUR. Investor-facing material shows USD. Never mix them on one page. Do not show a price until Mate has confirmed the EUR figure; until then use "Javi se za ponudu" / "Get a quote".
-- **Short and active.** Headlines are verbs: "Slikaj. Odaberi temu. Ispiši." / "Snap. Pick a theme. Print." One sentence of intro, then the action. Say what the guest does, not how the system works.
+- **Currency follows the audience.** Customer pricing and the website show EUR. Investor-facing material shows USD. Never mix them on one page. Do not show a price until Mate has confirmed the EUR figure; until then use "Zatražite ponudu" / "Get a quote".
+- **Short and active.** Headlines are verbs: "Slikajte. Odaberite temu. Ispišite." / "Snap. Pick a theme. Print." One sentence of intro, then the action. Say what the guest does, not how the system works.
 - **Plain words for products.** Say "Photo Booth" (large, mirror-sized, weddings) and "Photo Box" (small, portable, birthdays and other events). Always capitalised, always two words, never translated.
-- **Warm, not twee.** No emoji, no exclamation marks in headlines, no jokes about the AI. Address the reader directly ("Planiraš proslavu?" / "Planning a celebration?").
+- **Warm, not twee.** No emoji, no exclamation marks in headlines, no jokes about the AI. Address the reader directly ("Planirate proslavu?" / "Planning a celebration?").
+- **Formal Croatian.** Croatian copy addresses the reader formally, with the "vi" form ("Rezervirajte", "Odaberite datum"), never "ti" (Mate, 2026-12-08). Write "vi"/"vam" in lowercase on the website.
 - **Numbers and dates.** Dates are written YYYY-MM-DD in documents and as the reader's local format on the website.
 - **Never invent.** No testimonials, event counts, partner logos or prices that Mate and Ante have not supplied.
 
