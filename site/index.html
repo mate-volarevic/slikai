@@ -64,12 +64,12 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Work+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Work+Sans:wght@400;500;600;700&display=swap">
 <style>
 /* Retro film (brand kit v2): cream paper, warm film colours, Fraunces + Work Sans, pill buttons, soft shadows.
    Logo: film-frame mark (square film frame, 3 sprocket holes per edge, rings teal 44% / mustard 85% / orange 15%, cream catchlight; restyled 2026-12-07) before "Slikai" in Fraunces 900.
    Source files: brand-kit/logo/.
-   Layout: film-stripe top, hero with a film-strip of AI edits, 4-step flow, before/after slider, two product cards,
+   Layout: film-stripe top, hero with one print cycling through the AI themes, 4-step flow, before/after slider, two product cards,
    three event photos, orange contact band. Colours and type come from brand-kit/tokens.json. */
 :root {
   --paper: #FFFFFF;
@@ -101,7 +101,8 @@ section[id] { scroll-margin-top: 70px; }
 body { margin: 0; background: var(--paper); color: var(--brown); font-family: var(--f-body); font-size: 18px; line-height: 1.55; }
 html[lang="hr"] .en, html[lang="en"] .hr { display: none; }
 h1, h2, h3 { margin: 0; text-wrap: balance; }
-h1, h2 { font-family: var(--f-display); font-weight: 900; }
+/* Headings in Work Sans bold, like /raise (2026-12-10); Fraunces stays for the logo and small accents. */
+h1, h2 { font-family: var(--f-body); font-weight: 700; letter-spacing: -0.03em; }
 p { margin: 0; }
 a { color: inherit; }
 img { display: block; }
@@ -142,25 +143,28 @@ img { display: block; }
 /* Hero */
 .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 64px; padding-block: 56px 96px; }
 .hero-text { flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
-.tag { background: var(--teal); color: var(--cream); border-radius: 999px; padding: 7px 16px; font-weight: 600; font-size: 14px; }
-.hero h1 { font-size: clamp(54px, 9vw, 96px); line-height: .95; letter-spacing: -0.03em; }
+/* Headline in Work Sans bold, the heading font of /raise (2026-12-10). */
+.hero h1 { font-family: var(--f-body); font-weight: 700; font-size: clamp(50px, 8.4vw, 90px); line-height: .98; letter-spacing: -0.035em; }
 .hero h1 .hl { color: var(--rust); }
 .lead { max-width: 460px; font-size: 20px; }
 .cta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 6px; }
-.strip-wrap { flex: 1 1 300px; display: flex; justify-content: center; }
-.strip { margin: 0; width: min(300px, 82vw); background: var(--film); padding: 14px 34px; display: flex; flex-direction: column; gap: 12px; transform: rotate(-3deg); box-shadow: var(--shadow-soft);
-  background-image: repeating-linear-gradient(var(--paper) 0 10px, transparent 10px 24px), repeating-linear-gradient(var(--paper) 0 10px, transparent 10px 24px);
-  background-size: 12px 100%, 12px 100%; background-position: 11px 0, calc(100% - 11px) 0; background-repeat: no-repeat; }
-.shot { position: relative; height: 158px; overflow: hidden; }
-.shot img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.25) saturate(1.1); }
-.shot b { position: absolute; bottom: 6px; left: 6px; padding: 3px 8px; border-radius: 999px; background: var(--espresso); color: var(--mustard); font-weight: 700; font-size: 12px; line-height: 1.2; letter-spacing: 1px; }
+/* Hero photo: one print that fades through the themes every 2.4 s; the buttons below pick a theme (2026-12-10, replaces the film strip). */
+.print-wrap { flex: 1 1 380px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.print { position: relative; margin: 0; width: min(460px, 88vw); aspect-ratio: 3 / 2; background: var(--white); padding: 14px; box-shadow: var(--shadow-soft); transform: rotate(-2deg); }
+.print .frames { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.print img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s ease; }
+.print img.on { opacity: 1; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.chips button { font: 600 14px var(--f-body); letter-spacing: .5px; border: 0; border-radius: 999px; padding: 7px 14px; background: var(--card); color: var(--brown); cursor: pointer; }
+.chips button[aria-pressed="true"] { background: var(--espresso); color: var(--mustard); }
+@media (prefers-reduced-motion: reduce) { .print img { transition: none; } }
 
 /* Steps */
 .how { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .how .wrap { padding-block: 88px; display: flex; flex-direction: column; gap: 40px; }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; counter-reset: s; }
 .steps li { counter-increment: s; border-radius: 24px; padding: 28px; color: var(--espresso); box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.steps li::before { content: counter(s); width: 48px; height: 48px; border-radius: 999px; display: grid; place-items: center; font-family: var(--f-display); font-weight: 900; font-size: 26px; line-height: 1; color: var(--espresso); }
+.steps li::before { content: counter(s); width: 48px; height: 48px; border-radius: 999px; display: grid; place-items: center; font-family: var(--f-body); font-weight: 700; font-size: 24px; line-height: 1; color: var(--espresso); }
 .steps li:nth-child(1)::before { background: var(--orange); }
 .steps li:nth-child(2)::before { background: var(--mustard); }
 .steps li:nth-child(3)::before { background: var(--sage); }
@@ -192,7 +196,7 @@ img { display: block; }
 .pill { align-self: flex-start; color: var(--white); border-radius: 999px; padding: 5px 14px; font-weight: 600; font-size: 14px; }
 .pill.wed { background: var(--rust); }
 .pill.box { background: var(--teal); }
-.card h3 { font-family: var(--f-display); font-weight: 900; font-size: clamp(36px, 5vw, 46px); letter-spacing: -1px; line-height: 1.05; }
+.card h3 { font-family: var(--f-body); font-weight: 700; font-size: clamp(36px, 5vw, 46px); letter-spacing: -0.03em; line-height: 1.05; }
 .card p { font-size: 17px; }
 .card ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 16px; }
 .price { margin-top: auto; padding-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-weight: 600; }
@@ -206,7 +210,7 @@ img { display: block; }
 .photo:nth-child(3) { transform: rotate(-1deg); }
 .photo div { height: 340px; overflow: hidden; }
 .photo img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.2); }
-.photo figcaption { font-family: var(--f-display); font-weight: 600; font-size: 24px; text-align: center; }
+.photo figcaption { font-family: var(--f-body); font-weight: 600; font-size: 22px; letter-spacing: -0.01em; text-align: center; }
 
 /* Contact */
 .contact { border-top: 1px solid var(--line); color: var(--espresso); }
@@ -222,7 +226,7 @@ img { display: block; }
 /* Booking calendar: a click on a day opens #datebook with the request written out */
 .cal { margin-top: 14px; width: min(100%, 440px); background: var(--sand); border-radius: 24px; padding: 18px; box-sizing: border-box; }
 .cal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
-.cal-title { font-family: var(--f-display); font-weight: 900; font-size: 24px; letter-spacing: -0.01em; }
+.cal-title { font-family: var(--f-body); font-weight: 700; font-size: 22px; letter-spacing: -0.02em; }
 .cal-nav { width: 40px; height: 40px; flex: none; border: 0; border-radius: 999px; background: var(--paper); color: var(--brown); box-shadow: inset 0 0 0 2px var(--brown); font: inherit; font-size: 22px; line-height: 1; cursor: pointer; }
 .cal-nav:hover:not(:disabled) { background: var(--brown); color: var(--cream); }
 .cal-nav:disabled { opacity: .3; cursor: default; }
@@ -279,11 +283,10 @@ footer { border-top: 1px solid var(--line); color: var(--muted); padding: 24px 2
 /* Language swap without layout shift: in the menu and the hero, both languages sit in one grid cell
    and the inactive one is only made invisible, so each element keeps the size of its longer language. */
 .nav a.link, .hero .btn { display: inline-grid; justify-items: center; }
-.hero .tag { display: inline-grid; justify-items: center; }
 .hero h1, .hero .lead { display: grid; }
-:is(.nav a.link, .hero .btn, .hero .tag, .hero h1, .hero .lead) > :is(.hr, .en) { grid-area: 1 / 1; }
-html[lang="hr"] :is(.nav a.link, .hero .btn, .hero .tag, .hero h1, .hero .lead) > .en,
-html[lang="en"] :is(.nav a.link, .hero .btn, .hero .tag, .hero h1, .hero .lead) > .hr { display: block; visibility: hidden; }
+:is(.nav a.link, .hero .btn, .hero h1, .hero .lead) > :is(.hr, .en) { grid-area: 1 / 1; }
+html[lang="hr"] :is(.nav a.link, .hero .btn, .hero h1, .hero .lead) > .en,
+html[lang="en"] :is(.nav a.link, .hero .btn, .hero h1, .hero .lead) > .hr { display: block; visibility: hidden; }
 
 @media (max-width: 700px) {
   .nav { gap: 14px; }
@@ -331,7 +334,6 @@ html[lang="en"] :is(.nav a.link, .hero .btn, .hero .tag, .hero h1, .hero .lead) 
 <main id="top">
   <section class="wrap hero">
     <div class="hero-text">
-      <span class="tag"><span class="hr">Najam photo bootha u Hrvatskoj</span><span class="en">Rental photo booth in Croatia</span></span>
       <h1>
         <span class="hr">Photo booth<br><span class="hl">s virtualnim</span><br>temama.</span>
         <span class="en">Photo booth<br><span class="hl">with virtual</span><br>themes.</span>
@@ -345,13 +347,19 @@ html[lang="en"] :is(.nav a.link, .hero .btn, .hero .tag, .hero h1, .hero .lead) 
         <a class="btn ghost" href="#ponuda"><span class="hr">Pogledajte ponudu</span><span class="en">See the products</span></a>
       </div>
     </div>
-    <div class="strip-wrap">
-      <figure class="strip">
-        <div class="shot"><img src="/img/strip-original.webp" alt="Originalna grupna fotografija" data-alt-en="The original group photo" width="232" height="158" fetchpriority="high"><b>ORIGINAL</b></div>
-        <div class="shot"><img src="/img/strip-pirati.webp" alt="Ista fotografija u temi Pirati" data-alt-en="The same photo in the Pirates theme" width="232" height="158"><b><span class="hr">PIRATI</span><span class="en">PIRATES</span></b></div>
-        <div class="shot"><img src="/img/strip-fantasy.webp" alt="Ista fotografija u temi Fantasy" data-alt-en="The same photo in the Fantasy theme" width="232" height="158"><b>FANTASY</b></div>
-        <div class="shot"><img src="/img/strip-anime.webp" alt="Ista fotografija u temi Anime" data-alt-en="The same photo in the Anime theme" width="232" height="158"><b>ANIME</b></div>
-      </figure>
+    <div class="print-wrap">
+      <figure class="print"><div class="frames">
+        <img src="/img/strip-original.webp" alt="Originalna grupna fotografija" data-alt-en="The original group photo" class="on" fetchpriority="high" width="1536" height="1024">
+        <img src="/img/strip-pirati.webp" alt="Ista fotografija u temi Pirati" data-alt-en="The same photo in the Pirates theme" loading="lazy" width="1536" height="1024">
+        <img src="/img/strip-fantasy.webp" alt="Ista fotografija u temi Fantasy" data-alt-en="The same photo in the Fantasy theme" loading="lazy" width="1536" height="1024">
+        <img src="/img/strip-anime.webp" alt="Ista fotografija u temi Anime" data-alt-en="The same photo in the Anime theme" loading="lazy" width="1536" height="1024">
+      </div></figure>
+      <div class="chips" role="group" aria-label="Teme / Themes">
+        <button type="button" data-i="0" aria-pressed="true">Original</button>
+        <button type="button" data-i="1" aria-pressed="false"><span class="hr">Pirati</span><span class="en">Pirates</span></button>
+        <button type="button" data-i="2" aria-pressed="false">Fantasy</button>
+        <button type="button" data-i="3" aria-pressed="false">Anime</button>
+      </div>
     </div>
   </section>
 
@@ -739,5 +747,13 @@ html[lang="en"] :is(.nav a.link, .hero .btn, .hero .tag, .hero h1, .hero .lead) 
 })();
 </script>
 
+<script>(() => {
+  const imgs = [...document.querySelectorAll(".print img")], btns = [...document.querySelectorAll(".chips button")];
+  let i = 0, timer;
+  const show = (n) => { i = n; imgs.forEach((im, k) => im.classList.toggle("on", k === n)); btns.forEach((b, k) => b.setAttribute("aria-pressed", k === n)); };
+  const start = () => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; timer = setInterval(() => show((i + 1) % imgs.length), 2400); };
+  btns.forEach((b, k) => b.addEventListener("click", () => { clearInterval(timer); show(k); }));
+  start();
+})();</script>
 </body>
 </html>
