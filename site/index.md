@@ -1,8 +1,8 @@
 # Slikai: photo booth rental with virtual themes
 
-Event rentals in Croatia, based in Metković (Dalmatia). Photo booths with virtual themes, for weddings, birthdays and other celebrations.
+Event rentals across Croatia, based in Metković (Dalmatia). Photo booths with virtual themes, for weddings, birthdays and other celebrations.
 
-*Na hrvatskom: najam photo boothova s virtualnim temama, za vjenčanja, svadbe, rođendane i druge proslave u Hrvatskoj. Iz Metkovića: Photo Booth po Dalmaciji, Photo Box po cijeloj Hrvatskoj.*
+*Na hrvatskom: najam photo boothova s virtualnim temama, za vjenčanja, svadbe, rođendane i druge proslave diljem Hrvatske. Šaljemo direktno na vašu adresu.*
 
 ## How it works
 
@@ -33,8 +33,7 @@ A small, portable box for smaller venues and events where a lighter device is mo
 
 ## Where we work
 
-- **Photo Box:** all of Croatia.
-- **Photo Booth:** Dalmatia for now. We plan to cover the whole country within the next six months.
+- **Photo Box and Photo Booth:** all of Croatia, delivered to the customer's address.
 
 Price: per event, on request.
 

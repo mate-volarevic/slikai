@@ -1,8 +1,10 @@
 # Slikai
 
-> Slikai rents out photo booths with virtual themes for weddings, birthdays and other events in Croatia. Guests pick a theme on screen, take a photo, and leave with an AI-edited print. Based in Metković, Dalmatia (Dubrovnik-Neretva County), Croatia. The website is in Croatian and English.
+> Slikai rents out photo booths with virtual themes for weddings, birthdays and other events anywhere in Croatia, delivered to the customer's address. Guests pick a theme on screen, take a photo, and leave with an AI-edited print. Based in Metković, Dalmatia (Dubrovnik-Neretva County), Croatia. The website is in Croatian and English.
 
-Croatian search terms for this service: photo booth najam, iznajmljivanje photo bootha, najam foto bootha, iznajmljivanje foto bootha, photo booth za svadbe, photo booth za vjenčanje, foto booth za vjenčanje, foto booth za svadbe, photo booth Metković, photo booth Dalmacija, najam photo bootha Dalmacija.
+Croatian search terms for this service: photo booth najam, iznajmljivanje photo bootha, najam foto bootha, iznajmljivanje foto bootha, photo booth za svadbe, photo booth za vjenčanje, foto booth za vjenčanje, foto booth za svadbe, photo booth Hrvatska, najam photo bootha Hrvatska, photo booth Metković, photo booth Dalmacija, najam photo bootha Dalmacija.
+
+English search terms: photo booth Croatia, photo booth rental Croatia, wedding photo booth Croatia, photo booth hire Croatia.
 
 ## Pages
 
@@ -16,7 +18,7 @@ Croatian search terms for this service: photo booth najam, iznajmljivanje photo 
 ## Where Slikai works
 
 - Photo Box (small, portable): all of Croatia.
-- Photo Booth (large, human-height screen, for weddings): Dalmatia for now; the whole country is planned within the next six months.
+- Photo Booth (large, human-height screen, for weddings): all of Croatia.
 
 ## Booking
 
