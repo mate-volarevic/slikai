@@ -139,32 +139,23 @@ img { display: block; }
 .hero h1 .hl { color: var(--rust); }
 .lead { max-width: 460px; font-size: 20px; }
 .cta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 6px; }
-/* Hero photo: one print that fades through the themes every 2.4 s; the buttons below pick a theme (2026-12-10, replaces the film strip). */
-.print-wrap { flex: 1 1 380px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
-.print { position: relative; margin: 0; width: min(460px, 88vw); aspect-ratio: 3 / 2; background: var(--white); padding: 14px; box-shadow: var(--shadow-soft); transform: rotate(-2deg); }
-.print .frames { position: relative; width: 100%; height: 100%; overflow: hidden; }
-.print img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s ease; }
-.print img.on { opacity: 1; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-.chips button { font: 600 14px var(--f-body); letter-spacing: .5px; border: 0; border-radius: 999px; padding: 7px 14px; background: var(--card); color: var(--brown); cursor: pointer; }
-.chips button[aria-pressed="true"] { background: var(--espresso); color: var(--mustard); }
-@media (prefers-reduced-motion: reduce) { .print img { transition: none; } }
 
 /* Steps */
-.how { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.how .wrap { padding-block: 88px; display: flex; flex-direction: column; gap: 40px; }
-.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; counter-reset: s; }
-.steps li { counter-increment: s; border-radius: 24px; padding: 28px; color: var(--espresso); box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.steps li::before { content: counter(s); width: 48px; height: 48px; border-radius: 999px; display: grid; place-items: center; font-family: var(--f-body); font-weight: 700; font-size: 24px; line-height: 1; color: var(--espresso); }
+/* "Kako radi" sits in the hero's right column as a top-to-bottom list (2026-12-11). */
+.how { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 96px; }
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; counter-reset: s; }
+.steps li { counter-increment: s; border-radius: 20px; padding: 16px 20px; color: var(--espresso); box-shadow: inset 0 0 0 1px var(--line); display: grid; grid-template-columns: 44px 1fr; column-gap: 16px; row-gap: 2px; align-items: center; min-width: 0; }
+.steps li::before { content: counter(s); grid-row: 1 / span 2; width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center; font-family: var(--f-body); font-weight: 700; font-size: 21px; line-height: 1; color: var(--espresso); }
 .steps li:nth-child(1)::before { background: var(--orange); }
 .steps li:nth-child(2)::before { background: var(--mustard); }
 .steps li:nth-child(3)::before { background: var(--sage); }
 .steps li:nth-child(4)::before { background: var(--card); box-shadow: inset 0 0 0 2px var(--brown); }
-.steps h3 { font-size: 21px; font-weight: 600; }
-.steps p { font-size: 16px; line-height: 1.5; }
+.steps h3 { font-size: 19px; font-weight: 600; }
+.steps p { font-size: 15.5px; line-height: 1.45; }
+.offer { border-top: 1px solid var(--line); }
 
 /* Before / after */
-.ba .wrap { padding-block: 96px; display: flex; flex-direction: column; gap: 24px; }
+.ba .wrap { padding-block: 24px 96px; display: flex; flex-direction: column; gap: 24px; }
 .ba p.sub { font-size: 19px; }
 .compare { position: relative; width: 100%; max-width: 980px; align-self: center; margin-top: 8px; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 28px; border: 10px solid var(--card); background: var(--film); box-shadow: var(--shadow-soft); user-select: none; --pos: 42%; }
 .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -178,9 +169,9 @@ img { display: block; }
 .compare:has(input:focus-visible) { outline: 3px solid var(--teal); outline-offset: 4px; }
 
 /* Products */
-.offer .wrap { padding-block: 24px 96px; display: flex; flex-direction: column; gap: 32px; }
+.offer .wrap { padding-block: 96px; display: flex; flex-direction: column; gap: 32px; }
 /* 3D concept models under each product (iframes of /photo-booth-3d and /photo-box-3d, as on /raise) */
-.card .model { margin: 8px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.card .model { margin: auto 0 0; display: flex; flex-direction: column; gap: 8px; }
 .card .model iframe { display: block; width: 100%; aspect-ratio: 4 / 3; border: 0; border-radius: 20px; background: var(--card); }
 .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 28px; }
 .card { background: var(--paper); border-radius: 32px; padding: clamp(28px, 4vw, 40px); display: flex; flex-direction: column; gap: 16px; box-shadow: inset 0 0 0 1px var(--line); min-width: 0; }
@@ -190,7 +181,7 @@ img { display: block; }
 .card h3 { font-family: var(--f-body); font-weight: 700; font-size: clamp(36px, 5vw, 46px); letter-spacing: -0.03em; line-height: 1.05; }
 .card p { font-size: 17px; }
 .card ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 16px; }
-.price { margin-top: auto; padding-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-weight: 600; }
+.price { padding-top: 8px; display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; font-weight: 600; }
 
 /* Events */
 .events .wrap { padding-block: 24px 104px; display: flex; flex-direction: column; gap: 40px; }
@@ -209,11 +200,21 @@ img { display: block; }
 .contact .text { flex: 1 1 420px; display: flex; flex-direction: column; gap: 14px; }
 .contact h2 { font-size: clamp(44px, 7vw, 68px); letter-spacing: -0.03em; line-height: 1; }
 .contact p { font-size: 19px; max-width: 40ch; }
-.reach { flex: 0 1 360px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-.reach .mail { display: block; background: var(--espresso); color: var(--cream); border-radius: 999px; padding: 16px 24px; font-weight: 600; font-size: 18px; text-align: center; text-decoration: none; overflow-wrap: anywhere; transition: transform 120ms; }
-.reach .mail:hover { transform: translateY(-2px); }
-@media (prefers-reduced-motion: reduce) { .reach .mail { transition: none; } .reach .mail:hover { transform: none; } }
-.reach .btn { background: var(--paper); color: var(--brown); box-shadow: inset 0 0 0 2px var(--brown); }
+.contact .reach-note { flex: 1 0 100%; font-weight: 600; font-size: 17px; }
+/* Contact: one row of round icon buttons (e-mail opens the booking pop-up; X, Instagram, TikTok open the profiles). */
+.reach { flex: 0 0 auto; width: min(100%, 440px); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px; min-width: 0; }
+.reach .ico { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); color: var(--brown); box-shadow: inset 0 0 0 2px var(--brown); text-decoration: none; transition: transform 120ms, background 120ms, color 120ms; }
+.reach .ico svg { width: 26px; height: 26px; }
+.reach .ico { box-shadow: none; }
+/* Brand colours: e-mail blue, X black, Instagram gradient, TikTok black with its cyan/red offsets. */
+.reach .ico.mail { background: #1A73E8; color: #fff; }
+.reach .ico.x { background: #000; color: #fff; }
+.reach .ico.ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); color: #fff; }
+.reach .ico.tt { background: #000; color: #fff; }
+.reach .ico.tt svg { overflow: visible; }
+.reach .ico:hover { transform: translateY(-2px); box-shadow: var(--shadow-soft); }
+.reach .ico:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .reach .ico { transition: none; } .reach .ico:hover { transform: none; } }
 /* Booking calendar: a click on a day opens #datebook with the request written out */
 .cal { margin-top: 14px; width: min(100%, 440px); background: var(--sand); border-radius: 24px; padding: 18px; box-sizing: border-box; }
 .cal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
@@ -230,12 +231,14 @@ img { display: block; }
 :is(.cal-day, .cal-nav):focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; }
 /* Wide screens: the contact buttons start level with the top of the calendar */
 @media (min-width: 860px) {
-  .contact .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); column-gap: 32px; row-gap: 0; align-items: start; }
+  /* Two columns: heading, text and contact icons on the left, the calendar on the right (2026-12-11). */
+  .contact .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); grid-template-rows: auto auto auto 1fr; column-gap: 64px; row-gap: 0; align-items: start; }
   .contact .text { display: contents; }
   .contact .text h2 { grid-column: 1; grid-row: 1; }
   .contact .text > p { grid-column: 1; grid-row: 2; margin-top: 14px; }
-  .contact .cal { grid-column: 1; grid-row: 3; margin-top: 28px; }
-  .contact .reach { grid-column: 2; grid-row: 3; margin-top: 28px; }
+  .contact .cal { grid-column: 2; grid-row: 1 / span 4; margin-top: 0; }
+  .contact .reach-note { grid-column: 1; grid-row: 3; margin-top: 36px; }
+  .contact .reach { grid-column: 1; grid-row: 4; margin-top: 14px; width: auto; justify-content: flex-start; }
 }
 .datebook .msg { background: var(--card); border-radius: 18px; padding: 14px 16px; font-size: 16px; line-height: 1.45; }
 .film2 { display: none; }
@@ -268,6 +271,12 @@ img { display: block; }
   .booking .row { flex-direction: column; gap: 12px; }
   .booking h2 { font-size: 28px; }
   .booking .way { padding: 10px 6px; font-size: 14px; }
+  /* Before/after slider on phones: smaller corner labels and handle. */
+  .compare .lbl { top: 10px; padding: 4px 10px; font-size: 12px; }
+  .compare .lbl.l { left: 10px; }
+  .compare .lbl.r { right: 10px; }
+  .compare .knob { left: calc(var(--pos) - 20px); width: 40px; height: 40px; margin-top: -20px; border-width: 2px; }
+  .compare .knob svg { width: 18px; height: 18px; }
 }
 footer { border-top: 1px solid var(--line); color: var(--muted); padding: 24px 24px 40px; text-align: center; font-size: 14px; }
 
@@ -293,8 +302,8 @@ html[lang="en"] :is(.nav a.link, .hero .btn, .hero h1, .hero .lead) > .hr { disp
   .logo { font-size: 30px; }
   .hero { padding-block: 32px 72px; gap: 48px; }
   .btn.primary, .btn.ghost { width: 100%; }
-  .how .wrap, .ba .wrap { padding-block: 64px; }
-  .offer .wrap { padding-bottom: 72px; }
+  .ba .wrap { padding-block: 24px 64px; }
+  .offer .wrap { padding-block: 64px 72px; }
   .events .wrap { padding-bottom: 80px; }
   .contact .wrap { padding-block: 64px; }
   .compare { border-width: 6px; border-radius: 20px; aspect-ratio: 4 / 3; }
@@ -330,111 +339,83 @@ html[lang="en"] :is(.nav a.link, .hero .btn, .hero h1, .hero .lead) > .hr { disp
         <span class="en">Photo booth<br><span class="hl">with virtual</span><br>themes.</span>
       </h1>
       <p class="lead">
-        <span class="hr">Za vjenčanja, rođendane i druge proslave, s fotografijama ispisanim na licu mjesta.</span>
-        <span class="en">For weddings, birthdays and other celebrations, with photos printed on the spot.</span>
+        <span class="hr">Za vjenčanja, rođendane i druge proslave, s fotografijama ispisanim i uređenim na licu mjesta.</span>
+        <span class="en">For weddings, birthdays and other celebrations, with photos printed and edited on the spot.</span>
       </p>
       <div class="cta">
         <a class="btn primary" href="#kontakt"><span class="hr">Rezervirajte</span><span class="en">Book now</span></a>
         <a class="btn ghost" href="#ponuda"><span class="hr">Pogledajte ponudu</span><span class="en">See the products</span></a>
       </div>
     </div>
-    <div class="print-wrap">
-      <figure class="print"><div class="frames">
-        <img src="/img/strip-original.webp" alt="Originalna grupna fotografija" data-alt-en="The original group photo" class="on" fetchpriority="high" width="1536" height="1024">
-        <img src="/img/strip-pirati.webp" alt="Ista fotografija u temi Pirati" data-alt-en="The same photo in the Pirates theme" loading="lazy" width="1536" height="1024">
-        <img src="/img/strip-fantasy.webp" alt="Ista fotografija u temi Fantasy" data-alt-en="The same photo in the Fantasy theme" loading="lazy" width="1536" height="1024">
-        <img src="/img/strip-anime.webp" alt="Ista fotografija u temi Anime" data-alt-en="The same photo in the Anime theme" loading="lazy" width="1536" height="1024">
-      </div></figure>
-      <div class="chips" role="group" aria-label="Teme / Themes">
-        <button type="button" data-i="0" aria-pressed="true">Original</button>
-        <button type="button" data-i="1" aria-pressed="false"><span class="hr">Pirati</span><span class="en">Pirates</span></button>
-        <button type="button" data-i="2" aria-pressed="false">Fantasy</button>
-        <button type="button" data-i="3" aria-pressed="false">Anime</button>
-      </div>
-    </div>
-  </section>
-
-  <section id="kako" class="how">
-    <div class="wrap">
-      <h2 class="sec-title"><span class="hr">Kako radi</span><span class="en">How it works</span></h2>
+    <aside id="kako" class="how">
       <ol class="steps">
         <li>
           <h3><span class="hr">Odaberite stil</span><span class="en">Pick a style</span></h3>
-          <p><span class="hr">Gosti na ekranu biraju kako će im fotografija izgledati.</span><span class="en">Guests choose on screen how their photo will look.</span></p>
+          <p><span class="hr">Odaberite temu koja vam odgovara.</span><span class="en">Pick the theme that suits you.</span></p>
         </li>
         <li>
           <h3><span class="hr">Slikajte se</span><span class="en">Take photos</span></h3>
-          <p><span class="hr">Fotoaparat snima, a gosti se samo zabavljaju.</span><span class="en">The camera shoots while your guests just have fun.</span></p>
+          <p><span class="hr">Udarite pozu dok čekate tajmer.</span><span class="en">Strike a pose while the timer counts down.</span></p>
         </li>
         <li>
           <h3><span class="hr">AI uređivanje</span><span class="en">AI edit</span></h3>
-          <p><span class="hr">Naš softver odmah uređuje fotografije.</span><span class="en">Our software edits the photos instantly.</span></p>
+          <p><span class="hr">Naš software odmah uređuje fotografiju.</span><span class="en">Our software edits the photo instantly.</span></p>
         </li>
         <li>
           <h3><span class="hr">Ispis</span><span class="en">Print</span></h3>
-          <p><span class="hr">Fotografija izlazi iz pisača i odlazi kući s gostom.</span><span class="en">The photo comes out of the printer and goes home with the guest.</span></p>
+          <p><span class="hr">Uživajte u vašoj isprintanoj fotografiji.</span><span class="en">Enjoy your printed photo.</span></p>
         </li>
       </ol>
+    </aside>
+  </section>
+
+  <section id="ponuda" class="offer">
+    <div class="wrap">
+      <h2 class="sec-title"><span class="hr">Naša ponuda</span><span class="en">What we offer</span></h2>
+      <div class="products">
+        <article class="card">
+          <span class="pill wed"><span class="hr">Za vjenčanja</span><span class="en">For weddings</span></span>
+          <h3>Photo Booth</h3>
+          <p><span class="hr">Premium booth veličine osobe s ekranom poput ogledala. Savršen za sve veće proslave.</span><span class="en">A premium, person-sized booth with a mirror-like screen. Perfect for all larger celebrations.</span></p>
+          <!-- TODO: add the EUR rental price here once Mate confirms it (USD figures stay out of customer pricing). -->
+          <figure class="model">
+            <iframe src="/photo-booth-3d?still" title="Photo Booth, 3D konceptni model / 3D concept model" loading="lazy"></iframe>
+          </figure>
+          <div class="price"><a class="btn dark" href="#kontakt"><span class="hr">Zatražite ponudu</span><span class="en">Get a quote</span></a></div>
+        </article>
+        <article class="card">
+          <span class="pill box"><span class="hr">Rođendani i ostalo</span><span class="en">Birthdays and more</span></span>
+          <h3>Photo Box</h3>
+          <p><span class="hr">Prenosiva kutija s ekranom poput ogledala. Dizajnirana za manje prostore i događaje.</span><span class="en">A portable box with a mirror-like screen. Designed for smaller venues and events.</span></p>
+          <!-- TODO: add the EUR rental price here once Mate confirms it. -->
+          <figure class="model">
+            <iframe src="/photo-box-3d?still" title="Photo Box, 3D konceptni model / 3D concept model" loading="lazy"></iframe>
+          </figure>
+          <div class="price"><a class="btn dark" href="#kontakt"><span class="hr">Zatražite ponudu</span><span class="en">Get a quote</span></a></div>
+        </article>
+      </div>
     </div>
   </section>
 
   <section class="ba">
     <div class="wrap">
       <h2 class="sec-title"><span class="hr">Prije i poslije</span><span class="en">Before and after</span></h2>
-      <p class="sub"><span class="hr">Gost se slika, odabere stil na ekranu i za nekoliko sekundi dobije uređenu fotografiju.</span><span class="en">A guest takes a photo, picks a style on screen and gets the edited photo in seconds.</span></p>
+      <p class="sub"><span class="hr">Naš software odmah uređuje vašu fotografiju prema temi koju vi odaberete.</span><span class="en">Our software instantly edits your photo in the theme you choose.</span></p>
       <div class="compare" id="compare">
-        <img id="cmp-b" src="/img/after-cavemen.webp" alt="Ista fotografija u temi Pećinski ljudi" data-alt-en="The same photo in the Cavemen theme" loading="lazy">
-        <img id="cmp-a" class="before" src="/img/before-group.webp" alt="Originalna fotografija" data-alt-en="The original photo" loading="lazy">
+        <img id="cmp-b" src="/img/strip-pirati.webp" alt="Ista fotografija u temi Pirati" data-alt-en="The same photo in the Pirates theme" loading="lazy" width="1536" height="1024">
+        <img id="cmp-a" class="before" src="/img/strip-original.webp" alt="Originalna grupna fotografija" data-alt-en="The original group photo" loading="lazy" width="1536" height="1024">
         <div class="line" aria-hidden="true"></div>
         <div class="knob" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#23180F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6"></path><path d="M15 6l6 6-6 6"></path></svg></div>
         <span class="lbl l" id="cmp-l"><span class="hr">Original</span><span class="en">Original</span></span>
-        <span class="lbl r" id="cmp-r"><span class="hr">Pećinski ljudi</span><span class="en">Cavemen</span></span>
+        <span class="lbl r" id="cmp-r"><span class="hr">Pirati</span><span class="en">Pirates</span></span>
         <input type="range" min="0" max="100" step="1" value="42" aria-label="Usporedi originalnu i AI uređenu fotografiju" data-label-en="Compare the original and the AI-edited photo">
-      </div>
-    </div>
-  </section>
-
-  <section id="ponuda" class="offer">
-    <div class="wrap">
-      <h2 class="sec-title"><span class="hr">Dvije opcije</span><span class="en">Two options</span></h2>
-      <div class="products">
-        <article class="card">
-          <span class="pill wed"><span class="hr">Za vjenčanja</span><span class="en">For weddings</span></span>
-          <h3>Photo Booth</h3>
-          <p><span class="hr">Veliki ekran u visini čovjeka, poput ogledala. Za veće prostore i vjenčanja.</span><span class="en">A large, human-height screen like a mirror. Made for bigger venues and weddings.</span></p>
-          <ul>
-            <li><span class="hr">Ekran na dodir</span><span class="en">Touchscreen</span></li>
-            <li><span class="hr">Foto pisač na licu mjesta</span><span class="en">On-site photo printer</span></li>
-            <li><span class="hr">AI uređivanje fotografija</span><span class="en">AI photo editing</span></li>
-          </ul>
-          <!-- TODO: add the EUR rental price here once Mate confirms it (USD figures stay out of customer pricing). -->
-          <div class="price"><span><span class="hr">Cijena po događaju</span><span class="en">Price per event</span></span><a class="btn dark" href="#kontakt"><span class="hr">Zatražite ponudu</span><span class="en">Get a quote</span></a></div>
-          <figure class="model">
-            <iframe src="/photo-booth-3d?still" title="Photo Booth, 3D konceptni model / 3D concept model" loading="lazy"></iframe>
-          </figure>
-        </article>
-        <article class="card">
-          <span class="pill box"><span class="hr">Rođendani i ostalo</span><span class="en">Birthdays and more</span></span>
-          <h3>Photo Box</h3>
-          <p><span class="hr">Mala, prijenosna kutija za manje prostore i događaje gdje je praktičniji lagan uređaj.</span><span class="en">A small, portable box for smaller venues and events where a lighter device is more practical.</span></p>
-          <ul>
-            <li><span class="hr">Lako se prenosi</span><span class="en">Easy to carry</span></li>
-            <li><span class="hr">Foto pisač na licu mjesta</span><span class="en">On-site photo printer</span></li>
-            <li><span class="hr">AI uređivanje fotografija</span><span class="en">AI photo editing</span></li>
-          </ul>
-          <!-- TODO: add the EUR rental price here once Mate confirms it. -->
-          <div class="price"><span><span class="hr">Cijena po događaju</span><span class="en">Price per event</span></span><a class="btn dark" href="#kontakt"><span class="hr">Zatražite ponudu</span><span class="en">Get a quote</span></a></div>
-          <figure class="model">
-            <iframe src="/photo-box-3d?still" title="Photo Box, 3D konceptni model / 3D concept model" loading="lazy"></iframe>
-          </figure>
-        </article>
       </div>
     </div>
   </section>
 
   <section class="events">
     <div class="wrap">
-      <h2 class="sec-title"><span class="hr">Za svaku proslavu</span><span class="en">For every celebration</span></h2>
+      <h2 class="sec-title"><span class="hr">Za svaku priliku</span><span class="en">For every occasion</span></h2>
       <div class="photos">
         <figure class="photo"><div><img src="/img/event-wedding.jpg?v=2" alt="Mladenci na vjenčanju" data-alt-en="A bride and groom at their wedding" loading="lazy" style="object-position: center 40%;"></div><figcaption><span class="hr">Vjenčanja</span><span class="en">Weddings</span></figcaption></figure>
         <figure class="photo"><div><img src="/img/event-birthday.jpg" alt="Prijatelji na rođendanu" data-alt-en="Friends at a birthday party" loading="lazy" style="object-position: center 42%; transform: scale(1.32);"></div><figcaption><span class="hr">Rođendani</span><span class="en">Birthdays</span></figcaption></figure>
@@ -458,11 +439,12 @@ html[lang="en"] :is(.nav a.link, .hero .btn, .hero h1, .hero .lead) > .hr { disp
         <div class="cal-grid" id="cal-grid"></div>
       </div>
     </div>
+    <p class="reach-note"><span class="hr">Ili nam se javite izravno:</span><span class="en">Or get in touch directly:</span></p>
     <div class="reach">
-      <a class="mail" href="mailto:info@slikai.me" data-booking>info@slikai.me</a>
-      <a class="btn" href="https://x.com/slikaime" target="_blank" rel="noopener">X: @slikaime</a>
-      <a class="btn" href="https://www.instagram.com/slikai_me/" target="_blank" rel="noopener">Instagram: @slikai_me</a>
-      <a class="btn" href="https://www.tiktok.com/@slikaime" target="_blank" rel="noopener">TikTok: @slikaime</a>
+      <a class="ico mail" href="mailto:info@slikai.me" data-booking aria-label="E-mail: info@slikai.me" title="info@slikai.me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 6.5l9 6.5 9-6.5"/></svg></a>
+      <a class="ico x" href="https://x.com/slikaime" target="_blank" rel="noopener" aria-label="X: @slikaime" title="X: @slikaime"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+      <a class="ico ig" href="https://www.instagram.com/slikai_me/" target="_blank" rel="noopener" aria-label="Instagram: @slikai_me" title="Instagram: @slikai_me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+      <a class="ico tt" href="https://www.tiktok.com/@slikaime" target="_blank" rel="noopener" aria-label="TikTok: @slikaime" title="TikTok: @slikaime"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#25F4EE" transform="translate(-0.9 -0.9)"/><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#FE2C55" transform="translate(0.9 0.9)"/><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
     </div>
   </div>
 </section>
@@ -566,14 +548,14 @@ html[lang="en"] :is(.nav a.link, .hero .btn, .hero h1, .hero .lead) > .hr { disp
 
   var cmp = document.getElementById("compare");
   if (cmp && range) {
-    // Theme loop: original → cavemen → pirates → fantasy → original… Each full slide to one side
-    // shows the next photo; the photo hidden behind it is then swapped for the one after.
+    // Theme loop: original → pirates → fantasy → anime → original… (the same photos as the hero).
+    // Each full slide to one side shows the next photo; the photo hidden behind it is then swapped for the one after.
     // Layer A sits left of the handle (fully shown at 100), layer B right of it (fully shown at 0).
     var SHOTS = [
-      { src: "/img/before-group.webp", hr: "Original", en: "Original", altHr: "Originalna fotografija", altEn: "The original photo" },
-      { src: "/img/after-cavemen.webp", hr: "Pećinski ljudi", en: "Cavemen", altHr: "Ista fotografija u temi Pećinski ljudi", altEn: "The same photo in the Cavemen theme" },
-      { src: "/img/after-pirates.webp", hr: "Pirati", en: "Pirates", altHr: "Ista fotografija u temi Pirati", altEn: "The same photo in the Pirates theme" },
-      { src: "/img/after-fantasy.webp", hr: "Fantasy", en: "Fantasy", altHr: "Ista fotografija u temi Fantasy", altEn: "The same photo in the Fantasy theme" }
+      { src: "/img/strip-original.webp", hr: "Original", en: "Original", altHr: "Originalna grupna fotografija", altEn: "The original group photo" },
+      { src: "/img/strip-pirati.webp", hr: "Pirati", en: "Pirates", altHr: "Ista fotografija u temi Pirati", altEn: "The same photo in the Pirates theme" },
+      { src: "/img/strip-fantasy.webp", hr: "Fantasy", en: "Fantasy", altHr: "Ista fotografija u temi Fantasy", altEn: "The same photo in the Fantasy theme" },
+      { src: "/img/strip-anime.webp", hr: "Anime", en: "Anime", altHr: "Ista fotografija u temi Anime", altEn: "The same photo in the Anime theme" }
     ];
     var layerA = document.getElementById("cmp-a"), layerB = document.getElementById("cmp-b");
     var lblA = document.getElementById("cmp-l"), lblB = document.getElementById("cmp-r");
@@ -738,13 +720,5 @@ html[lang="en"] :is(.nav a.link, .hero .btn, .hero h1, .hero .lead) > .hr { disp
 })();
 </script>
 
-<script>(() => {
-  const imgs = [...document.querySelectorAll(".print img")], btns = [...document.querySelectorAll(".chips button")];
-  let i = 0, timer;
-  const show = (n) => { i = n; imgs.forEach((im, k) => im.classList.toggle("on", k === n)); btns.forEach((b, k) => b.setAttribute("aria-pressed", k === n)); };
-  const start = () => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; timer = setInterval(() => show((i + 1) % imgs.length), 2400); };
-  btns.forEach((b, k) => b.addEventListener("click", () => { clearInterval(timer); show(k); }));
-  start();
-})();</script>
 </body>
 </html>
